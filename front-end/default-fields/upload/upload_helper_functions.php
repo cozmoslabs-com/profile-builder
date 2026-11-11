@@ -124,6 +124,38 @@ if( !function_exists( 'wppb_upload_file_type' ) ) {
 }
 
 /**
+ * WordPress maps .rar to application/rar, but fileinfo reports real RAR archives as application/x-rar
+ * (or application/vnd.rar), so wp_check_filetype_and_ext() rejects every .rar. Accept those variants
+ * when the extension is allowed by WordPress. Only hooked while a simple upload is validated and saved.
+ *
+ * @param array       $data      Values for the extension, mime type, and corrected filename.
+ * @param string      $file      Full path to the file.
+ * @param string      $filename  The name of the file.
+ * @param array|null  $mimes     Array of mime types keyed by their file extension regex.
+ * @param string|bool $real_mime The actual mime type or false if the type cannot be determined.
+ *
+ * @return array
+ */
+function wppb_accept_archive_real_mime_types( $data, $file, $filename, $mimes, $real_mime = false ){
+    if ( ! empty( $data['ext'] ) && ! empty( $data['type'] ) )
+        return $data;
+
+    $real_mime_variants = array(
+        'rar' => array( 'application/x-rar', 'application/vnd.rar', 'application/x-rar-compressed' ),
+    );
+
+    $wp_filetype = wp_check_filetype( $filename, $mimes );
+    $ext = strtolower( (string) $wp_filetype['ext'] );
+
+    if ( isset( $real_mime_variants[ $ext ] ) && in_array( $real_mime, $real_mime_variants[ $ext ], true ) ) {
+        $data['ext']  = $wp_filetype['ext'];
+        $data['type'] = $wp_filetype['type'];
+    }
+
+    return $data;
+}
+
+/**
  * Function that performs validation for the simple upload field
  *
  * @param $field - simple upload field
@@ -164,7 +196,9 @@ function wppb_valid_simple_upload( $field, $upload ){
                     return false;
                 }
 
+                add_filter( 'wp_check_filetype_and_ext', 'wppb_accept_archive_real_mime_types', 10, 5 );
                 $checked        = wp_check_filetype_and_ext( $upload['tmp_name'], $upload['name'] );
+                remove_filter( 'wp_check_filetype_and_ext', 'wppb_accept_archive_real_mime_types', 10 );
                 $detected_type  = ! empty( $checked['type'] ) ? $checked['type'] : '';
                 $detected_ext   = ! empty( $checked['ext'] ) ? strtolower( $checked['ext'] ) : '';
                 $allowed_by_wordpress = ( $detected_type !== '' && in_array( $detected_type, $allowed_mime_types, true ) );
@@ -397,8 +431,11 @@ function wppb_default_fields_save_simple_upload_file( $field_name ) {
     require_once(ABSPATH . 'wp-admin/includes/file.php');
     $upload_overrides = array('test_form' => false);
 
-    if( isset( $_FILES[$field_name] ) )
+    if( isset( $_FILES[$field_name] ) ) {
+        add_filter( 'wp_check_filetype_and_ext', 'wppb_accept_archive_real_mime_types', 10, 5 );
         $file = wp_handle_upload($_FILES[$field_name], $upload_overrides);
+        remove_filter( 'wp_check_filetype_and_ext', 'wppb_accept_archive_real_mime_types', 10 );
+    }
 
     if (isset($file['error'])) {
         return new WP_Error('upload_error', $file['error']);

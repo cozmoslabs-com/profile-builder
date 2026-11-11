@@ -5,7 +5,7 @@ Tags: user registration, user profile, registration, profile, user registration 
 Requires at least: 3.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.0.6
+Stable tag: 4.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,18 +216,14 @@ Privacy Policy: https://www.cozmoslabs.com/privacy-policy/
 17. Edit or Add New User Role
 
 == Changelog ==
-= 4.0.6 =
-* Enhancement: Added Ask for Captcha After Failed Login Attempts under Advanced Settings -> Forms, so the login captcha stays hidden until the visitor has failed to log in
-* Fix: Security issue where a registration form inside a Query Loop could still grant a role the post author does not have. Thanks to Dthangws and the Patchstack team
-* Fix: Security issue regarding the pending email-change notice on Edit Profile. Thanks to mroccon and the Patchstack team
-* Fix: Security issue where another visitor could claim a file uploaded and not claimed during registration. Thanks to Sangho Lee and the Patchstack team
-* Fix: Improve reliability of Captcha checks and compatibility with different featuress
-* Fix: Register and Edit Profile forms submit on the free plugin when AJAX is enabled, including a Paid Member Subscriptions checkout
-* Fix: Simple Upload accepts a JPEG when another plugin registers that file type under a different extension
-* Fix: Checkbox and GDPR Communication Preferences fields no longer crash when the submitted value is a single value
-* Fix: A restricted static front page shows the restriction message instead of redirecting to itself
-* Misc: PHP 8.5 deprecation notice when content restriction runs with no post ID, and a PHP warning in the form editor when the edited post is missing
-* Misc: The Reset Password form now respects the Email only login setting
-* Misc: Tag forms as AJAX only when it's actually enabled
+= 4.0.7 =
+* Fix: Security issue where comment feeds showed comments on restricted posts, and manual excerpts showed restricted posts in feeds, search and the REST API. Thanks to Malvin Valerian Gultom and the Patchstack team
+* Fix: Security issue where the WooCommerce Store API showed the description and price of restricted products. Thanks to Malvin Valerian Gultom and the Patchstack team
+* Fix: Restricted WooCommerce products now follow the Restricted Posts Preview setting
+* Fix: Simple Upload accepts .zip and .rar files when the browser reports a different file type, for example on Windows
+* Fix: Register and Edit Profile forms can be opened for editing when the Classic Editor plugin is active
+* Fix: Turning off the Change Email Address Request email in the Email Customizer now stops that email
+* Fix: Plugin image URLs, such as the Show password icon, no longer contain a double slash
+* Misc: PHP 8.5 deprecation notice in the Email Customizer when an email is sent without a context
 
 [Click Here](https://www.cozmoslabs.com/docs/profile-builder/free-changelog/?utm_source=wp.org&utm_medium=pb-description-page&utm_campaign=PBFree) to view the full changelog.

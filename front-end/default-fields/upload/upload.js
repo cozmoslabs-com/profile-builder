@@ -173,16 +173,19 @@ function validate_simple_upload(){
             jQuery("#p_" + uploadInputName).text(error);
             uploadInputId = uploadInputName.split('-').join('_');
             //Check allowed upload type by wordpress
+            /* Match on the file name's extension, not attachment.type: the browser reports the MIME type
+               from the OS (e.g. Windows with WinRAR reports .zip as application/x-zip-compressed), which
+               often differs from WordPress's list. The real type is still checked on the server. */
             allowed_mime_types = wppb_allowed_wordpress_formats.allowed_wordpress_formats;
             allowed_by_wordpress = false;
-            /* Several entries can share a MIME type (e.g. a plugin adding 'jfif' => 'image/jpeg'),
-               so collect the extensions of every match instead of keeping only the last one */
-            var possible_extensions = [];
-            for (var key in allowed_mime_types){
-                allowed_type = allowed_mime_types[key];
-                if (attachment.type === allowed_type){
-                    allowed_by_wordpress = true;
-                    possible_extensions = possible_extensions.concat(key.split('|'));
+            var dot_position = attachment.name.lastIndexOf('.');
+            var file_extension = dot_position !== -1 ? attachment.name.slice(dot_position + 1).toLowerCase() : '';
+            if (file_extension !== '') {
+                for (var key in allowed_mime_types){
+                    if (key.split('|').includes(file_extension)){
+                        allowed_by_wordpress = true;
+                        break;
+                    }
                 }
             }
             if (allowed_by_wordpress) {
@@ -191,10 +194,8 @@ function validate_simple_upload(){
                 if (allowed_extensions !== '') {
                     var allowed = false;
                     allowed_extensions = allowed_extensions.split(',');
-                    for (var i = 0; i < allowed_extensions.length; i++) {
-                        if (possible_extensions.includes(allowed_extensions[i])) {
-                            allowed = true;
-                        }
+                    if (allowed_extensions.includes(file_extension)) {
+                        allowed = true;
                     }
                     if (allowed == false) {
                         error = wppb_error_messages.upload_type_error_message;
@@ -275,6 +276,13 @@ function validate_simple_upload(){
 
                         if ( !parsed || parsed.errors ) {
                             clearUpload();
+                            /* show the server's reason, otherwise a rejected file just disappears */
+                            if ( parsed && parsed.errors ) {
+                                var serverErrors = Object.values( parsed.errors );
+                                if ( serverErrors.length && serverErrors[0].length ) {
+                                    jQuery("#p_" + uploadInputName).text( serverErrors[0][0] );
+                                }
+                            }
                         } else {
                             jQuery("input#"+fieldName).val(parsed);
                             wppb_set_upload_proof(jQuery("input#"+fieldName), parsed, jqXHR.getResponseHeader('X-WPPB-Upload-Proof'));

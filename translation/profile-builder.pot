@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-29 08:04+0000\n"
+"POT-Creation-Date: 2026-11-11 07:24+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -107,7 +107,7 @@ msgstr ""
 msgid "Extends the functionality of Profile Builder by adding the possibility to organize fields in columns."
 msgstr ""
 
-#: admin/add-ons.php:104, add-ons-advanced/social-connect/index.php:225, add-ons-advanced/social-connect/index.php:226, add-ons-advanced/social-connect/index.php:337, add-ons-advanced/social-connect/index.php:341, admin/setup-wizard/view-tab-addons.php:39
+#: admin/add-ons.php:104, add-ons-advanced/social-connect/index.php:227, add-ons-advanced/social-connect/index.php:228, add-ons-advanced/social-connect/index.php:339, add-ons-advanced/social-connect/index.php:343, admin/setup-wizard/view-tab-addons.php:39
 msgid "Social Connect"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Login is set to be done using the Email. This field will NOT appear in the front-end! ( you can change these settings under the \"%s\" tab )"
 msgstr ""
 
-#: admin/admin-functions.php:38, admin/general-settings.php:11, add-ons-advanced/social-connect/index.php:997
+#: admin/admin-functions.php:38, admin/general-settings.php:11, add-ons-advanced/social-connect/index.php:1005
 msgid "General Settings"
 msgstr ""
 
@@ -359,7 +359,7 @@ msgstr ""
 msgid "Add Field"
 msgstr ""
 
-#: admin/admin-functions.php:208, admin/general-settings.php:114, admin/general-settings.php:114, add-ons-advanced/social-connect/index.php:282, add-ons-free/user-profile-picture/metronet-profile-picture.php:891
+#: admin/admin-functions.php:208, admin/general-settings.php:114, admin/general-settings.php:114, add-ons-advanced/social-connect/index.php:284, add-ons-free/user-profile-picture/metronet-profile-picture.php:891
 msgid "Settings"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Introducing the new Profile Builder Form Builder."
 msgstr ""
 
-#: admin/admin-functions.php:737, admin/register-version.php:316, admin/register-version.php:301, admin/register-version.php:283, admin/review.php:111, features/functions.php:159, add-ons-advanced/file-restriction/index.php:156, add-ons-advanced/social-connect/index.php:1153, front-end/default-fields/recaptcha/recaptcha.php:1093, front-end/extra-fields/international-telephone-input/international-telephone-input.php:60
+#: admin/admin-functions.php:737, admin/register-version.php:316, admin/register-version.php:301, admin/register-version.php:283, admin/review.php:111, features/functions.php:159, add-ons-advanced/file-restriction/index.php:156, add-ons-advanced/social-connect/index.php:1161, front-end/default-fields/recaptcha/recaptcha.php:1093, front-end/extra-fields/international-telephone-input/international-telephone-input.php:60
 msgid "Dismiss this notice."
 msgstr ""
 
@@ -1456,7 +1456,7 @@ msgstr ""
 msgid "Use Simple Upload"
 msgstr ""
 
-#: admin/manage-fields.php:271, admin/manage-fields.php:336, admin/manage-fields.php:343, admin/manage-fields.php:344, add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231, add-ons-advanced/social-connect/index.php:439, features/admin-approval/admin-approval.php:386, assets/misc/elementor/widgets/class-pb-widget-l.php:79, assets/misc/elementor/widgets/class-pb-widget-l.php:93, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:180, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:197, assets/misc/elementor/widgets/class-pb-widget-rp.php:57, assets/misc/elementor/widgets/class-pb-widget-ul.php:119
+#: admin/manage-fields.php:271, admin/manage-fields.php:336, admin/manage-fields.php:343, admin/manage-fields.php:344, add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231, add-ons-advanced/social-connect/index.php:441, features/admin-approval/admin-approval.php:386, assets/misc/elementor/widgets/class-pb-widget-l.php:79, assets/misc/elementor/widgets/class-pb-widget-l.php:93, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:180, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:197, assets/misc/elementor/widgets/class-pb-widget-rp.php:57, assets/misc/elementor/widgets/class-pb-widget-ul.php:119
 msgid "Yes"
 msgstr ""
 
@@ -4164,7 +4164,7 @@ msgstr ""
 msgid "<br><br>You can visit your site at "
 msgstr ""
 
-#: features/functions.php:1733, add-ons-advanced/social-connect/index.php:451
+#: features/functions.php:1733, add-ons-advanced/social-connect/index.php:453
 msgid "here"
 msgstr ""
 
@@ -4897,7 +4897,7 @@ msgstr ""
 msgid "You can't add duplicate redirects!"
 msgstr ""
 
-#: add-ons/repeater-field/repeater-field.php:306
+#: add-ons/repeater-field/repeater-field.php:314
 msgid "Are you sure you want to delete this?"
 msgstr ""
 
@@ -6109,299 +6109,299 @@ msgstr ""
 msgid "Progress Bar Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:245
+#: add-ons-advanced/social-connect/index.php:247
 msgid "Display on the Following Forms"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:246
+#: add-ons-advanced/social-connect/index.php:248
 msgid "Disable Social Registration on Login forms"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:246
+#: add-ons-advanced/social-connect/index.php:248
 msgid "Allow only login with Social Connect on Profile Builder Login Form.<br>Social Connect will still automatically register users on other forms."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:247
+#: add-ons-advanced/social-connect/index.php:249
 msgid "Facebook Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:248
+#: add-ons-advanced/social-connect/index.php:250
 msgid "Facebook App ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:249
+#: add-ons-advanced/social-connect/index.php:251
 msgid "Google Login (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:250
+#: add-ons-advanced/social-connect/index.php:252
 msgid "Google Client ID (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:251
+#: add-ons-advanced/social-connect/index.php:253
 msgid "Google Client Name (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:252
+#: add-ons-advanced/social-connect/index.php:254
 msgid "Google Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:253
+#: add-ons-advanced/social-connect/index.php:255
 msgid "Google Client ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:254
+#: add-ons-advanced/social-connect/index.php:256
 msgid "X Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:255
+#: add-ons-advanced/social-connect/index.php:257
 msgid "X API Key"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:256
+#: add-ons-advanced/social-connect/index.php:258
 msgid "X API Secret"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:257
+#: add-ons-advanced/social-connect/index.php:259
 msgid "LinkedIn Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:258
+#: add-ons-advanced/social-connect/index.php:260
 msgid "LinkedIn Client ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:259
+#: add-ons-advanced/social-connect/index.php:261
 msgid "LinkedIn Client Secret"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:260
+#: add-ons-advanced/social-connect/index.php:262
 msgid "Buttons Order"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:260
+#: add-ons-advanced/social-connect/index.php:262
 msgid "Drag and drop the dots to re-order."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:261
+#: add-ons-advanced/social-connect/index.php:263
 msgid "Buttons Re-Order"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:261
+#: add-ons-advanced/social-connect/index.php:263
 msgid "Save the buttons order from the buttons order checkboxes"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:262
+#: add-ons-advanced/social-connect/index.php:264
 msgid "Buttons Location"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:262
+#: add-ons-advanced/social-connect/index.php:264
 msgid "Display social buttons before or after the forms fields."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:263
+#: add-ons-advanced/social-connect/index.php:265
 msgid "Buttons Style"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:264
+#: add-ons-advanced/social-connect/index.php:266
 msgid "Google Sign In Button"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:265
+#: add-ons-advanced/social-connect/index.php:267
 msgid "Login/Register Form Heading"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:265, add-ons-advanced/social-connect/index.php:266
+#: add-ons-advanced/social-connect/index.php:267, add-ons-advanced/social-connect/index.php:268
 msgid "Empty field will remove the heading."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:266
+#: add-ons-advanced/social-connect/index.php:268
 msgid "Edit Profile Form Heading"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:267
+#: add-ons-advanced/social-connect/index.php:269
 msgid "Facebook Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:268
+#: add-ons-advanced/social-connect/index.php:270
 msgid "Google Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:269
+#: add-ons-advanced/social-connect/index.php:271
 msgid "X Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:270
+#: add-ons-advanced/social-connect/index.php:272
 msgid "LinkedIn Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:271
+#: add-ons-advanced/social-connect/index.php:273
 msgid "Facebook Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:272
+#: add-ons-advanced/social-connect/index.php:274
 msgid "Google Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:273
+#: add-ons-advanced/social-connect/index.php:275
 msgid "X Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:274
+#: add-ons-advanced/social-connect/index.php:276
 msgid "LinkedIn Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:275
+#: add-ons-advanced/social-connect/index.php:277
 msgid "Unlink Accounts (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:275
+#: add-ons-advanced/social-connect/index.php:277
 msgid "This option will display linked social platforms to users accounts and will allow to easily unlink them in Edit Profile page."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:276
+#: add-ons-advanced/social-connect/index.php:278
 msgid "Default Social Connect CSS"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:296
+#: add-ons-advanced/social-connect/index.php:298
 msgid "Help"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:367
+#: add-ons-advanced/social-connect/index.php:369
 msgid "Social Connect Buttons"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:375
+#: add-ons-advanced/social-connect/index.php:377
 msgid "Display Social Connect Buttons"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:425
+#: add-ons-advanced/social-connect/index.php:427
 msgid "You have successfully unlinked %% from your account."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:438
+#: add-ons-advanced/social-connect/index.php:440
 msgid "An account with this email address already exists.<br> Do you want to connect it?"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:440, features/admin-approval/admin-approval.php:387, assets/misc/elementor/widgets/class-pb-widget-l.php:80, assets/misc/elementor/widgets/class-pb-widget-l.php:94, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:181, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:198, assets/misc/elementor/widgets/class-pb-widget-rp.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:120
+#: add-ons-advanced/social-connect/index.php:442, features/admin-approval/admin-approval.php:387, assets/misc/elementor/widgets/class-pb-widget-l.php:80, assets/misc/elementor/widgets/class-pb-widget-l.php:94, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:181, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:198, assets/misc/elementor/widgets/class-pb-widget-rp.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:120
 msgid "No"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:441
+#: add-ons-advanced/social-connect/index.php:443
 msgid "Please enter your website account password"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:442
+#: add-ons-advanced/social-connect/index.php:444
 msgid "Please enter a new email"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:443
+#: add-ons-advanced/social-connect/index.php:445
 msgid "You have successfully linked your account to %%."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:444, add-ons-advanced/social-connect/twitter/twitter.php:114
+#: add-ons-advanced/social-connect/index.php:446, add-ons-advanced/social-connect/twitter/twitter.php:135
 msgid "Something went wrong. Please try again later!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:445
+#: add-ons-advanced/social-connect/index.php:447
 msgid "Before you can access your account you need to confirm your email address. Please check your inbox and click the activation link."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:446
+#: add-ons-advanced/social-connect/index.php:448
 msgid "<strong>ERROR:</strong> You need to confirm your email address before you can log in."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:447
+#: add-ons-advanced/social-connect/index.php:449
 msgid "Before you can access your account an administrator has to approve it. You will be notified via email."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:448, features/admin-approval/admin-approval.php:243
+#: add-ons-advanced/social-connect/index.php:450, features/admin-approval/admin-approval.php:243
 msgid "<strong>ERROR:</strong> Your account has to be confirmed by an administrator before you can log in."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:449
+#: add-ons-advanced/social-connect/index.php:451
 msgid "<strong>ERROR:</strong> An email address is required to proceed but was not provided by the selected platform."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:450
+#: add-ons-advanced/social-connect/index.php:452
 msgid "You will be redirected in 5 seconds. If not, click %%."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:452
+#: add-ons-advanced/social-connect/index.php:454
 msgid "<strong>You can only login with social accounts, not register!</strong><br>Please link your social account to an existing user account first."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:453
+#: add-ons-advanced/social-connect/index.php:455
 msgid "Wrong password!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:454
+#: add-ons-advanced/social-connect/index.php:456
 msgid "Please log in using the login form."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:455
+#: add-ons-advanced/social-connect/index.php:457
 msgid "Please enter a valid email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:456
+#: add-ons-advanced/social-connect/index.php:458
 msgid "You can only login on this form.<br>Register with your social account on the register form."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:457, admin/setup-wizard/view-tab-addons.php:93, admin/setup-wizard/view-tab-general.php:156, admin/setup-wizard/view-tab-user-pages.php:130
+#: add-ons-advanced/social-connect/index.php:459, admin/setup-wizard/view-tab-addons.php:93, admin/setup-wizard/view-tab-general.php:156, admin/setup-wizard/view-tab-user-pages.php:130
 msgid "Continue"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:458, add-ons-advanced/social-connect/index.php:479, add-ons-advanced/social-connect/index.php:501
+#: add-ons-advanced/social-connect/index.php:460, add-ons-advanced/social-connect/index.php:481, add-ons-advanced/social-connect/index.php:503
 msgid "Ok"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:468
+#: add-ons-advanced/social-connect/index.php:470
 msgid "To create a new account please confirm:"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:469
+#: add-ons-advanced/social-connect/index.php:471
 msgid "You must agree to the Terms And Conditions to create a new account."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:477, add-ons-advanced/social-connect/index.php:478
+#: add-ons-advanced/social-connect/index.php:479, add-ons-advanced/social-connect/index.php:480
 msgid "Please enter your Facebook email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:498
+#: add-ons-advanced/social-connect/index.php:500
 msgid "Waiting for X..."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:499, add-ons-advanced/social-connect/index.php:500
+#: add-ons-advanced/social-connect/index.php:501, add-ons-advanced/social-connect/index.php:502
 msgid "Please enter your X email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:842
+#: add-ons-advanced/social-connect/index.php:850
 msgid "Profile Builder not active!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1001
+#: add-ons-advanced/social-connect/index.php:1009
 msgid "Application Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1005
+#: add-ons-advanced/social-connect/index.php:1013
 msgid "Appearance Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1075
+#: add-ons-advanced/social-connect/index.php:1083
 msgid "Unlink"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1082
+#: add-ons-advanced/social-connect/index.php:1090
 msgid "Your account is linked with:"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1148
+#: add-ons-advanced/social-connect/index.php:1156
 msgid "The current integration with %s is deprecated and will be removed in the future. Please migrate to the new %s integration."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1150
+#: add-ons-advanced/social-connect/index.php:1158
 msgid "To switch, go to %sProfile Builder -> Social Connect%s -> Application Settings -> enable the Google App and add your new credentials."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1152
+#: add-ons-advanced/social-connect/index.php:1160
 msgid "Learn More"
 msgstr ""
 
@@ -7271,71 +7271,71 @@ msgstr ""
 msgid "Conditional Rules"
 msgstr ""
 
-#: features/conditional-fields/conditional-fields.php:846
+#: features/conditional-fields/conditional-fields.php:904
 msgid "This field has conditional logic enabled."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:88, features/content-restriction/content-restriction-meta-box.php:21, features/content-restriction/content-restriction-meta-box.php:110
+#: features/content-restriction/class-elementor-content-restriction.php:94, features/content-restriction/content-restriction-meta-box.php:21, features/content-restriction/content-restriction-meta-box.php:110
 msgid "Profile Builder Content Restriction"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:101
+#: features/content-restriction/class-elementor-content-restriction.php:107
 msgid "Restrict to logged in users"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:103
+#: features/content-restriction/class-elementor-content-restriction.php:109
 msgid "Allow only logged in users to see this content."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:113
+#: features/content-restriction/class-elementor-content-restriction.php:119
 msgid "Restrict to logged out users"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:115
+#: features/content-restriction/class-elementor-content-restriction.php:121
 msgid "Allow only logged out users to see this content."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:125
+#: features/content-restriction/class-elementor-content-restriction.php:131
 msgid "Restrict by User Roles"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:140
+#: features/content-restriction/class-elementor-content-restriction.php:146
 msgid "Allow users which have the specified role to see this content."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:149, features/content-restriction/content-restriction-meta-box.php:184, features/content-restriction/content-restriction-meta-box.php:374
+#: features/content-restriction/class-elementor-content-restriction.php:155, features/content-restriction/content-restriction-meta-box.php:184, features/content-restriction/content-restriction-meta-box.php:374
 msgid "Restriction Messages"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:157
+#: features/content-restriction/class-elementor-content-restriction.php:163
 msgid "Enable Restriction Messages"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:159
+#: features/content-restriction/class-elementor-content-restriction.php:165
 msgid "Replace hidden content with the default messages from PB -> Settings -> Content Restriction, a custom message or an Elementor Template."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:165, features/content-restriction/content-restriction-meta-box.php:187, features/content-restriction/content-restriction-meta-box.php:380
+#: features/content-restriction/class-elementor-content-restriction.php:171, features/content-restriction/content-restriction-meta-box.php:187, features/content-restriction/content-restriction-meta-box.php:380
 msgid "Enable Custom Messages"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:167
+#: features/content-restriction/class-elementor-content-restriction.php:173
 msgid "Add a custom message or template."
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:176
+#: features/content-restriction/class-elementor-content-restriction.php:182
 msgid "Content type"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:180
+#: features/content-restriction/class-elementor-content-restriction.php:186
 msgid "Text"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:184
+#: features/content-restriction/class-elementor-content-restriction.php:190
 msgid "Template"
 msgstr ""
 
-#: features/content-restriction/class-elementor-content-restriction.php:201
+#: features/content-restriction/class-elementor-content-restriction.php:207
 msgid "Select Template"
 msgstr ""
 
@@ -7343,11 +7343,11 @@ msgstr ""
 msgid "&hellip;"
 msgstr ""
 
-#: features/content-restriction/content-restriction-filtering.php:584
+#: features/content-restriction/content-restriction-filtering.php:597
 msgid "You must be logged in to view the comments."
 msgstr ""
 
-#: features/content-restriction/content-restriction-filtering.php:582
+#: features/content-restriction/content-restriction-filtering.php:595
 msgid "Comments are restricted for your user role."
 msgstr ""
 
@@ -9199,27 +9199,31 @@ msgstr ""
 msgid "Link with Google"
 msgstr ""
 
-#: add-ons-advanced/social-connect/linkedin/linkedin.php:49
+#: add-ons-advanced/social-connect/linkedin/linkedin.php:62
 msgid "Sign in with LinkedIn"
 msgstr ""
 
-#: add-ons-advanced/social-connect/linkedin/linkedin.php:43
+#: add-ons-advanced/social-connect/linkedin/linkedin.php:56
 msgid "Link with LinkedIn"
 msgstr ""
 
-#: add-ons-advanced/social-connect/twitter/twitter.php:60
+#: add-ons-advanced/social-connect/twitter/twitter.php:61
 msgid "Error Receiving Request Token"
 msgstr ""
 
-#: add-ons-advanced/social-connect/twitter/twitter.php:55
+#: add-ons-advanced/social-connect/twitter/twitter.php:56
 msgid "Connection with twitter Failed"
 msgstr ""
 
-#: add-ons-advanced/social-connect/twitter/twitter.php:153
+#: add-ons-advanced/social-connect/twitter/twitter.php:72, add-ons-advanced/social-connect/twitter/twitter.php:74
+msgid "Login Error"
+msgstr ""
+
+#: add-ons-advanced/social-connect/twitter/twitter.php:174
 msgid "Sign in with Twitter"
 msgstr ""
 
-#: add-ons-advanced/social-connect/twitter/twitter.php:147
+#: add-ons-advanced/social-connect/twitter/twitter.php:168
 msgid "Link with Twitter"
 msgstr ""
 
@@ -9339,11 +9343,11 @@ msgstr ""
 msgid "Profile Builder Forms"
 msgstr ""
 
-#: front-end/default-fields/avatar/avatar.php:25, front-end/default-fields/upload/upload_helper_functions.php:293, front-end/extra-fields/upload/upload.php:22, assets/lib/wck-api/fields/upload.php:43
+#: front-end/default-fields/avatar/avatar.php:25, front-end/default-fields/upload/upload_helper_functions.php:327, front-end/extra-fields/upload/upload.php:22, assets/lib/wck-api/fields/upload.php:43
 msgid "Remove"
 msgstr ""
 
-#: front-end/default-fields/avatar/avatar.php:183, front-end/default-fields/upload/upload_helper_functions.php:99, front-end/default-fields/upload/upload_helper_functions.php:110, front-end/default-fields/upload/upload_helper_functions.php:350, front-end/extra-fields/upload/upload.php:193
+#: front-end/default-fields/avatar/avatar.php:183, front-end/default-fields/upload/upload_helper_functions.php:99, front-end/default-fields/upload/upload_helper_functions.php:110, front-end/default-fields/upload/upload_helper_functions.php:384, front-end/extra-fields/upload/upload.php:193
 msgid "Sorry, you cannot upload this file type for this field."
 msgstr ""
 
@@ -9463,7 +9467,7 @@ msgstr ""
 msgid "Cloudflare Turnstile could not be verified. Please try again."
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:61, front-end/default-fields/upload/upload_helper_functions.php:77, front-end/default-fields/upload/upload_helper_functions.php:349
+#: front-end/default-fields/upload/upload_helper_functions.php:61, front-end/default-fields/upload/upload_helper_functions.php:77, front-end/default-fields/upload/upload_helper_functions.php:383
 msgid "Files must be smaller than "
 msgstr ""
 
@@ -9471,11 +9475,11 @@ msgstr ""
 msgid "An error occurred, please try again later."
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:364
+#: front-end/default-fields/upload/upload_helper_functions.php:398
 msgid "Select File"
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:370, assets/lib/wck-api/fields/upload.php:75
+#: front-end/default-fields/upload/upload_helper_functions.php:404, assets/lib/wck-api/fields/upload.php:75
 msgid "Upload "
 msgstr ""
 

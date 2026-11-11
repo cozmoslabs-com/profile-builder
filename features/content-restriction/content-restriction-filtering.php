@@ -519,6 +519,19 @@ function wppb_content_restriction_add_post_preview( $message, $content, $post, $
 add_filter( 'wppb_content_restriction_message_logged_in', 'wppb_content_restriction_add_post_preview', 30, 4 );
 add_filter( 'wppb_content_restriction_message_logged_out', 'wppb_content_restriction_add_post_preview', 30, 4 );
 
+/* Drop a restricted post's manual excerpt so wp_trim_excerpt() builds it from the_content, which adds the restriction message and post preview */
+function wppb_content_restriction_filter_excerpt( $excerpt, $post = null ) {
+
+    $post = get_post( $post );
+
+    if( ! empty( $excerpt ) && ! empty( $post ) && wppb_content_restriction_is_post_restricted( $post->ID ) )
+        return '';
+
+    return $excerpt;
+
+}
+add_filter( 'get_the_excerpt', 'wppb_content_restriction_filter_excerpt', 9, 2 );
+
 /* if the Static Posts Page has a restriction on it hijack the query */
 add_action( 'template_redirect', 'wppb_content_restriction_posts_page_handle_query', 1 );
 function wppb_content_restriction_posts_page_handle_query(){
@@ -607,20 +620,36 @@ if ( isset( $wppb_cr_settings[ 'contentRestriction' ] ) && $wppb_cr_settings[ 'c
     add_filter( 'wp_list_comments_args', 'wppb_comments_hide_callback_function', 999 );
 }
 
-if( !function_exists( 'pms_exclude_restricted_comments' ) ){
+if( !function_exists( 'pms_exclude_restricted_comments' ) )
     add_filter( 'the_comments', 'wppb_exclude_restricted_comments', 10, 2 );
-    function wppb_exclude_restricted_comments( $comments, $query ){
-        if( !empty( $comments ) && !current_user_can( 'manage_options' ) ){
-            $user_id = get_current_user_id();
-            foreach ( $comments as $key => $comment ){
-                $post = get_post( $comment->comment_post_ID );
-                if( ( $post->post_type == 'private-page' && $user_id != (int)$post->post_author ) || ( function_exists( 'wppb_content_restriction_is_post_restricted' ) && wppb_content_restriction_is_post_restricted( $comment->comment_post_ID ) ) || ( function_exists( 'pms_is_post_restricted' ) && pms_is_post_restricted( $comment->comment_post_ID ) ) ){
-                    unset( $comments[$key] );
-                }
+
+function wppb_exclude_restricted_comments( $comments, $query ){
+    if( !empty( $comments ) && !current_user_can( 'manage_options' ) ){
+        $user_id = get_current_user_id();
+        foreach ( $comments as $key => $comment ){
+            $post = get_post( $comment->comment_post_ID );
+            if( empty( $post ) )
+                continue;
+            if( ( $post->post_type == 'private-page' && $user_id != (int)$post->post_author ) || ( function_exists( 'wppb_content_restriction_is_post_restricted' ) && wppb_content_restriction_is_post_restricted( $comment->comment_post_ID ) ) || ( function_exists( 'pms_is_post_restricted' ) && pms_is_post_restricted( $comment->comment_post_ID ) ) ){
+                unset( $comments[$key] );
             }
         }
-        return $comments;
     }
+    return $comments;
+}
+
+// comment feeds load their comments with their own query, which skips the_comments
+if( apply_filters( 'wppb_enable_comment_restriction', true ) )
+    add_action( 'wp', 'wppb_exclude_restricted_comments_from_feeds' );
+
+function wppb_exclude_restricted_comments_from_feeds(){
+    global $wp_query;
+
+    if( !is_comment_feed() || empty( $wp_query->comments ) )
+        return;
+
+    $wp_query->comments      = array_values( wppb_exclude_restricted_comments( $wp_query->comments, $wp_query ) );
+    $wp_query->comment_count = count( $wp_query->comments );
 }
 
 
@@ -664,7 +693,7 @@ if( function_exists( 'wc_get_page_id' ) ) {
 
             // check if restricted post preview is set
             $settings       = get_option( 'wppb_content_restriction_settings' );
-            $preview_option = ( !empty( $settings['restricted_post_preview']['option'] ) ? $settings['restricted_post_preview']['option'] : '' );
+            $preview_option = ( !empty( $settings['post_preview'] ) ? $settings['post_preview'] : '' );
 
             if ( !empty($preview_option) && ($preview_option != 'none') ) {
                 // display product title
@@ -826,7 +855,7 @@ if( function_exists( 'wc_get_page_id' ) ) {
      */
     function wppb_woo_hide_restricted_product_price( $price, WC_Product $product ){
         // check if current user can view this product, and if not, remove the price
-        if ( wppb_content_restriction_is_post_restricted( $product->get_id() ) ) {
+        if ( wppb_woo_is_product_view_restricted( $product ) ) {
 
             $price = '';
         }
@@ -834,6 +863,201 @@ if( function_exists( 'wc_get_page_id' ) ) {
         return $price;
     }
     add_filter( 'woocommerce_get_price_html', 'wppb_woo_hide_restricted_product_price', 9, 2);
+
+
+    /**
+     * Function that checks if the current user can't view a product
+     *
+     * @param WC_Product $product The product
+     * @return bool
+     */
+    function wppb_woo_is_product_view_restricted( $product ){
+        $product_id = $product->is_type( 'variation' ) ? $product->get_parent_id() : $product->get_id();
+
+        return ! empty( $product_id ) && wppb_content_restriction_is_post_restricted( $product_id );
+    }
+
+    /**
+     * Function that returns the name of the WooCommerce Store API route that handles a REST request
+     *
+     * @param array $handler The REST route handler
+     * @return string
+     */
+    function wppb_woo_get_store_api_route_name( $handler ){
+        $namespace = 'Automattic\\WooCommerce\\StoreApi\\Routes\\V1\\';
+
+        if ( empty( $handler['callback'] ) || ! is_array( $handler['callback'] ) || ! is_object( $handler['callback'][0] ) )
+            return '';
+
+        $route_class = get_class( $handler['callback'][0] );
+
+        return strpos( $route_class, $namespace ) === 0 ? substr( $route_class, strlen( $namespace ) ) : '';
+    }
+
+    /**
+     * Function that hides a view-restricted product's data in a Store API product response item
+     *
+     * @param array $item The Store API product data
+     * @return array
+     */
+    function wppb_woo_hide_restricted_store_api_product( $item ){
+        $product = empty( $item['id'] ) ? false : wc_get_product( $item['id'] );
+
+        if ( ! $product || ! wppb_woo_is_product_view_restricted( $product ) )
+            return $item;
+
+        $item['description']       = '';
+        $item['short_description'] = '';
+        $item['prices']            = (object) array_merge( (array) $item['prices'], array( 'price' => '', 'regular_price' => '', 'sale_price' => '', 'price_range' => null ) );
+
+        return $item;
+    }
+
+    /**
+     * Function that hides view-restricted products' data in WooCommerce Store API product responses and cart cross-sells. It runs for
+     * REST requests and for the Store API data WooCommerce blocks hydrate into pages, which skips the REST server hooks.
+     *
+     * @param WP_REST_Response|WP_Error|mixed $response The route response
+     * @param array $handler The REST route handler
+     * @return WP_REST_Response|WP_Error|mixed
+     */
+    function wppb_woo_hide_restricted_store_api_products( $response, $handler ){
+        if ( ! $response instanceof WP_REST_Response || $response->is_error() || ! is_array( $response->get_data() ) )
+            return $response;
+
+        $data       = $response->get_data();
+        $route_name = wppb_woo_get_store_api_route_name( $handler );
+
+        if ( $route_name === 'Products' )
+            $data = array_map( 'wppb_woo_hide_restricted_store_api_product', $data );
+        else if ( in_array( $route_name, array( 'ProductsById', 'ProductsBySlug' ), true ) )
+            $data = wppb_woo_hide_restricted_store_api_product( $data );
+        else if ( $route_name !== '' && ! empty( $data['cross_sells'] ) )
+            $data['cross_sells'] = array_map( 'wppb_woo_hide_restricted_store_api_product', $data['cross_sells'] );
+
+        $response->set_data( $data );
+
+        return $response;
+    }
+    add_filter( 'rest_request_after_callbacks', 'wppb_woo_hide_restricted_store_api_products', 10, 2 );
+    add_filter( 'woocommerce_hydration_request_after_callbacks', 'wppb_woo_hide_restricted_store_api_products', 10, 2 );
+
+    /**
+     * Function that returns the IDs of the published products the current user can't view, together with their variations
+     *
+     * @return array
+     */
+    function wppb_woo_get_view_restricted_product_ids(){
+        $restriction_meta_query = array(
+            'relation' => 'OR',
+            array( 'key' => 'wppb-content-restrict-user-status', 'compare' => 'EXISTS' ),
+            array( 'key' => 'wppb-content-restrict-user-role', 'compare' => 'EXISTS' ),
+        );
+
+        $restricted_terms_query = array( 'relation' => 'OR' );
+
+        foreach( get_object_taxonomies( 'product' ) as $taxonomy ) {
+            $term_ids = get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'fields' => 'ids', 'meta_query' => $restriction_meta_query ) );
+
+            if ( ! empty( $term_ids ) && ! is_wp_error( $term_ids ) )
+                $restricted_terms_query[] = array( 'taxonomy' => $taxonomy, 'terms' => $term_ids );
+        }
+
+        // Full posts, not IDs, so WP_Query loads the post meta and term meta the restriction check reads in bulk
+        $query_args = array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => -1 );
+        $products   = get_posts( $query_args + array( 'meta_query' => $restriction_meta_query ) );
+
+        if ( count( $restricted_terms_query ) > 1 )
+            $products = array_merge( $products, get_posts( $query_args + array( 'tax_query' => $restricted_terms_query ) ) );
+
+        $restricted_ids = array_values( array_filter( array_unique( wp_list_pluck( $products, 'ID' ) ), 'wppb_content_restriction_is_post_restricted' ) );
+
+        if ( empty( $restricted_ids ) )
+            return array();
+
+        return array_merge( $restricted_ids, get_posts( array( 'post_type' => 'product_variation', 'post_parent__in' => $restricted_ids, 'fields' => 'ids' ) + $query_args ) );
+    }
+
+    /**
+     * Function that answers a Store API product request that filters, sorts or aggregates by price without the products the current user
+     * can't view, since whether a product matches such a request reveals its hidden price. It runs for REST requests and for hydrated ones.
+     *
+     * @param mixed $result The dispatch result, null unless another filter answered the request
+     * @param WP_REST_Request $request The request
+     * @param string $route The matched route
+     * @param array $handler The REST route handler
+     * @return mixed
+     */
+    function wppb_woo_dispatch_store_api_price_request( $result, $request, $route, $handler ){
+        global $wppb_woo_store_api_price_query_exclusions;
+
+        $route_name = wppb_woo_get_store_api_route_name( $handler );
+
+        if ( $result !== null || ! in_array( $route_name, array( 'Products', 'ProductCollectionData' ), true ) )
+            return $result;
+
+        $matching_reveals_prices = ! empty( $request['min_price'] ) || ! empty( $request['max_price'] ) || ! empty( $request['calculate_price_range'] ) || $request['orderby'] === 'price';
+
+        if ( ! $matching_reveals_prices )
+            return $result;
+
+        $restricted_ids = wppb_woo_get_view_restricted_product_ids();
+
+        if ( empty( $restricted_ids ) )
+            return $result;
+
+        // WooCommerce caches collection data by query vars for all viewers, so the excluded IDs must be part of them
+        if ( $route_name === 'ProductCollectionData' )
+            $request->set_param( 'exclude', array_merge( (array) $request['exclude'], $restricted_ids ) );
+
+        $wppb_woo_store_api_price_query_exclusions[] = $restricted_ids;
+
+        try {
+            return call_user_func( $handler['callback'], $request );
+        } finally {
+            array_pop( $wppb_woo_store_api_price_query_exclusions );
+        }
+    }
+    add_filter( 'rest_dispatch_request', 'wppb_woo_dispatch_store_api_price_request', 10, 4 );
+    add_filter( 'woocommerce_hydration_dispatch_request', 'wppb_woo_dispatch_store_api_price_request', 10, 4 );
+
+    /**
+     * Function that leaves view-restricted products out of the queries run while a Store API price request is being answered.
+     * The route's include and on_sale=true params become post__in, which makes WP_Query ignore post__not_in, so the products are excluded in SQL.
+     *
+     * @param string $where The WHERE clause of the query
+     * @return string
+     */
+    function wppb_woo_exclude_restricted_products_from_store_api_price_queries( $where ){
+        global $wpdb, $wppb_woo_store_api_price_query_exclusions;
+
+        if ( empty( $wppb_woo_store_api_price_query_exclusions ) )
+            return $where;
+
+        $restricted_ids = array_unique( call_user_func_array( 'array_merge', $wppb_woo_store_api_price_query_exclusions ) );
+
+        return $where . " AND {$wpdb->posts}.ID NOT IN (" . implode( ',', array_map( 'absint', $restricted_ids ) ) . ")";
+    }
+    add_filter( 'posts_where', 'wppb_woo_exclude_restricted_products_from_store_api_price_queries' );
+
+    /**
+     * Function that hides a view-restricted product's variation data that WooCommerce sends to the product page
+     *
+     * @param array $variation_data The variation data
+     * @param WC_Product_Variable $product The variable product
+     * @return array
+     */
+    function wppb_woo_hide_restricted_variation_data( $variation_data, $product ){
+        if ( ! wppb_woo_is_product_view_restricted( $product ) )
+            return $variation_data;
+
+        $variation_data['variation_description'] = '';
+        $variation_data['display_price']         = 0;
+        $variation_data['display_regular_price'] = 0;
+
+        return $variation_data;
+    }
+    add_filter( 'woocommerce_available_variation', 'wppb_woo_hide_restricted_variation_data', 10, 2 );
 
 
     /**

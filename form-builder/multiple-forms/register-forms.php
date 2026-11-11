@@ -36,6 +36,7 @@ function wppb_create_registration_forms_cpt(){
         'has_archive' 			=> false,
         'hierarchical' 			=> false,
         'capability_type' 		=> 'post',
+        'map_meta_cap'			=> true,
         'supports' 				=> array( 'title' )
     );
 

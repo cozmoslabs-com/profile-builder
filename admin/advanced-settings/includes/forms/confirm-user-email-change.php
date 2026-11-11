@@ -185,7 +185,7 @@ function wppb_toolbox_send_change_request_mail( $new_email_address ) {
     $change_request_message = sprintf( __('Someone requested to change the email address for your account.<br/>If this was a mistake, just ignore this email and nothing will happen.<br/>To update your account email address to the one requested (%1$s), visit the following link: %2$s', 'profile-builder'),  esc_html( $new_user_email['new_email'] ),'<a href="'.esc_url( $confirmation_url ).'">Change email address!</a>' );
     $change_request_message = apply_filters( 'wppb_user_email_change_request_notification_content', $change_request_message, $current_user, $confirmation_url );
 
-    wppb_mail($new_email,$change_request_subject,$change_request_message);
+    wppb_mail( $new_email, $change_request_subject, $change_request_message, '', 'email_user_update_email' );
 
     // set transient
     $transient_key = wppb_toolbox_email_change_request_transient_key( $current_user->ID, $new_email );

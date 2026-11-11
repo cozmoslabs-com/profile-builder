@@ -2268,6 +2268,7 @@
 <?php __("Link with LinkedIn", "profile-builder"); ?>
 <?php __("Error Receiving Request Token", "profile-builder"); ?>
 <?php __("Connection with twitter Failed", "profile-builder"); ?>
+<?php __("Login Error", "profile-builder"); ?>
 <?php __("Sign in with Twitter", "profile-builder"); ?>
 <?php __("Link with Twitter", "profile-builder"); ?>
 <?php __("Communication Preferences", "profile-builder"); ?>

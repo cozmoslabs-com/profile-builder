@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
         <div class="wppb-optin-page__content">
 
             <div class="wppb-optin-page__top">
-                <img class="wppb-option-page__logo-wordpress" src="<?php echo esc_attr( WPPB_PLUGIN_URL . '/assets/images/plugin_optin_logo_wordpress.png') ?>">
+                <img class="wppb-option-page__logo-wordpress" src="<?php echo esc_attr( WPPB_PLUGIN_URL . 'assets/images/plugin_optin_logo_wordpress.png') ?>">
 
                 <span class="wppb-optin-page__extra-icon dashicons dashicons-plus"></span>
 

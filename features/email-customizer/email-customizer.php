@@ -1275,7 +1275,7 @@ function wppb_disable_emails( $send_email, $to, $subject, $message, $context ) {
         'wppb_epaa_admin_email'       => 'wppb_admin_emailc_epaa_notification_enabled',
 	);
 
-	if ( !empty( $actions[$context] ) )
+	if ( is_string( $context ) && !empty( $actions[$context] ) )
 		$option_name = $actions[$context];
 	else
 		return $send_email;
