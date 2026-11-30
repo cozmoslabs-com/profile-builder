@@ -1233,6 +1233,14 @@ li.wppb-facet-search {
     flex-grow: 1;
 }
 
+#wppb_auth_reset_buttons {
+    margin-left: 30%;
+}
+
+#wppb_auth_resetsecret.wppb_auth_reset_button {
+    width: 100%;
+}
+
 #wppb_auth_verify_indicator,
 #wppb_auth_backup_indicator {
     pointer-events: none !important;

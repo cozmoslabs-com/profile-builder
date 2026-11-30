@@ -49,5 +49,5 @@
 
         $text = apply_filters( 'wppb_front_end_logout_text', str_replace( $meta_tags, $meta_tags_values, $atts['text'] ), $current_user );
 
-        return apply_filters( 'wppb_logout_message', '<p class="wppb-front-end-logout"><span>' . esc_html( $text ) . '</span>' . $logout_link . '</p>' );
+        return apply_filters( 'wppb_logout_message', '<p class="wppb-front-end-logout"><span>' . wppb_disarm_shortcodes( esc_html( $text ) ) . '</span>' . $logout_link . '</p>' );
     }

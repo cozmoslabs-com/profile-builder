@@ -3,7 +3,7 @@
  * Plugin Name: Profile Builder
  * Plugin URI: https://www.cozmoslabs.com/wordpress-profile-builder/
  * Description: Login, registration and edit profile shortcodes for the front-end. Also you can choose what fields should be displayed or add new (custom) ones both in the front-end and in the dashboard.
- * Version: 4.0.7
+ * Version: 4.0.8
  * Author: Cozmoslabs
  * Author URI: https://www.cozmoslabs.com/
  * Text Domain: profile-builder
@@ -11,8 +11,8 @@
  * License: GPL2
  * WC requires at least: 3.0.0
  * WC tested up to: 11.2
- * Elementor tested up to: 4.4.0
- * Elementor Pro tested up to: 4.4.0
+ * Elementor tested up to: 4.3.5
+ * Elementor Pro tested up to: 4.3.5
  *
  * == Copyright ==
  * Copyright 2014 Cozmoslabs (www.cozmoslabs.com)
@@ -173,8 +173,7 @@ function wppb_plugin_init() {
             if( file_exists( WPPB_PAID_PLUGIN_DIR . '/add-ons-advanced/file-restriction/index.php' ) )
                 include_once( WPPB_PAID_PLUGIN_DIR . '/add-ons-advanced/file-restriction/index.php' );
 
-            $wppb_module_settings = get_option('wppb_module_settings');
-            if (isset($wppb_module_settings['wppb_userListing']) && ($wppb_module_settings['wppb_userListing'] == 'show')) {
+            if ( wppb_check_if_add_on_is_active( 'wppb_userListing' ) ) {
                 add_shortcode('wppb-list-users', 'wppb_user_listing_shortcode');
             } else
                 add_shortcode('wppb-list-users', 'wppb_list_all_users_display_error');
@@ -387,7 +386,7 @@ add_action( 'plugins_loaded', 'wppb_plugin_init' );
  *
  *
  */
-define('PROFILE_BUILDER_VERSION', '4.0.7' );
+define('PROFILE_BUILDER_VERSION', '4.0.8' );
 define('WPPB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WPPB_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('WPPB_PLUGIN_BASENAME', plugin_basename(__FILE__));

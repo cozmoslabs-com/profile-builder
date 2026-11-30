@@ -1535,12 +1535,14 @@ function wppb_add_content_before_manage_fields(){
 
     <p class="cozmoslabs-description">
     <?php
-    $versions = array( 'Profile Builder Pro', 'Profile Builder Agency', 'Profile Builder Unlimited', 'Profile Builder Dev' );
+    $forms_url = admin_url( 'edit.php?post_type=wppb-rf-cpt' );
 
-	if( in_array( PROFILE_BUILDER, $versions ) )
-        esc_html_e("If you're interested in displaying different fields in the registration and edit profile forms, please use the Multiple Registration & Edit Profile Forms Add-ons.", 'profile-builder');
+    if( wppb_fb_multiple_forms_available() )
+        /* translators: %s: URL of the Profile Builder Forms page */
+        echo wp_kses_post( sprintf( __( 'To display different fields in the registration and edit profile forms, go to Profile Builder &rarr; <a href="%s">Forms</a> and click Add New.', 'profile-builder' ), esc_url( $forms_url ) ) );
     else
-        esc_html_e( "With Profile Builder Pro you can display different fields in the registration and edit profile forms, using the Multiple Registration & Edit Profile Forms add-on.", "profile-builder" )
+        /* translators: %s: URL of the Profile Builder Forms page */
+        echo wp_kses_post( sprintf( __( 'Additional registration and edit profile forms with different fields are included in Profile Builder Pro. Manage your forms from Profile Builder &rarr; <a href="%s">Forms</a>.', 'profile-builder' ), esc_url( $forms_url ) ) );
     ?>
     </p>
 <?php

@@ -32,7 +32,7 @@ function wppb_toolbox_usermeta_handler( $atts, $content=null){
 		$atts['wpautop'] = '';
 	}
 
-	if( isset( $atts['key'] ) && in_array( $atts['key'], array( 'user_pass', 'user_activation_key' ) ) )
+	if( isset( $atts['key'] ) && wppb_toolbox_usermeta_is_private_key( $atts['key'] ) )
 		return;
 
 	$user = new WP_User( $user_id );
@@ -92,4 +92,15 @@ function wppb_toolbox_usermeta_handler( $atts, $content=null){
 	}
 
 	return;
+}
+
+/**
+ * Keys the shortcode never prints: the password hash, the reset key, and the Two-Factor Authentication secret and
+ * backup codes. The 2FA keys are user options, so a blog prefix (wp_, wp_2_) may precede them
+ */
+function wppb_toolbox_usermeta_is_private_key( $key ){
+
+	$key = strtolower( trim( (string) $key ) );
+
+	return in_array( $key, array( 'user_pass', 'user_activation_key' ), true ) || 1 === preg_match( '/(^|_)wppb_auth_(secret|backup_codes)$/', $key );
 }

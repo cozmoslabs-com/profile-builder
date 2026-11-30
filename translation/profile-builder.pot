@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11 07:24+0000\n"
+"POT-Creation-Date: 2026-11-30 08:57+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -35,7 +35,7 @@ msgstr ""
 msgid "To activate this add-on, you must first %senter your license key%s."
 msgstr ""
 
-#: admin/add-ons.php:41, admin/add-ons.php:42
+#: admin/add-ons.php:41, admin/add-ons.php:42, admin/basic-info.php:213
 msgid "Pro Add-ons"
 msgstr ""
 
@@ -47,47 +47,47 @@ msgstr ""
 msgid "Get access to these Add-ons with a Pro or Agency license. %sBuy now%s"
 msgstr ""
 
-#: admin/add-ons.php:52, admin/basic-info.php:213, add-ons/user-listing/userlisting.php:14, add-ons/user-listing/userlisting.php:15, add-ons/user-listing/userlisting.php:20, add-ons/user-listing/userlisting.php:26, admin/setup-wizard/view-tab-addons.php:15, assets/misc/elementor/widgets/class-pb-widget-ul.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:107
+#: admin/add-ons.php:52, admin/basic-info.php:285, add-ons/user-listing/userlisting.php:14, add-ons/user-listing/userlisting.php:15, add-ons/user-listing/userlisting.php:20, add-ons/user-listing/userlisting.php:26, admin/setup-wizard/view-tab-addons.php:15, assets/misc/elementor/widgets/class-pb-widget-ul.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:107
 msgid "User Listing"
 msgstr ""
 
-#: admin/add-ons.php:53, admin/setup-wizard/view-tab-addons.php:18
+#: admin/add-ons.php:53, admin/basic-info.php:289, admin/setup-wizard/view-tab-addons.php:18
 msgid "Easy to edit templates for listing your users as well as creating single user pages."
 msgstr ""
 
-#: admin/add-ons.php:59, admin/basic-info.php:223, add-ons/custom-redirects/custom_redirects_admin.php:36, add-ons/custom-redirects/custom_redirects_admin.php:37, admin/setup-wizard/view-tab-addons.php:22
+#: admin/add-ons.php:59, admin/basic-info.php:292, add-ons/custom-redirects/custom_redirects_admin.php:36, add-ons/custom-redirects/custom_redirects_admin.php:37, admin/setup-wizard/view-tab-addons.php:22
 msgid "Custom Redirects"
 msgstr ""
 
-#: admin/add-ons.php:60
+#: admin/add-ons.php:60, admin/basic-info.php:296
 msgid "Redirect users after login, after they first register or when they try to access the default WordPress dashboard, login, lost password and registration forms."
 msgstr ""
 
-#: admin/add-ons.php:66, add-ons-advanced/file-restriction/includes/file-restriction-admin.php:43
+#: admin/add-ons.php:66, admin/basic-info.php:313, add-ons-advanced/file-restriction/includes/file-restriction-admin.php:43
 msgid "Files Restriction"
 msgstr ""
 
-#: admin/add-ons.php:67
+#: admin/add-ons.php:67, admin/basic-info.php:317
 msgid "Protect your Media Library by restricting direct links to media files according to user roles."
 msgstr ""
 
-#: admin/add-ons.php:73, admin/basic-info.php:238
+#: admin/add-ons.php:73, admin/basic-info.php:320
 msgid "Repeater Fields"
 msgstr ""
 
-#: admin/add-ons.php:74
+#: admin/add-ons.php:74, admin/basic-info.php:324
 msgid "The Repeater Field Module makes it really easy to add repeater front-end fields or groups of fields to your user profile. Integration with both the Email Customizer and User Listing modules, makes creating advanced user profiles possible."
 msgstr ""
 
-#: admin/add-ons.php:80, add-ons-advanced/buddypress/includes/buddypress-page.php:28, add-ons-advanced/buddypress/includes/buddypress-page.php:28
+#: admin/add-ons.php:80, admin/basic-info.php:327, add-ons-advanced/buddypress/includes/buddypress-page.php:28, add-ons-advanced/buddypress/includes/buddypress-page.php:28
 msgid "BuddyPress"
 msgstr ""
 
-#: admin/add-ons.php:81
+#: admin/add-ons.php:81, admin/basic-info.php:331
 msgid "This integration add-on allows extending BuddyPress user profiles with Profile Builder user fields."
 msgstr ""
 
-#: admin/add-ons.php:90, admin/add-ons.php:91
+#: admin/add-ons.php:90, admin/add-ons.php:91, admin/basic-info.php:233
 msgid "Basic Add-ons"
 msgstr ""
 
@@ -99,99 +99,99 @@ msgstr ""
 msgid "Get access to these Add-ons with a Basic, Pro or Agency license. %sBuy now%s"
 msgstr ""
 
-#: admin/add-ons.php:96, add-ons-advanced/form-fields-in-columns/index.php:68, add-ons-advanced/form-fields-in-columns/index.php:72
+#: admin/add-ons.php:96, admin/basic-info.php:336, add-ons-advanced/form-fields-in-columns/index.php:68, add-ons-advanced/form-fields-in-columns/index.php:72
 msgid "Form Fields in Columns"
 msgstr ""
 
-#: admin/add-ons.php:97
+#: admin/add-ons.php:97, admin/basic-info.php:340
 msgid "Extends the functionality of Profile Builder by adding the possibility to organize fields in columns."
 msgstr ""
 
-#: admin/add-ons.php:104, add-ons-advanced/social-connect/index.php:227, add-ons-advanced/social-connect/index.php:228, add-ons-advanced/social-connect/index.php:339, add-ons-advanced/social-connect/index.php:343, admin/setup-wizard/view-tab-addons.php:39
+#: admin/add-ons.php:104, admin/basic-info.php:343, add-ons-advanced/social-connect/index.php:223, add-ons-advanced/social-connect/index.php:224, add-ons-advanced/social-connect/index.php:335, add-ons-advanced/social-connect/index.php:339, admin/setup-wizard/view-tab-addons.php:39
 msgid "Social Connect"
 msgstr ""
 
-#: admin/add-ons.php:105, admin/setup-wizard/view-tab-addons.php:42
+#: admin/add-ons.php:105, admin/basic-info.php:347, admin/setup-wizard/view-tab-addons.php:42
 msgid "Easily configure and enable social login on your website. Users can login with social platforms like Facebook, Google or X."
 msgstr ""
 
-#: admin/add-ons.php:112, add-ons-advanced/woocommerce/woosync-page.php:26, add-ons-advanced/woocommerce/woosync-page.php:26, add-ons-advanced/woocommerce/woosync-page.php:80
+#: admin/add-ons.php:112, admin/basic-info.php:350, add-ons-advanced/woocommerce/woosync-page.php:26, add-ons-advanced/woocommerce/woosync-page.php:26, add-ons-advanced/woocommerce/woosync-page.php:80
 msgid "WooCommerce Sync"
 msgstr ""
 
-#: admin/add-ons.php:113
+#: admin/add-ons.php:113, admin/basic-info.php:354
 msgid "Syncs Profile Builder with WooCommerce, allowing you to manage the user Shipping and Billing fields from WooCommerce with Profile Builder."
 msgstr ""
 
-#: admin/add-ons.php:120, admin/setup-wizard/view-tab-addons.php:32
+#: admin/add-ons.php:120, admin/basic-info.php:357, admin/setup-wizard/view-tab-addons.php:32
 msgid "Multi Step Forms"
 msgstr ""
 
-#: admin/add-ons.php:121, admin/setup-wizard/view-tab-addons.php:35
+#: admin/add-ons.php:121, admin/basic-info.php:361, admin/setup-wizard/view-tab-addons.php:35
 msgid "Extends the functionality of Profile Builder by adding the possibility of having multi-page registration and edit-profile forms."
 msgstr ""
 
-#: admin/add-ons.php:128, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:13, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:13
+#: admin/add-ons.php:128, admin/basic-info.php:364, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:13, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:13
 msgid "MailChimp"
 msgstr ""
 
-#: admin/add-ons.php:129
+#: admin/add-ons.php:129, admin/basic-info.php:368
 msgid "Easily associate MailChimp list fields with Profile Builder fields and set advanced settings for each list."
 msgstr ""
 
-#: admin/add-ons.php:136, add-ons-advanced/bbpress/bbpress-page.php:26, add-ons-advanced/bbpress/bbpress-page.php:26
+#: admin/add-ons.php:136, admin/basic-info.php:371, add-ons-advanced/bbpress/bbpress-page.php:26, add-ons-advanced/bbpress/bbpress-page.php:26
 msgid "bbPress"
 msgstr ""
 
-#: admin/add-ons.php:137
+#: admin/add-ons.php:137, admin/basic-info.php:375
 msgid "This add-on allows you to integrate Profile Builder with the popular forums plugin, bbPress."
 msgstr ""
 
-#: admin/add-ons.php:144, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:13, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:13, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:97, add-ons-advanced/campaign-monitor/admin/manage-fields.php:48
+#: admin/add-ons.php:144, admin/basic-info.php:378, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:13, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:13, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:97, add-ons-advanced/campaign-monitor/admin/manage-fields.php:48
 msgid "Campaign Monitor"
 msgstr ""
 
-#: admin/add-ons.php:145
+#: admin/add-ons.php:145, admin/basic-info.php:382
 msgid "Easily associate Campaign Monitor client list fields with Profile Builder fields. Use Profile Builder Campaign Monitor Widget to add more subscribers to your lists."
 msgstr ""
 
-#: admin/add-ons.php:152
+#: admin/add-ons.php:152, admin/basic-info.php:385
 msgid "Field Visibility"
 msgstr ""
 
-#: admin/add-ons.php:153
+#: admin/add-ons.php:153, admin/basic-info.php:389
 msgid "Extends the functionality of Profile Builder by allowing you to change visibility options for the extra fields."
 msgstr ""
 
-#: admin/add-ons.php:160, add-ons-advanced/edit-profile-approved-by-admin/index.php:169
+#: admin/add-ons.php:160, admin/basic-info.php:392, add-ons-advanced/edit-profile-approved-by-admin/index.php:169
 msgid "Edit Profile Approved by Admin"
 msgstr ""
 
-#: admin/add-ons.php:161
+#: admin/add-ons.php:161, admin/basic-info.php:396
 msgid "Extends the functionality of Profile Builder by allowing administrators to approve profile changes made by users on individual fields."
 msgstr ""
 
-#: admin/add-ons.php:168
+#: admin/add-ons.php:168, admin/basic-info.php:399
 msgid "Custom Profile Menus"
 msgstr ""
 
-#: admin/add-ons.php:169
+#: admin/add-ons.php:169, admin/basic-info.php:403
 msgid "Add custom menu items like Login/Logout or just Logout button and Login/Register/Edit Profile in iFrame Popup."
 msgstr ""
 
-#: admin/add-ons.php:176
+#: admin/add-ons.php:176, admin/basic-info.php:406
 msgid "MailPoet"
 msgstr ""
 
-#: admin/add-ons.php:177
+#: admin/add-ons.php:177, admin/basic-info.php:410
 msgid "Allow users to subscribe to your MailPoet lists directly from the Register and Edit Profile forms."
 msgstr ""
 
-#: admin/add-ons.php:184, admin/advanced-settings/includes/views/view-forms.php:168
+#: admin/add-ons.php:184, admin/basic-info.php:413, admin/advanced-settings/includes/views/view-forms.php:168
 msgid "Progress Bar"
 msgstr ""
 
-#: admin/add-ons.php:185
+#: admin/add-ons.php:185, admin/basic-info.php:417
 msgid "Display a live completion progress bar on your Register and Edit Profile forms."
 msgstr ""
 
@@ -251,7 +251,7 @@ msgstr ""
 msgid "This add-on plugin adds a GDPR Communication preferences field to Profile Builder."
 msgstr ""
 
-#: admin/add-ons.php:257, admin/basic-info.php:251
+#: admin/add-ons.php:257, admin/basic-info.php:257
 msgid "Recommended Plugins"
 msgstr ""
 
@@ -267,11 +267,11 @@ msgstr ""
 msgid "Translate your Profile Builder forms with a WordPress translation plugin that anyone can use. It offers a simpler way to translate WordPress sites, with full support for WooCommerce and site builders."
 msgstr ""
 
-#: admin/add-ons.php:270, admin/pms-cross-promotion.php:67
+#: admin/add-ons.php:270, admin/pms-cross-promotion.php:113
 msgid "Paid Member Subscriptions"
 msgstr ""
 
-#: admin/add-ons.php:271
+#: admin/add-ons.php:271, admin/basic-info.php:441
 msgid "Unlock the Subscriptions Field in Profile Builder and offer paid memberships for your site. With Paid Member Subscriptions your registration forms will allow your users to sign up for paid accounts."
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Login is set to be done using the Email. This field will NOT appear in the front-end! ( you can change these settings under the \"%s\" tab )"
 msgstr ""
 
-#: admin/admin-functions.php:38, admin/general-settings.php:11, add-ons-advanced/social-connect/index.php:1005
+#: admin/admin-functions.php:38, admin/general-settings.php:11, add-ons-advanced/social-connect/index.php:986
 msgid "General Settings"
 msgstr ""
 
@@ -335,15 +335,15 @@ msgstr ""
 msgid "Very weak"
 msgstr ""
 
-#: admin/admin-functions.php:136, admin/general-settings.php:324, features/functions.php:907, features/functions.php:931
+#: admin/admin-functions.php:136, admin/general-settings.php:324, features/functions.php:982, features/functions.php:1006
 msgid "Weak"
 msgstr ""
 
-#: admin/admin-functions.php:136, admin/general-settings.php:325, features/functions.php:907, features/functions.php:931
+#: admin/admin-functions.php:136, admin/general-settings.php:325, features/functions.php:982, features/functions.php:1006
 msgid "Medium"
 msgstr ""
 
-#: admin/admin-functions.php:136, admin/general-settings.php:326, features/functions.php:907, features/functions.php:931
+#: admin/admin-functions.php:136, admin/general-settings.php:326, features/functions.php:982, features/functions.php:1006
 msgid "Strong"
 msgstr ""
 
@@ -359,7 +359,7 @@ msgstr ""
 msgid "Add Field"
 msgstr ""
 
-#: admin/admin-functions.php:208, admin/general-settings.php:114, admin/general-settings.php:114, add-ons-advanced/social-connect/index.php:284, add-ons-free/user-profile-picture/metronet-profile-picture.php:891
+#: admin/admin-functions.php:208, admin/general-settings.php:114, admin/general-settings.php:114, add-ons-advanced/social-connect/index.php:280, add-ons-free/user-profile-picture/metronet-profile-picture.php:891
 msgid "Settings"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Introducing the new Profile Builder Form Builder."
 msgstr ""
 
-#: admin/admin-functions.php:737, admin/register-version.php:316, admin/register-version.php:301, admin/register-version.php:283, admin/review.php:111, features/functions.php:159, add-ons-advanced/file-restriction/index.php:156, add-ons-advanced/social-connect/index.php:1161, front-end/default-fields/recaptcha/recaptcha.php:1093, front-end/extra-fields/international-telephone-input/international-telephone-input.php:60
+#: admin/admin-functions.php:737, admin/register-version.php:339, admin/register-version.php:324, admin/register-version.php:306, admin/review.php:111, features/functions.php:159, add-ons-advanced/file-restriction/index.php:156, add-ons-advanced/social-connect/index.php:1142, front-end/default-fields/recaptcha/recaptcha.php:1105, front-end/extra-fields/international-telephone-input/international-telephone-input.php:60
 msgid "Dismiss this notice."
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "Before You Go"
 msgstr ""
 
-#: admin/admin-functions.php:884, admin/admin-functions.php:1055, features/functions.php:2020
+#: admin/admin-functions.php:884, admin/admin-functions.php:1055, features/functions.php:2120
 msgid "Profile Builder"
 msgstr ""
 
@@ -576,252 +576,321 @@ msgstr ""
 msgid "Create Form Pages"
 msgstr ""
 
-#: admin/basic-info.php:94
+#: admin/basic-info.php:92
 msgid "Extra Features"
 msgstr ""
 
-#: admin/basic-info.php:95
+#: admin/basic-info.php:93
 msgid "Features that give you more control over your users, increased security and help you fight user registration spam."
 msgstr ""
 
-#: admin/basic-info.php:96
+#: admin/basic-info.php:94
 msgid "Enable extra features"
 msgstr ""
 
-#: admin/basic-info.php:100, assets/misc/elementor/widgets/class-pb-widget-l.php:66, assets/misc/elementor/widgets/class-pb-widget-rp.php:26
+#: admin/basic-info.php:98, assets/misc/elementor/widgets/class-pb-widget-l.php:66, assets/misc/elementor/widgets/class-pb-widget-rp.php:26
 msgid "Recover Password"
 msgstr ""
 
-#: admin/basic-info.php:101
+#: admin/basic-info.php:99
 msgid "Allow users to recover their password in the front-end using the %s."
 msgstr ""
 
-#: admin/basic-info.php:106, admin/general-settings.php:243, admin/general-settings.php:259, features/admin-approval/admin-approval.php:27, features/admin-approval/admin-approval.php:470, features/admin-approval/admin-approval.php:454, features/admin-approval/class-admin-approval.php:504, features/admin-approval/class-admin-approval.php:577
+#: admin/basic-info.php:104, admin/general-settings.php:243, admin/general-settings.php:259, features/admin-approval/admin-approval.php:27, features/admin-approval/admin-approval.php:470, features/admin-approval/admin-approval.php:454, features/admin-approval/class-admin-approval.php:504, features/admin-approval/class-admin-approval.php:577
 msgid "Admin Approval"
 msgstr ""
 
-#: admin/basic-info.php:109, admin/basic-info.php:159
+#: admin/basic-info.php:107, admin/basic-info.php:152, admin/basic-info.php:192
 msgid "Only available in %1$s BASIC & PRO %2$s versions"
 msgstr ""
 
-#: admin/basic-info.php:112, admin/general-settings.php:246
+#: admin/basic-info.php:110, admin/general-settings.php:246
 msgid "You decide who is a user on your website. Get notified via email or approve multiple users at once from the WordPress UI."
 msgstr ""
 
-#: admin/basic-info.php:116, admin/general-settings.php:199
+#: admin/basic-info.php:114, admin/general-settings.php:199
 msgid "Email Confirmation"
 msgstr ""
 
-#: admin/basic-info.php:117
+#: admin/basic-info.php:115
 msgid "Make sure users sign up with genuine emails. On registration users will receive a notification to confirm their email address."
 msgstr ""
 
-#: admin/basic-info.php:121, admin/general-settings.php:12, admin/setup-wizard/view-tab-general.php:62, features/content-restriction/content-restriction-meta-box.php:222, features/content-restriction/content-restriction.php:27, features/content-restriction/content-restriction.php:27, features/content-restriction/content-restriction.php:104
+#: admin/basic-info.php:119, admin/general-settings.php:12, admin/setup-wizard/view-tab-general.php:62, features/content-restriction/content-restriction-meta-box.php:222, features/content-restriction/content-restriction.php:27, features/content-restriction/content-restriction.php:27, features/content-restriction/content-restriction.php:110
 msgid "Content Restriction"
 msgstr ""
 
-#: admin/basic-info.php:122
+#: admin/basic-info.php:120
 msgid "Restrict users from accessing certain pages, posts or custom post types based on user role or logged-in status."
 msgstr ""
 
-#: admin/basic-info.php:126, admin/general-settings.php:36, admin/general-settings.php:30
+#: admin/basic-info.php:124, admin/general-settings.php:36, admin/general-settings.php:30
 msgid "Email Customizer"
 msgstr ""
 
-#: admin/basic-info.php:127
+#: admin/basic-info.php:125
 msgid "Personalize all emails sent to your users or admins. On registration, email confirmation, admin approval / un-approval."
 msgstr ""
 
-#: admin/basic-info.php:131
+#: admin/basic-info.php:129
 msgid "Minimum Password Length and Strength Meter"
 msgstr ""
 
-#: admin/basic-info.php:132
+#: admin/basic-info.php:130
 msgid "Eliminate weak passwords altogether by setting a minimum password length and enforcing a certain password strength."
 msgstr ""
 
-#: admin/basic-info.php:136
+#: admin/basic-info.php:134
 msgid "Login with Email or Username"
 msgstr ""
 
-#: admin/basic-info.php:137
+#: admin/basic-info.php:135
 msgid "Allow users to log in with their email or username when accessing your site."
 msgstr ""
 
-#: admin/basic-info.php:141, admin/general-settings.php:799, admin/setup-wizard/view-tab-general.php:74, features/roles-editor/roles-editor.php:69, features/roles-editor/roles-editor.php:70, features/roles-editor/roles-editor.php:265, features/roles-editor/roles-editor.php:266, features/roles-editor/roles-editor.php:271, features/roles-editor/roles-editor.php:278
+#: admin/basic-info.php:139, admin/general-settings.php:799, admin/setup-wizard/view-tab-general.php:74, features/roles-editor/roles-editor.php:69, features/roles-editor/roles-editor.php:70, features/roles-editor/roles-editor.php:265, features/roles-editor/roles-editor.php:266, features/roles-editor/roles-editor.php:271, features/roles-editor/roles-editor.php:278
 msgid "Roles Editor"
 msgstr ""
 
-#: admin/basic-info.php:142
+#: admin/basic-info.php:140
 msgid "Add, remove, clone and edit roles and also capabilities for these roles."
 msgstr ""
 
-#: admin/basic-info.php:156
+#: admin/basic-info.php:149
 msgid "Customize Your Forms The Way You Want"
 msgstr ""
 
-#: admin/basic-info.php:162
+#: admin/basic-info.php:155
 msgid "With Extra Profile Fields you can create the exact Registration Form your project needs."
 msgstr ""
 
-#: admin/basic-info.php:167
+#: admin/basic-info.php:160
 msgid "Get started with extra fields"
 msgstr ""
 
-#: admin/basic-info.php:165
+#: admin/basic-info.php:158
 msgid "Extra Profile Fields are available in Basic or PRO versions"
 msgstr ""
 
-#: admin/basic-info.php:172
+#: admin/basic-info.php:165
 msgid "Generic Uploads"
 msgstr ""
 
-#: admin/basic-info.php:173
+#: admin/basic-info.php:166
 msgid "Agree To Terms"
 msgstr ""
 
-#: admin/basic-info.php:174
+#: admin/basic-info.php:167
 msgid "Datepicker"
 msgstr ""
 
-#: admin/basic-info.php:175
+#: admin/basic-info.php:168
 msgid "Timepicker"
 msgstr ""
 
-#: admin/basic-info.php:176
+#: admin/basic-info.php:169
 msgid "Colorpicker"
 msgstr ""
 
-#: admin/basic-info.php:177
+#: admin/basic-info.php:170
 msgid "Country Select"
 msgstr ""
 
-#: admin/basic-info.php:178
+#: admin/basic-info.php:171
 msgid "Currency Select"
 msgstr ""
 
-#: admin/basic-info.php:179
+#: admin/basic-info.php:172
 msgid "Timezone Select"
 msgstr ""
 
-#: admin/basic-info.php:180
+#: admin/basic-info.php:173
 msgid "Map"
 msgstr ""
 
-#: admin/basic-info.php:181
+#: admin/basic-info.php:174
 msgid "Select 2 (Multiple)"
 msgstr ""
 
-#: admin/basic-info.php:182, add-ons-advanced/woocommerce/billing-fields.php:18
+#: admin/basic-info.php:175, add-ons-advanced/woocommerce/billing-fields.php:18
 msgid "Phone"
 msgstr ""
 
-#: admin/basic-info.php:183
+#: admin/basic-info.php:176
 msgid "Hidden Input"
 msgstr ""
 
-#: admin/basic-info.php:184
+#: admin/basic-info.php:177
 msgid "Number"
 msgstr ""
 
-#: admin/basic-info.php:185
+#: admin/basic-info.php:178
 msgid "Validation"
 msgstr ""
 
-#: admin/basic-info.php:186
+#: admin/basic-info.php:179
 msgid "Select CPT"
 msgstr ""
 
-#: admin/basic-info.php:187
+#: admin/basic-info.php:180
 msgid "HTML"
 msgstr ""
 
-#: admin/basic-info.php:196
+#: admin/basic-info.php:189
 msgid "Powerful Add-ons"
 msgstr ""
 
-#: admin/basic-info.php:199
-msgid "Only available in %1$s PRO %2$s version"
-msgstr ""
-
-#: admin/basic-info.php:202
+#: admin/basic-info.php:195
 msgid "Everything you will need to manage your users is probably already available using the Pro Add-ons."
 msgstr ""
 
-#: admin/basic-info.php:205
+#: admin/basic-info.php:198
 msgid "Enable your add-ons"
 msgstr ""
 
-#: admin/basic-info.php:208
+#: admin/basic-info.php:201
 msgid "Find out more about PRO Modules"
 msgstr ""
 
-#: admin/basic-info.php:218
-msgid "Display your users in the frontend of your website, and customize how they are presented according to your preferences."
+#. translators: %s: comma-separated list of the plans that include the add-on
+#: admin/basic-info.php:220, admin/basic-info.php:240
+msgid "Included in: %s"
 msgstr ""
 
-#: admin/basic-info.php:216
-msgid "Easy to edit templates for listing your website users as well as creating single user pages. Shortcode based, offering many options to customize your listings."
-msgstr ""
-
-#: admin/basic-info.php:224
-msgid "Keep your users out of the WordPress dashboard, redirect them to the front-page after login or registration, everything is just a few clicks away."
+#: admin/basic-info.php:220, admin/basic-info.php:240
+msgid "Pro"
 msgstr ""
 
 #: admin/basic-info.php:228
+msgid "Get Pro Add-ons"
+msgstr ""
+
+#: admin/basic-info.php:226
+msgid "Activate Pro Add-ons"
+msgstr ""
+
+#: admin/basic-info.php:240
+msgid "Basic"
+msgstr ""
+
+#: admin/basic-info.php:248
+msgid "Get Basic Add-ons"
+msgstr ""
+
+#: admin/basic-info.php:246
+msgid "Activate Basic Add-ons"
+msgstr ""
+
+#: admin/basic-info.php:299
 msgid "Multiple Registration Forms"
 msgstr ""
 
-#: admin/basic-info.php:229
+#: admin/basic-info.php:303
 msgid "Set up multiple registration forms with different fields for certain user roles. Capture different information from different types of users."
 msgstr ""
 
-#: admin/basic-info.php:233
+#: admin/basic-info.php:306
 msgid "Multiple Edit-profile Forms"
 msgstr ""
 
-#: admin/basic-info.php:234
+#: admin/basic-info.php:310
 msgid "Allow different user roles to edit their specific information. Set up multiple edit-profile forms with different fields for certain user roles."
 msgstr ""
 
-#: admin/basic-info.php:239
-msgid "Set up a repeating group of fields on register and edit profile forms. Limit the number of repeated groups for each user role."
-msgstr ""
-
-#: admin/basic-info.php:260
-msgid "Paid user profiles with Profile Builder and Paid Member Subscriptions"
-msgstr ""
-
-#: admin/basic-info.php:263, admin/pms-cross-promotion.php:64
-msgid "One of the most requested features in Profile Builder was for users to be able to pay for an account."
-msgstr ""
-
-#: admin/basic-info.php:264, admin/pms-cross-promotion.php:66
-msgid "Now that is possible using the free WordPress plugin - "
-msgstr ""
-
-#: admin/basic-info.php:276
-msgid "Easily translate your entire WordPress website"
-msgstr ""
-
-#: admin/basic-info.php:279
+#: admin/basic-info.php:449
 msgid "Translate your Profile Builder forms with a WordPress translation plugin that anyone can use."
 msgstr ""
 
-#: admin/basic-info.php:280
+#: admin/basic-info.php:449
 msgid "It offers a simpler way to translate WordPress sites, with full support for WooCommerce and site builders."
 msgstr ""
 
-#: admin/basic-info.php:292
-msgid "Save time and money using automations"
+#: admin/basic-info.php:457
+msgid "Easily create powerful no-code automations that connect your WordPress website, plugins and apps together."
 msgstr ""
 
-#: admin/basic-info.php:295
-msgid "Create no-code automations and workflows on your WordPress site."
+#: admin/basic-info.php:533
+msgid "Install & Activate"
 msgstr ""
 
-#: admin/basic-info.php:296
-msgid "Integrates with both Profile Builder and Paid Member Subscriptions."
+#: admin/basic-info.php:539, admin/pms-cross-promotion.php:150, admin/pms-cross-promotion.php:189, admin/pms-cross-promotion.php:274, add-ons/user-listing/userlisting.php:3569, features/two-factor-authentication/class-two-factor-authentication.php:231, features/two-factor-authentication/class-two-factor-authentication.php:442
+msgid "Activate"
+msgstr ""
+
+#: admin/basic-info.php:549, admin/pms-cross-promotion.php:162, admin/pms-cross-promotion.php:193, admin/pms-cross-promotion.php:278
+msgid "Deactivate"
+msgstr ""
+
+#: admin/basic-info.php:552
+msgid "Network Active"
+msgstr ""
+
+#: admin/basic-info.php:596, admin/basic-info.php:640, add-ons-advanced/social-connect/index.php:1141
+msgid "Learn More"
+msgstr ""
+
+#: admin/basic-info.php:625
+msgid "Plugin is <strong>active</strong>"
+msgstr ""
+
+#: admin/basic-info.php:622
+msgid "Plugin is <strong>inactive</strong>"
+msgstr ""
+
+#: admin/basic-info.php:619
+msgid "Compatible with Profile Builder."
+msgstr ""
+
+#: admin/basic-info.php:630, admin/pms-cross-promotion.php:177
+msgid "Free"
+msgstr ""
+
+#: admin/basic-info.php:668
+msgid "Installing..."
+msgstr ""
+
+#: admin/basic-info.php:669
+msgid "Activating..."
+msgstr ""
+
+#: admin/basic-info.php:670
+msgid "Deactivating..."
+msgstr ""
+
+#: admin/basic-info.php:672
+msgid "Something went wrong. Please try again from the Plugins page."
+msgstr ""
+
+#: admin/basic-info.php:673
+msgid "Install it from the Plugins page."
+msgstr ""
+
+#: admin/basic-info.php:694
+msgid "Invalid request."
+msgstr ""
+
+#: admin/basic-info.php:697
+msgid "You are not allowed to manage this plugin."
+msgstr ""
+
+#: admin/basic-info.php:704, admin/basic-info.php:759
+msgid "You are not allowed to install plugins."
+msgstr ""
+
+#: admin/basic-info.php:734
+msgid "You are not allowed to deactivate this plugin."
+msgstr ""
+
+#: admin/basic-info.php:737
+msgid "You cannot deactivate this plugin as other plugins require it."
+msgstr ""
+
+#: admin/basic-info.php:724
+msgid "You are not allowed to activate this plugin."
+msgstr ""
+
+#: admin/basic-info.php:787
+msgid "Unable to connect to the filesystem. Please install the plugin from the Plugins page."
 msgstr ""
 
 #: admin/dashboard.php:11, admin/dashboard.php:39
@@ -912,7 +981,7 @@ msgstr ""
 msgid "Use these shortcodes to quickly setup and customize your membership website."
 msgstr ""
 
-#: admin/dashboard.php:145, front-end/class-formbuilder.php:549, front-end/login.php:650, add-ons-advanced/custom-profile-menus/index.php:305, add-ons-advanced/custom-profile-menus/wppb-custom-profile-menus.php:77, assets/misc/elementor/widgets/class-pb-widget-rf.php:32
+#: admin/dashboard.php:145, front-end/class-formbuilder.php:549, front-end/login.php:647, add-ons-advanced/custom-profile-menus/index.php:305, add-ons-advanced/custom-profile-menus/wppb-custom-profile-menus.php:77, assets/misc/elementor/widgets/class-pb-widget-rf.php:32
 msgid "Register"
 msgstr ""
 
@@ -940,7 +1009,7 @@ msgstr ""
 msgid "Allow members to edit their account information."
 msgstr ""
 
-#: admin/dashboard.php:178, admin/pms-cross-promotion.php:84
+#: admin/dashboard.php:178, admin/pms-cross-promotion.php:130
 msgid "Restrict Content"
 msgstr ""
 
@@ -1116,11 +1185,11 @@ msgstr ""
 msgid "Username and Email"
 msgstr ""
 
-#: admin/general-settings.php:298, admin/manage-fields.php:431, front-end/login.php:357, front-end/login.php:371, front-end/login.php:599, add-ons/custom-redirects/custom_redirects_admin.php:83, add-ons/user-listing/userlisting.php:136, add-ons/user-listing/userlisting.php:381, add-ons/user-listing/userlisting.php:570, add-ons/user-listing/userlisting.php:1094, add-ons/user-listing/userlisting.php:3166, features/admin-approval/class-admin-approval.php:204, features/email-confirmation/class-email-confirmation.php:194, features/email-customizer/email-customizer.php:30, admin/advanced-settings/includes/views/view-fields.php:106
+#: admin/general-settings.php:298, admin/manage-fields.php:431, front-end/login.php:356, front-end/login.php:370, front-end/login.php:585, add-ons/custom-redirects/custom_redirects_admin.php:83, add-ons/user-listing/userlisting.php:135, add-ons/user-listing/userlisting.php:380, add-ons/user-listing/userlisting.php:569, add-ons/user-listing/userlisting.php:1093, add-ons/user-listing/userlisting.php:3165, features/admin-approval/class-admin-approval.php:204, features/email-confirmation/class-email-confirmation.php:194, features/email-customizer/email-customizer.php:30, admin/advanced-settings/includes/views/view-fields.php:106
 msgid "Username"
 msgstr ""
 
-#: admin/general-settings.php:299, front-end/login.php:594, front-end/recover.php:119, add-ons/user-listing/userlisting.php:142, add-ons/user-listing/userlisting.php:568, add-ons/user-listing/userlisting.php:1100, add-ons/user-listing/userlisting.php:3167, features/admin-approval/class-admin-approval.php:207, features/email-confirmation/class-email-confirmation.php:195, features/email-customizer/email-customizer.php:31, add-ons-free/gdpr-communication-preferences/admin/manage-fields.php:27, add-ons-free/gdpr-communication-preferences/front-end/gdpr-communication-preferences.php:12, admin/advanced-settings/includes/shortcodes/resend-activation.php:11, admin/advanced-settings/includes/shortcodes/resend-activation.php:12
+#: admin/general-settings.php:299, front-end/login.php:580, front-end/recover.php:119, add-ons/user-listing/userlisting.php:141, add-ons/user-listing/userlisting.php:567, add-ons/user-listing/userlisting.php:1099, add-ons/user-listing/userlisting.php:3166, features/admin-approval/class-admin-approval.php:207, features/email-confirmation/class-email-confirmation.php:195, features/email-customizer/email-customizer.php:31, add-ons-free/gdpr-communication-preferences/admin/manage-fields.php:27, add-ons-free/gdpr-communication-preferences/front-end/gdpr-communication-preferences.php:12, admin/advanced-settings/includes/shortcodes/resend-activation.php:11, admin/advanced-settings/includes/shortcodes/resend-activation.php:12
 msgid "Email"
 msgstr ""
 
@@ -1156,7 +1225,7 @@ msgstr ""
 msgid "Password Recovery Page"
 msgstr ""
 
-#: admin/general-settings.php:337, add-ons/user-listing/userlisting.php:731, add-ons/user-listing/userlisting.php:728, add-ons/user-listing/userlisting.php:726, add-ons/user-listing/userlisting.php:709, add-ons/user-listing/userlisting.php:706, add-ons/user-listing/userlisting.php:704, add-ons-advanced/bbpress/bbpress-page.php:103, add-ons-advanced/bbpress/bbpress-page.php:134, add-ons-advanced/woocommerce/woosync-page.php:94, add-ons-advanced/woocommerce/woosync-page.php:125, features/content-restriction/content-restriction.php:148, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:598, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:256, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:331
+#: admin/general-settings.php:337, add-ons/user-listing/userlisting.php:730, add-ons/user-listing/userlisting.php:727, add-ons/user-listing/userlisting.php:725, add-ons/user-listing/userlisting.php:708, add-ons/user-listing/userlisting.php:705, add-ons/user-listing/userlisting.php:703, add-ons-advanced/bbpress/bbpress-page.php:103, add-ons-advanced/bbpress/bbpress-page.php:134, add-ons-advanced/woocommerce/woosync-page.php:94, add-ons-advanced/woocommerce/woosync-page.php:125, features/content-restriction/content-restriction.php:154, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:598, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:256, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:331
 msgid "None"
 msgstr ""
 
@@ -1164,7 +1233,7 @@ msgstr ""
 msgid "Select the page which contains the \"[wppb-recover-password]\" shortcode."
 msgstr ""
 
-#: admin/general-settings.php:364, admin/general-settings.php:376, features/two-factor-authentication/class-two-factor-authentication.php:145, features/two-factor-authentication/class-two-factor-authentication.php:225
+#: admin/general-settings.php:364, admin/general-settings.php:376, features/two-factor-authentication/class-two-factor-authentication.php:146, features/two-factor-authentication/class-two-factor-authentication.php:226
 msgid "Two-Factor Authentication"
 msgstr ""
 
@@ -1172,7 +1241,7 @@ msgstr ""
 msgid "Confirm Two-Factor Authentication Enforcement"
 msgstr ""
 
-#: admin/general-settings.php:500, features/functions.php:1274, add-ons/user-listing/userlisting.php:3608, features/roles-editor/roles-editor.php:201, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:492, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:188, assets/lib/wck-api/wordpress-creation-kit.php:443, admin/advanced-settings/includes/views/view-forms.php:660
+#: admin/general-settings.php:500, features/functions.php:1349, add-ons/user-listing/userlisting.php:3607, features/roles-editor/roles-editor.php:201, add-ons-advanced/campaign-monitor/admin/cmonitor-page.php:492, add-ons-advanced/mailchimp-integration/admin/mailchimp-page.php:188, assets/lib/wck-api/wordpress-creation-kit.php:443, admin/advanced-settings/includes/views/view-forms.php:660
 msgid "Cancel"
 msgstr ""
 
@@ -1296,11 +1365,11 @@ msgstr ""
 msgid "You can find the default file here: %1$s"
 msgstr ""
 
-#: admin/general-settings.php:836, admin/private-website.php:182, features/content-restriction/content-restriction.php:211, assets/lib/class-mustache-templates/class-mustache-templates.php:291, admin/advanced-settings/includes/views/view-admin.php:130, admin/advanced-settings/includes/views/view-fields.php:264, admin/advanced-settings/includes/views/view-forms.php:619, admin/advanced-settings/includes/views/view-shortcodes.php:99, admin/advanced-settings/includes/views/view-userlisting.php:85
+#: admin/general-settings.php:836, admin/private-website.php:182, features/content-restriction/content-restriction.php:217, assets/lib/class-mustache-templates/class-mustache-templates.php:288, admin/advanced-settings/includes/views/view-admin.php:130, admin/advanced-settings/includes/views/view-fields.php:264, admin/advanced-settings/includes/views/view-forms.php:619, admin/advanced-settings/includes/views/view-shortcodes.php:99, admin/advanced-settings/includes/views/view-userlisting.php:85
 msgid "Update Settings"
 msgstr ""
 
-#: admin/general-settings.php:839, admin/private-website.php:184, features/functions.php:1267, add-ons-advanced/woocommerce/woosync-page.php:154, features/content-restriction/content-restriction.php:213, assets/lib/class-mustache-templates/class-mustache-templates.php:432, assets/lib/wck-api/wordpress-creation-kit.php:442, admin/advanced-settings/includes/views/view-admin.php:132, admin/advanced-settings/includes/views/view-fields.php:266, admin/advanced-settings/includes/views/view-forms.php:621, admin/advanced-settings/includes/views/view-shortcodes.php:101, admin/advanced-settings/includes/views/view-userlisting.php:87
+#: admin/general-settings.php:839, admin/private-website.php:184, features/functions.php:1342, add-ons-advanced/woocommerce/woosync-page.php:154, features/content-restriction/content-restriction.php:219, assets/lib/class-mustache-templates/class-mustache-templates.php:429, assets/lib/wck-api/wordpress-creation-kit.php:442, admin/advanced-settings/includes/views/view-admin.php:132, admin/advanced-settings/includes/views/view-fields.php:266, admin/advanced-settings/includes/views/view-forms.php:621, admin/advanced-settings/includes/views/view-shortcodes.php:101, admin/advanced-settings/includes/views/view-userlisting.php:87
 msgid "Save Changes"
 msgstr ""
 
@@ -1420,7 +1489,7 @@ msgstr ""
 msgid "Meta-name"
 msgstr ""
 
-#: admin/manage-fields.php:267, add-ons/custom-redirects/custom_redirects_admin.php:95, add-ons/custom-redirects/custom_redirects_admin.php:123, add-ons/custom-redirects/custom_redirects_admin.php:142, add-ons/custom-redirects/custom_redirects_admin.php:167, add-ons/custom-redirects/custom_redirects_admin.php:213, add-ons/user-listing/userlisting.php:1139, assets/misc/elementor/widgets/class-pb-widget-ul.php:182
+#: admin/manage-fields.php:267, add-ons/custom-redirects/custom_redirects_admin.php:95, add-ons/custom-redirects/custom_redirects_admin.php:123, add-ons/custom-redirects/custom_redirects_admin.php:142, add-ons/custom-redirects/custom_redirects_admin.php:167, add-ons/custom-redirects/custom_redirects_admin.php:213, add-ons/user-listing/userlisting.php:1138, assets/misc/elementor/widgets/class-pb-widget-ul.php:182
 msgid "ID"
 msgstr ""
 
@@ -1428,7 +1497,7 @@ msgstr ""
 msgid "A unique, auto-generated ID for this particular field<br/>You can use this in conjuction with filters to target this element if needed<br/>Can't be edited"
 msgstr ""
 
-#: admin/manage-fields.php:268, features/two-factor-authentication/class-two-factor-authentication.php:238, features/two-factor-authentication/class-two-factor-authentication.php:435
+#: admin/manage-fields.php:268, features/two-factor-authentication/class-two-factor-authentication.php:240, features/two-factor-authentication/class-two-factor-authentication.php:456
 msgid "Description"
 msgstr ""
 
@@ -1456,7 +1525,7 @@ msgstr ""
 msgid "Use Simple Upload"
 msgstr ""
 
-#: admin/manage-fields.php:271, admin/manage-fields.php:336, admin/manage-fields.php:343, admin/manage-fields.php:344, add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231, add-ons-advanced/social-connect/index.php:441, features/admin-approval/admin-approval.php:386, assets/misc/elementor/widgets/class-pb-widget-l.php:79, assets/misc/elementor/widgets/class-pb-widget-l.php:93, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:180, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:197, assets/misc/elementor/widgets/class-pb-widget-rp.php:57, assets/misc/elementor/widgets/class-pb-widget-ul.php:119
+#: admin/manage-fields.php:271, admin/manage-fields.php:336, admin/manage-fields.php:343, admin/manage-fields.php:344, add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230, add-ons-advanced/social-connect/index.php:437, features/admin-approval/admin-approval.php:386, assets/misc/elementor/widgets/class-pb-widget-l.php:79, assets/misc/elementor/widgets/class-pb-widget-l.php:93, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:180, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:197, assets/misc/elementor/widgets/class-pb-widget-rp.php:57, assets/misc/elementor/widgets/class-pb-widget-ul.php:119
 msgid "Yes"
 msgstr ""
 
@@ -1972,15 +2041,15 @@ msgstr ""
 msgid "Usernames cannot be changed."
 msgstr ""
 
-#: admin/manage-fields.php:432, add-ons/user-listing/userlisting.php:582, add-ons/user-listing/userlisting.php:1106, add-ons-advanced/woocommerce/billing-fields.php:9, add-ons-advanced/woocommerce/shipping-fields.php:9, admin/advanced-settings/includes/views/view-fields.php:111
+#: admin/manage-fields.php:432, add-ons/user-listing/userlisting.php:581, add-ons/user-listing/userlisting.php:1105, add-ons-advanced/woocommerce/billing-fields.php:9, add-ons-advanced/woocommerce/shipping-fields.php:9, admin/advanced-settings/includes/views/view-fields.php:111
 msgid "First Name"
 msgstr ""
 
-#: admin/manage-fields.php:433, add-ons/user-listing/userlisting.php:583, add-ons/user-listing/userlisting.php:1109, add-ons-advanced/woocommerce/billing-fields.php:10, add-ons-advanced/woocommerce/shipping-fields.php:10, admin/advanced-settings/includes/views/view-fields.php:116
+#: admin/manage-fields.php:433, add-ons/user-listing/userlisting.php:582, add-ons/user-listing/userlisting.php:1108, add-ons-advanced/woocommerce/billing-fields.php:10, add-ons-advanced/woocommerce/shipping-fields.php:10, admin/advanced-settings/includes/views/view-fields.php:116
 msgid "Last Name"
 msgstr ""
 
-#: admin/manage-fields.php:434, add-ons/user-listing/userlisting.php:1133, add-ons/user-listing/userlisting.php:3175
+#: admin/manage-fields.php:434, add-ons/user-listing/userlisting.php:1132, add-ons/user-listing/userlisting.php:3174
 msgid "Nickname"
 msgstr ""
 
@@ -1996,7 +2065,7 @@ msgstr ""
 msgid "E-mail"
 msgstr ""
 
-#: admin/manage-fields.php:438, add-ons/user-listing/userlisting.php:146, add-ons/user-listing/userlisting.php:569, add-ons/user-listing/userlisting.php:1115, add-ons/user-listing/userlisting.php:3169, add-ons-free/user-profile-picture/metronet-profile-picture.php:1760, features/email-customizer/email-customizer.php:35, add-ons-free/user-profile-picture/gutenberg/class-gutenberg.php:381
+#: admin/manage-fields.php:438, add-ons/user-listing/userlisting.php:145, add-ons/user-listing/userlisting.php:568, add-ons/user-listing/userlisting.php:1114, add-ons/user-listing/userlisting.php:3168, add-ons-free/user-profile-picture/metronet-profile-picture.php:1760, features/email-customizer/email-customizer.php:35, add-ons-free/user-profile-picture/gutenberg/class-gutenberg.php:381
 msgid "Website"
 msgstr ""
 
@@ -2016,7 +2085,7 @@ msgstr ""
 msgid "About Yourself"
 msgstr ""
 
-#: admin/manage-fields.php:448, add-ons/user-listing/userlisting.php:151, add-ons/user-listing/userlisting.php:1118, add-ons/user-listing/userlisting.php:3170
+#: admin/manage-fields.php:448, add-ons/user-listing/userlisting.php:150, add-ons/user-listing/userlisting.php:1117, add-ons/user-listing/userlisting.php:3169
 msgid "Biographical Info"
 msgstr ""
 
@@ -3646,11 +3715,11 @@ msgstr ""
 msgid "<pre>Title</pre><pre>Type</pre><pre>Meta Name</pre><pre class=\"wppb-mb-head-required\">Required</pre>"
 msgstr ""
 
-#: admin/manage-fields.php:1513, features/functions.php:1288, features/functions.php:1295, add-ons/custom-redirects/custom_redirects_admin.php:242, add-ons/custom-redirects/custom_redirects_admin.php:256, add-ons/custom-redirects/custom_redirects_admin.php:270, add-ons/custom-redirects/custom_redirects_admin.php:284, add-ons/custom-redirects/custom_redirects_admin.php:296, add-ons-advanced/field-visibility/index.php:190, add-ons-free/labels-edit/labels-edit.php:428, features/admin-approval/class-admin-approval.php:136, features/roles-editor/roles-editor.php:895, assets/lib/wck-api/wordpress-creation-kit.php:484, assets/lib/wck-api/wordpress-creation-kit.php:585
+#: admin/manage-fields.php:1513, features/functions.php:1363, features/functions.php:1370, add-ons/custom-redirects/custom_redirects_admin.php:242, add-ons/custom-redirects/custom_redirects_admin.php:256, add-ons/custom-redirects/custom_redirects_admin.php:270, add-ons/custom-redirects/custom_redirects_admin.php:284, add-ons/custom-redirects/custom_redirects_admin.php:296, add-ons-advanced/field-visibility/index.php:190, add-ons-free/labels-edit/labels-edit.php:428, features/admin-approval/class-admin-approval.php:136, features/roles-editor/roles-editor.php:895, assets/lib/wck-api/wordpress-creation-kit.php:484, assets/lib/wck-api/wordpress-creation-kit.php:585
 msgid "Edit"
 msgstr ""
 
-#: admin/manage-fields.php:1513, features/functions.php:1281, features/functions.php:1295, add-ons/custom-redirects/custom_redirects_admin.php:242, add-ons/custom-redirects/custom_redirects_admin.php:256, add-ons/custom-redirects/custom_redirects_admin.php:270, add-ons/custom-redirects/custom_redirects_admin.php:284, add-ons/custom-redirects/custom_redirects_admin.php:296, add-ons-advanced/field-visibility/index.php:190, features/admin-approval/class-admin-approval.php:144, features/admin-approval/class-admin-approval.php:142, features/admin-approval/class-admin-approval.php:262, features/email-confirmation/class-email-confirmation.php:147, features/email-confirmation/class-email-confirmation.php:244, features/roles-editor/roles-editor.php:200, features/roles-editor/roles-editor.php:933, features/roles-editor/roles-editor.php:922, features/roles-editor/roles-editor.php:913, assets/lib/wck-api/wordpress-creation-kit.php:484, assets/lib/wck-api/wordpress-creation-kit.php:586, front-end/default-fields/gdpr-delete/gdpr-delete.php:18
+#: admin/manage-fields.php:1513, features/functions.php:1356, features/functions.php:1370, add-ons/custom-redirects/custom_redirects_admin.php:242, add-ons/custom-redirects/custom_redirects_admin.php:256, add-ons/custom-redirects/custom_redirects_admin.php:270, add-ons/custom-redirects/custom_redirects_admin.php:284, add-ons/custom-redirects/custom_redirects_admin.php:296, add-ons-advanced/field-visibility/index.php:190, features/admin-approval/class-admin-approval.php:144, features/admin-approval/class-admin-approval.php:142, features/admin-approval/class-admin-approval.php:262, features/email-confirmation/class-email-confirmation.php:147, features/email-confirmation/class-email-confirmation.php:244, features/roles-editor/roles-editor.php:200, features/roles-editor/roles-editor.php:933, features/roles-editor/roles-editor.php:922, features/roles-editor/roles-editor.php:913, assets/lib/wck-api/wordpress-creation-kit.php:484, assets/lib/wck-api/wordpress-creation-kit.php:586, front-end/default-fields/gdpr-delete/gdpr-delete.php:18
 msgid "Delete"
 msgstr ""
 
@@ -3658,15 +3727,16 @@ msgstr ""
 msgid "Use these shortcodes on the pages you want the forms to be displayed:"
 msgstr ""
 
-#: admin/manage-fields.php:1543
-msgid "With Profile Builder Pro you can display different fields in the registration and edit profile forms, using the Multiple Registration & Edit Profile Forms add-on."
+#. translators: %s: URL of the Profile Builder Forms page
+#: admin/manage-fields.php:1545
+msgid "Additional registration and edit profile forms with different fields are included in Profile Builder Pro. Manage your forms from Profile Builder &rarr; <a href=\"%s\">Forms</a>."
 msgstr ""
 
-#: admin/manage-fields.php:1541
-msgid "If you're interested in displaying different fields in the registration and edit profile forms, please use the Multiple Registration & Edit Profile Forms Add-ons."
+#: admin/manage-fields.php:1542
+msgid "To display different fields in the registration and edit profile forms, go to Profile Builder &rarr; <a href=\"%s\">Forms</a> and click Add New."
 msgstr ""
 
-#: admin/manage-fields.php:1642, add-ons/user-listing/one-map-listing.php:672
+#: admin/manage-fields.php:1644, add-ons/user-listing/one-map-listing.php:672
 msgid "Search Location"
 msgstr ""
 
@@ -3674,159 +3744,159 @@ msgstr ""
 msgid "Paid Accounts"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:62
+#: admin/pms-cross-promotion.php:108
 msgid "Users can pay for an account with"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:63
+#: admin/pms-cross-promotion.php:109
 msgid "Profile Builder and Paid Member Subscriptions"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:75
+#: admin/pms-cross-promotion.php:110
+msgid "One of the most requested features in Profile Builder was for users to be able to pay for an account."
+msgstr ""
+
+#: admin/pms-cross-promotion.php:112
+msgid "Now that is possible using the free WordPress plugin - "
+msgstr ""
+
+#: admin/pms-cross-promotion.php:121
 msgid "Paid Member Subscriptions - a free WordPress plugin"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:76
+#: admin/pms-cross-promotion.php:122
 msgid "With the new Subscriptions Field in Profile Builder, your registration forms will allow your users to sign up for paid accounts."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:81
+#: admin/pms-cross-promotion.php:127
 msgid "Other features of Paid Member Subscriptions are:"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:83
+#: admin/pms-cross-promotion.php:129
 msgid "Paid & Free Subscriptions"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:85
+#: admin/pms-cross-promotion.php:131
 msgid "Member Management"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:86
+#: admin/pms-cross-promotion.php:132
 msgid "Email Templates"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:87
+#: admin/pms-cross-promotion.php:133
 msgid "Account Management"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:88
+#: admin/pms-cross-promotion.php:134
 msgid "Subscription Management"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:89
+#: admin/pms-cross-promotion.php:135
 msgid "Payment Management"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:120, admin/pms-cross-promotion.php:158, admin/pms-cross-promotion.php:243, add-ons/user-listing/userlisting.php:3570, features/two-factor-authentication/class-two-factor-authentication.php:229, features/two-factor-authentication/class-two-factor-authentication.php:422
-msgid "Activate"
-msgstr ""
-
-#: admin/pms-cross-promotion.php:122
+#: admin/pms-cross-promotion.php:152
 msgid "Downloading and installing..."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:123
+#: admin/pms-cross-promotion.php:153
 msgid "Installation complete"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:125
+#: admin/pms-cross-promotion.php:155
 msgid "Plugin is Active"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:126
+#: admin/pms-cross-promotion.php:156
 msgid "Plugin has been activated"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:127
+#: admin/pms-cross-promotion.php:157
 msgid "Retry Install"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:129, admin/pms-cross-promotion.php:169, admin/pms-cross-promotion.php:254
+#: admin/pms-cross-promotion.php:159, admin/pms-cross-promotion.php:200, admin/pms-cross-promotion.php:285
 msgid "Plugin is %1$s active %2$s"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:130, admin/pms-cross-promotion.php:167, admin/pms-cross-promotion.php:252
+#: admin/pms-cross-promotion.php:160, admin/pms-cross-promotion.php:198, admin/pms-cross-promotion.php:283
 msgid "Plugin is %1$s inactive %2$s"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:132, admin/pms-cross-promotion.php:162, admin/pms-cross-promotion.php:247
-msgid "Deactivate"
-msgstr ""
-
-#: admin/pms-cross-promotion.php:133
+#: admin/pms-cross-promotion.php:163
 msgid "Plugin has been deactivated."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:146
-msgid "Free"
+#: admin/pms-cross-promotion.php:164
+msgid "Something went wrong. Reload the page and try again, or use the Plugins page."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:148
+#: admin/pms-cross-promotion.php:179
 msgid "Accept user payments, create subscription plans and restrict content on your website."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:149
+#: admin/pms-cross-promotion.php:180
 msgid "More Details"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:181, admin/pms-cross-promotion.php:266
+#: admin/pms-cross-promotion.php:212, admin/pms-cross-promotion.php:297
 msgid "Install Now"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:178, admin/pms-cross-promotion.php:263
+#: admin/pms-cross-promotion.php:209, admin/pms-cross-promotion.php:294
 msgid "Download Now"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:185, admin/pms-cross-promotion.php:270
+#: admin/pms-cross-promotion.php:216, admin/pms-cross-promotion.php:301
 msgid "Compatible with your version of Profile Builder."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:190
+#: admin/pms-cross-promotion.php:221
 msgid "Could not install plugin. Retry or <a href=\"%s\" target=\"_blank\">install manually</a>."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:198
+#: admin/pms-cross-promotion.php:229
 msgid "Step by Step Quick Setup"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:199
+#: admin/pms-cross-promotion.php:230
 msgid "Setting up Paid Member Subscriptions opens the door to paid user accounts."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:202
+#: admin/pms-cross-promotion.php:233
 msgid "Create Subscription Plans"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:203
+#: admin/pms-cross-promotion.php:234
 msgid "With Paid Member Subscriptions it’s fairly easy to create tiered subscription plans for your users."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:204
+#: admin/pms-cross-promotion.php:235
 msgid "Adding a new subscription gives you access to the following options to set up: subscription name, description, duration, the price, status and user role."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:213
-msgid "Add Subscriptions field to Profile Builder -> Manage Fields"
+#: admin/pms-cross-promotion.php:244
+msgid "Add the Subscription Plans field to your Profile Builder forms"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:214
+#: admin/pms-cross-promotion.php:245
 msgid "The new Subscription Plans field will add a list of radio buttons with membership details to Profile Builder registration forms."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:223
+#: admin/pms-cross-promotion.php:254
 msgid "Start getting user payments"
 msgstr ""
 
-#: admin/pms-cross-promotion.php:224
+#: admin/pms-cross-promotion.php:255
 msgid "To finalize registration for a paid account, users will need to complete the payment."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:225
+#: admin/pms-cross-promotion.php:256
 msgid "Members created with Profile Builder registration form will have the user role of the selected subscription."
 msgstr ""
 
-#: admin/pms-cross-promotion.php:305
+#: admin/pms-cross-promotion.php:336
 msgid "Allow your users to have <strong>paid accounts with Profile Builder</strong>. %1$sFind out how >%2$s %3$sDismiss%4$s"
 msgstr ""
 
@@ -3902,27 +3972,27 @@ msgstr ""
 msgid "Register your version of Profile Builder"
 msgstr ""
 
-#: admin/register-version.php:213
+#: admin/register-version.php:236
 msgid "Your <strong>Profile Builder license has expired</strong>. <br/>Please %1$sRenew Your Licence%2$s to continue receiving access to new features, premium addons, product downloads & automatic updates — including important security patches and WordPress compatibility. %3$sRenew now %4$s %5$sDismiss%6$s"
 msgstr ""
 
-#: admin/register-version.php:211
+#: admin/register-version.php:234
 msgid "Your <strong>Profile Builder license has expired</strong>. <br/>Please %1$sRenew Your Licence%2$s to continue receiving access to new features, premium addons, product downloads & automatic updates — including important security patches and WordPress compatibility. %3$sRenew now %4$s"
 msgstr ""
 
-#: admin/register-version.php:204
+#: admin/register-version.php:227
 msgid "Your <strong>Profile Builder</strong> license is missing or invalid. <br/>Please %1$sRegister Your Copy%2$s to get access to premium features & addons, automatic updates and support. Need a license key? %3$sPurchase one now%4$s"
 msgstr ""
 
-#: admin/register-version.php:223
+#: admin/register-version.php:246
 msgid "Your <strong>Profile Builder license is about to expire on %5$s</strong>. <br/>Please %1$sRenew Your Licence%2$s to maintain access to new features, premium addons, product downloads & automatic updates — including important security patches and WordPress compatibility. %3$sRenew now %4$s %6$sDismiss%7$s"
 msgstr ""
 
-#: admin/register-version.php:232
+#: admin/register-version.php:255
 msgid "Your <strong>%s</strong> license has reached its activation limit.<br> Upgrade now for unlimited activations and extra features like multiple registration and edit profile forms, userlisting, custom redirects and more. <a class=\"button-primary\" href=\"%s\">Upgrade now</a>"
 msgstr ""
 
-#: admin/register-version.php:236
+#: admin/register-version.php:259
 msgid " %1$sDismiss%2$s"
 msgstr ""
 
@@ -4088,103 +4158,103 @@ msgstr ""
 msgid "Please update the paid plugin to the latest version so this field can continue to load and validate correctly."
 msgstr ""
 
-#: features/functions.php:425
+#: features/functions.php:460
 msgid "GDPR Checkbox"
 msgstr ""
 
-#: features/functions.php:425
+#: features/functions.php:460
 msgid "I allow the website to collect and store the data I submit through this form."
 msgstr ""
 
-#: features/functions.php:425
+#: features/functions.php:460
 msgid "Honeypot"
 msgstr ""
 
-#: features/functions.php:500
+#: features/functions.php:535
 msgid "Please select a reason before deactivating."
 msgstr ""
 
-#: features/functions.php:501
+#: features/functions.php:536
 msgid "Please complete the required field before deactivating."
 msgstr ""
 
-#: features/functions.php:502
+#: features/functions.php:537
 msgid "We could not save your feedback. Please try again."
 msgstr ""
 
-#: features/functions.php:881
+#: features/functions.php:956
 msgid "Strength indicator"
 msgstr ""
 
-#: features/functions.php:907, features/functions.php:931
+#: features/functions.php:982, features/functions.php:1006
 msgid "Very Weak"
 msgstr ""
 
-#: features/functions.php:921
+#: features/functions.php:996
 msgid "Minimum length of %d characters."
 msgstr ""
 
-#: features/functions.php:932, front-end/recover.php:476, front-end/default-fields/password/password.php:98
+#: features/functions.php:1007, front-end/recover.php:476, front-end/default-fields/password/password.php:98
 msgid "The password must have a minimum strength of %s"
 msgstr ""
 
-#: features/functions.php:1031, features/functions.php:1090
+#: features/functions.php:1106, features/functions.php:1165
 msgid "Show password"
 msgstr ""
 
-#: features/functions.php:1085
+#: features/functions.php:1160
 msgid "Hide password"
 msgstr ""
 
-#: features/functions.php:1103
+#: features/functions.php:1178
 msgid "This field is required"
 msgstr ""
 
-#: features/functions.php:1223, front-end/default-fields/recaptcha/recaptcha.php:832, front-end/default-fields/recaptcha/recaptcha.php:912, front-end/default-fields/recaptcha/recaptcha.php:971
+#: features/functions.php:1298, front-end/default-fields/recaptcha/recaptcha.php:844, front-end/default-fields/recaptcha/recaptcha.php:924, front-end/default-fields/recaptcha/recaptcha.php:983
 msgid "reCaptcha could not be verified. Please try again."
 msgstr ""
 
-#: features/functions.php:1221, front-end/default-fields/recaptcha/recaptcha.php:835, front-end/default-fields/recaptcha/recaptcha.php:915, front-end/default-fields/recaptcha/recaptcha.php:974
+#: features/functions.php:1296, front-end/default-fields/recaptcha/recaptcha.php:847, front-end/default-fields/recaptcha/recaptcha.php:927, front-end/default-fields/recaptcha/recaptcha.php:986
 msgid "Please enter a (valid) reCAPTCHA value"
 msgstr ""
 
-#: features/functions.php:1231
+#: features/functions.php:1306
 msgid "Incorrect phone number"
 msgstr ""
 
-#: features/functions.php:1295, assets/lib/wck-api/wordpress-creation-kit.php:484
+#: features/functions.php:1370, assets/lib/wck-api/wordpress-creation-kit.php:484
 msgid "Content"
 msgstr ""
 
-#: features/functions.php:1485
+#: features/functions.php:1560
 msgid "<br><br>Also, you will be able to visit your site at "
 msgstr ""
 
-#: features/functions.php:1498
+#: features/functions.php:1573
 msgid "<br><br>You can visit your site at "
 msgstr ""
 
-#: features/functions.php:1733, add-ons-advanced/social-connect/index.php:453
+#: features/functions.php:1808, add-ons-advanced/social-connect/index.php:449
 msgid "here"
 msgstr ""
 
-#: features/functions.php:1734
+#: features/functions.php:1809
 msgid "You will soon be redirected automatically. If you see this page for more than %1$d seconds, please click %2$s.%3$s"
 msgstr ""
 
-#: features/functions.php:1933
+#: features/functions.php:2033
 msgid "No feed available,please visit our <a href=\"%s\">homepage</a>!"
 msgstr ""
 
-#: features/functions.php:1983
+#: features/functions.php:2083
 msgid "You are not currently logged in."
 msgstr ""
 
-#: features/functions.php:2038, features/email-confirmation/class-email-confirmation.php:197, features/email-confirmation/email-confirmation.php:163
+#: features/functions.php:2138, features/email-confirmation/class-email-confirmation.php:197, features/email-confirmation/email-confirmation.php:163
 msgid "User Meta"
 msgstr ""
 
-#: front-end/class-formbuilder.php:70, front-end/login.php:555, front-end/recover.php:272
+#: front-end/class-formbuilder.php:70, front-end/login.php:541, front-end/recover.php:272
 msgid "Processing..."
 msgstr ""
 
@@ -4224,7 +4294,7 @@ msgstr ""
 msgid "Only an administrator can add new users."
 msgstr ""
 
-#: front-end/class-formbuilder.php:370, front-end/login.php:703, assets/lib/wck-api/wordpress-creation-kit.php:829
+#: front-end/class-formbuilder.php:370, front-end/login.php:700, assets/lib/wck-api/wordpress-creation-kit.php:827, assets/lib/wck-api/wordpress-creation-kit.php:841
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -4297,83 +4367,83 @@ msgstr ""
 msgid "Log In"
 msgstr ""
 
-#: front-end/login.php:300
+#: front-end/login.php:299
 msgid "SUCCESS: "
 msgstr ""
 
-#: front-end/login.php:300
+#: front-end/login.php:299
 msgid "Activation email sent to %s"
 msgstr ""
 
-#: front-end/login.php:336, front-end/login.php:428, front-end/login.php:471, front-end/recover.php:18
+#: front-end/login.php:335, front-end/login.php:419, front-end/login.php:462, front-end/recover.php:18
 msgid "ERROR: "
 msgstr ""
 
-#: front-end/login.php:336
+#: front-end/login.php:335
 msgid "You need to confirm your Email Address before logging in! </br>To resend the Confirmation Email  %1$sclick here%2$s."
 msgstr ""
 
-#: front-end/login.php:431
+#: front-end/login.php:422
 msgid "The password field is empty."
 msgstr ""
 
-#: front-end/login.php:440
+#: front-end/login.php:431
 msgid "The username field is empty"
 msgstr ""
 
-#: front-end/login.php:438
+#: front-end/login.php:429
 msgid "The username/email field is empty"
 msgstr ""
 
-#: front-end/login.php:436
+#: front-end/login.php:427
 msgid "The email field is empty."
 msgstr ""
 
-#: front-end/login.php:461
+#: front-end/login.php:452
 msgid "The credentials you entered are incorrect."
 msgstr ""
 
-#: front-end/login.php:446
+#: front-end/login.php:437
 msgid "The password you entered is incorrect."
 msgstr ""
 
-#: front-end/login.php:455
+#: front-end/login.php:446
 msgid "Invalid username."
 msgstr ""
 
-#: front-end/login.php:453
+#: front-end/login.php:444
 msgid "Invalid username or email."
 msgstr ""
 
-#: front-end/login.php:451
+#: front-end/login.php:442
 msgid "Invalid email."
 msgstr ""
 
-#: front-end/login.php:465
+#: front-end/login.php:456
 msgid "Password Lost and Found."
 msgstr ""
 
-#: front-end/login.php:465, front-end/login.php:656
+#: front-end/login.php:456, front-end/login.php:653
 msgid "Lost your password?"
 msgstr ""
 
-#: front-end/login.php:471
+#: front-end/login.php:462
 msgid "Both fields are empty."
 msgstr ""
 
-#: front-end/login.php:690, front-end/logout.php:45
+#: front-end/login.php:687, front-end/logout.php:45
 msgid "Log out of this account"
 msgstr ""
 
-#: front-end/login.php:690, front-end/logout.php:30
+#: front-end/login.php:687, front-end/logout.php:30
 msgid "Log out &raquo;"
 msgstr ""
 
-#: front-end/login.php:691
+#: front-end/login.php:688
 msgid "You are currently logged in as %1$s. %2$s"
 msgstr ""
 
-#: front-end/login.php:604, front-end/recover.php:123
+#: front-end/login.php:590, front-end/recover.php:123
 msgid "Username or Email"
 msgstr ""
 
@@ -4501,7 +4571,7 @@ msgstr ""
 msgid "Check your email for the confirmation link."
 msgstr ""
 
-#: front-end/recover.php:400, front-end/recover.php:565, features/two-factor-authentication/class-two-factor-authentication.php:837
+#: front-end/recover.php:400, front-end/recover.php:565, features/two-factor-authentication/class-two-factor-authentication.php:1151
 msgid "ERROR:"
 msgstr ""
 
@@ -4625,7 +4695,7 @@ msgstr ""
 msgid "PMS: Login with No Subscription"
 msgstr ""
 
-#: add-ons/custom-redirects/custom_redirects_admin.php:82, add-ons/user-listing/userlisting.php:208, add-ons/user-listing/userlisting.php:3168
+#: add-ons/custom-redirects/custom_redirects_admin.php:82, add-ons/user-listing/userlisting.php:207, add-ons/user-listing/userlisting.php:3167
 msgid "User ID"
 msgstr ""
 
@@ -4649,7 +4719,7 @@ msgstr ""
 msgid "Redirect Type"
 msgstr ""
 
-#: add-ons/custom-redirects/custom_redirects_admin.php:94, add-ons/custom-redirects/custom_redirects_admin.php:122, add-ons/custom-redirects/custom_redirects_admin.php:141, add-ons/custom-redirects/custom_redirects_admin.php:166, add-ons/custom-redirects/custom_redirects_admin.php:212, features/content-restriction/content-restriction.php:136
+#: add-ons/custom-redirects/custom_redirects_admin.php:94, add-ons/custom-redirects/custom_redirects_admin.php:122, add-ons/custom-redirects/custom_redirects_admin.php:141, add-ons/custom-redirects/custom_redirects_admin.php:166, add-ons/custom-redirects/custom_redirects_admin.php:212, features/content-restriction/content-restriction.php:142
 msgid "Redirect URL"
 msgstr ""
 
@@ -4941,668 +5011,668 @@ msgstr ""
 msgid "No User Listing found in trash"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:190, front-end/extra-fields/international-telephone-input/international-telephone-input.php:468
+#: add-ons/user-listing/userlisting.php:189, front-end/extra-fields/international-telephone-input/international-telephone-input.php:468
 msgid "Prefix"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:191, front-end/extra-fields/international-telephone-input/international-telephone-input.php:474
+#: add-ons/user-listing/userlisting.php:190, front-end/extra-fields/international-telephone-input/international-telephone-input.php:474
 msgid "Without Prefix"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:192, front-end/extra-fields/international-telephone-input/international-telephone-input.php:481
+#: add-ons/user-listing/userlisting.php:191, front-end/extra-fields/international-telephone-input/international-telephone-input.php:481
 msgid "Call Link"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:155, features/email-customizer/email-customizer.php:39
+#: add-ons/user-listing/userlisting.php:154, features/email-customizer/email-customizer.php:39
 msgid "Blog URL"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:147
+#: add-ons/user-listing/userlisting.php:146
 msgid "Website Link"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:139
+#: add-ons/user-listing/userlisting.php:138
 msgid "Display name as"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:209, add-ons/user-listing/userlisting.php:383, add-ons/user-listing/userlisting.php:584, add-ons/user-listing/userlisting.php:1136, add-ons/user-listing/userlisting.php:3177, features/admin-approval/class-admin-approval.php:208, features/roles-editor/roles-editor.php:276
+#: add-ons/user-listing/userlisting.php:208, add-ons/user-listing/userlisting.php:382, add-ons/user-listing/userlisting.php:583, add-ons/user-listing/userlisting.php:1135, add-ons/user-listing/userlisting.php:3176, features/admin-approval/class-admin-approval.php:208, features/roles-editor/roles-editor.php:276
 msgid "Role"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:210, features/roles-editor/roles-editor.php:386, features/roles-editor/roles-editor.php:550
+#: add-ons/user-listing/userlisting.php:209, features/roles-editor/roles-editor.php:386, features/roles-editor/roles-editor.php:550
 msgid "Role Slug"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:211, add-ons/user-listing/userlisting.php:3171
+#: add-ons/user-listing/userlisting.php:210, add-ons/user-listing/userlisting.php:3170
 msgid "Registration Date"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:212, add-ons/user-listing/userlisting.php:3176
+#: add-ons/user-listing/userlisting.php:211, add-ons/user-listing/userlisting.php:3175
 msgid "Number of Posts"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:216
+#: add-ons/user-listing/userlisting.php:215
 msgid "More Info"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:217
+#: add-ons/user-listing/userlisting.php:216
 msgid "More Info Url"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:218
+#: add-ons/user-listing/userlisting.php:217
 msgid "Avatar or Gravatar"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:219
+#: add-ons/user-listing/userlisting.php:218
 msgid "User Nicename"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:261
+#: add-ons/user-listing/userlisting.php:260
 msgid "Pagination"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:262
+#: add-ons/user-listing/userlisting.php:261
 msgid "Search all Fields"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:263, add-ons/user-listing/userlisting.php:3326
+#: add-ons/user-listing/userlisting.php:262, add-ons/user-listing/userlisting.php:3325
 msgid "Faceted Menus"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:264
+#: add-ons/user-listing/userlisting.php:263
 msgid "User Count"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:265, add-ons/user-listing/userlisting.php:4877
+#: add-ons/user-listing/userlisting.php:264, add-ons/user-listing/userlisting.php:4871
 msgid "Download All Users CSV"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:266, add-ons/user-listing/userlisting.php:4914
+#: add-ons/user-listing/userlisting.php:265, add-ons/user-listing/userlisting.php:4908
 msgid "Download Current Page CSV"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:273
+#: add-ons/user-listing/userlisting.php:272
 msgid "Map of listed users"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:294, add-ons/user-listing/userlisting.php:324, features/email-customizer/email-customizer.php:13
+#: add-ons/user-listing/userlisting.php:293, add-ons/user-listing/userlisting.php:323, features/email-customizer/email-customizer.php:13
 msgid "User Fields Tags"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:300
+#: add-ons/user-listing/userlisting.php:299
 msgid "Sort Tags"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:304, add-ons/user-listing/userlisting.php:328
+#: add-ons/user-listing/userlisting.php:303, add-ons/user-listing/userlisting.php:327
 msgid "Extra Functions"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:330
+#: add-ons/user-listing/userlisting.php:329
 msgid "Go Back Link"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:351, add-ons/user-listing/userlisting.php:3600
+#: add-ons/user-listing/userlisting.php:350, add-ons/user-listing/userlisting.php:3599
 msgid "All-userlisting Template"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:354, add-ons/user-listing/userlisting.php:3601
+#: add-ons/user-listing/userlisting.php:353, add-ons/user-listing/userlisting.php:3600
 msgid "Single-userlisting Template"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:380
+#: add-ons/user-listing/userlisting.php:379
 msgid "Avatar"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:382, add-ons/user-listing/userlisting.php:3172, features/admin-approval/class-admin-approval.php:205
+#: add-ons/user-listing/userlisting.php:381, add-ons/user-listing/userlisting.php:3171, features/admin-approval/class-admin-approval.php:205
 msgid "Firstname"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:384, add-ons/user-listing/userlisting.php:618, add-ons/user-listing/userlisting.php:578, add-ons/user-listing/userlisting.php:1121, features/roles-editor/roles-editor.php:471
+#: add-ons/user-listing/userlisting.php:383, add-ons/user-listing/userlisting.php:617, add-ons/user-listing/userlisting.php:577, add-ons/user-listing/userlisting.php:1120, features/roles-editor/roles-editor.php:471
 msgid "Posts"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:385, add-ons/user-listing/userlisting.php:1103
+#: add-ons/user-listing/userlisting.php:384, add-ons/user-listing/userlisting.php:1102
 msgid "Sign-up Date"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:386
+#: add-ons/user-listing/userlisting.php:385
 msgid "More"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:494
+#: add-ons/user-listing/userlisting.php:493
 msgid "You do not have permission to view this user list."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:511
+#: add-ons/user-listing/userlisting.php:510
 msgid "You do not have the required user role to view this user list."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:616, features/roles-editor/roles-editor.php:388, features/roles-editor/roles-editor.php:495, features/roles-editor/roles-editor.php:539
+#: add-ons/user-listing/userlisting.php:615, features/roles-editor/roles-editor.php:388, features/roles-editor/roles-editor.php:495, features/roles-editor/roles-editor.php:539
 msgid "Users"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:617
+#: add-ons/user-listing/userlisting.php:616
 msgid "Filters"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:619, add-ons/user-listing/userlisting.php:566
+#: add-ons/user-listing/userlisting.php:618, add-ons/user-listing/userlisting.php:565
 msgid "Sign-up date"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:620
+#: add-ons/user-listing/userlisting.php:619
 msgid "View Profile"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:621
+#: add-ons/user-listing/userlisting.php:620
 msgid "View"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:565
+#: add-ons/user-listing/userlisting.php:564
 msgid "About"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:567
+#: add-ons/user-listing/userlisting.php:566
 msgid "Contact Details"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:571
+#: add-ons/user-listing/userlisting.php:570
 msgid "Online Profiles"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:572
+#: add-ons/user-listing/userlisting.php:571
 msgid "Facebook"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:573
+#: add-ons/user-listing/userlisting.php:572
 msgid "LinkedIn"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:574
+#: add-ons/user-listing/userlisting.php:573
 msgid "Instagram"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:575
+#: add-ons/user-listing/userlisting.php:574
 msgid "View all posts"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:576
+#: add-ons/user-listing/userlisting.php:575
 msgid "NickName"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:577
+#: add-ons/user-listing/userlisting.php:576
 msgid "Occupation"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:579
+#: add-ons/user-listing/userlisting.php:578
 msgid "Employment"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:580
+#: add-ons/user-listing/userlisting.php:579
 msgid "Basic info"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:581
+#: add-ons/user-listing/userlisting.php:580
 msgid "User Info"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:535
+#: add-ons/user-listing/userlisting.php:534
 msgid "User not found"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1130, add-ons/user-listing/userlisting.php:3183
+#: add-ons/user-listing/userlisting.php:1129, add-ons/user-listing/userlisting.php:3182
 msgid "Jabber"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1127, add-ons/user-listing/userlisting.php:3182
+#: add-ons/user-listing/userlisting.php:1126, add-ons/user-listing/userlisting.php:3181
 msgid "Yim"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1124, add-ons/user-listing/userlisting.php:3181
+#: add-ons/user-listing/userlisting.php:1123, add-ons/user-listing/userlisting.php:3180
 msgid "Aim"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1112, add-ons/user-listing/userlisting.php:3174
+#: add-ons/user-listing/userlisting.php:1111, add-ons/user-listing/userlisting.php:3173
 msgid "Display Name"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1097
+#: add-ons/user-listing/userlisting.php:1096
 msgid "First/Lastname"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1539, add-ons/user-listing/userlisting.php:2111, add-ons/user-listing/userlisting.php:2771, add-ons/user-listing/userlisting.php:4355
+#: add-ons/user-listing/userlisting.php:1538, add-ons/user-listing/userlisting.php:2110, add-ons/user-listing/userlisting.php:2770, add-ons/user-listing/userlisting.php:4354
 msgid "Search Users by All Fields"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1888
+#: add-ons/user-listing/userlisting.php:1887
 msgid "Click here to see more information about this user."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1885
+#: add-ons/user-listing/userlisting.php:1884
 msgid "Click here to see more information about this user"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1885, add-ons/user-listing/userlisting.php:1885
+#: add-ons/user-listing/userlisting.php:1884, add-ons/user-listing/userlisting.php:1884
 msgid "More..."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1933, front-end/extra-fields/map/map.php:15
+#: add-ons/user-listing/userlisting.php:1932, front-end/extra-fields/map/map.php:15
 msgid "Remove Marker"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:1915
+#: add-ons/user-listing/userlisting.php:1914
 msgid "View Map"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2068, add-ons/user-listing/userlisting.php:2065
+#: add-ons/user-listing/userlisting.php:2067, add-ons/user-listing/userlisting.php:2064
 msgid "Click here to go back"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2065, add-ons/user-listing/userlisting.php:2065
+#: add-ons/user-listing/userlisting.php:2064, add-ons/user-listing/userlisting.php:2064
 msgid "Back"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2130
+#: add-ons/user-listing/userlisting.php:2129
 msgid "You don't have any pagination settings on this userlisting!"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2098
+#: add-ons/user-listing/userlisting.php:2097
 msgid "&laquo;&laquo; First"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2099
+#: add-ons/user-listing/userlisting.php:2098
 msgid "&laquo; Prev"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2100
+#: add-ons/user-listing/userlisting.php:2099
 msgid "Next &raquo; "
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2101
+#: add-ons/user-listing/userlisting.php:2100
 msgid "Last &raquo;&raquo;"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2180
+#: add-ons/user-listing/userlisting.php:2179
 msgid "Show All"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2181
+#: add-ons/user-listing/userlisting.php:2180
 msgid "Hide"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2268, admin/advanced-settings/includes/views/view-fields.php:72
+#: add-ons/user-listing/userlisting.php:2267, admin/advanced-settings/includes/views/view-fields.php:72
 msgid "Choose..."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2307
+#: add-ons/user-listing/userlisting.php:2306
 msgid "Choose or type in an option..."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2440
+#: add-ons/user-listing/userlisting.php:2439
 msgid "No options available"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2633
+#: add-ons/user-listing/userlisting.php:2632
 msgid "Remove All Filters"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:2818
+#: add-ons/user-listing/userlisting.php:2817
 msgid "Search"
 msgstr ""
 
 #. translators: %s: user display name
-#: add-ons/user-listing/userlisting.php:2867
+#: add-ons/user-listing/userlisting.php:2866
 msgid "Profile picture of %s"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3026
+#: add-ons/user-listing/userlisting.php:3025
 msgid "Shortcode"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3051
+#: add-ons/user-listing/userlisting.php:3050
 msgid "(no title)"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3075
+#: add-ons/user-listing/userlisting.php:3074
 msgid "Use this shortcode on the page you want the form to be displayed:"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3078
+#: add-ons/user-listing/userlisting.php:3077
 msgid "<span style=\"color:red;\">Note:</span> changing the form title also changes the shortcode!"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3083, add-ons/user-listing/userlisting.php:3088
+#: add-ons/user-listing/userlisting.php:3082, add-ons/user-listing/userlisting.php:3087
 msgid "Extra shortcode parameters"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3085
+#: add-ons/user-listing/userlisting.php:3084
 msgid "View all extra shortcode parameters"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3091
+#: add-ons/user-listing/userlisting.php:3090
 msgid "displays users having a certain meta-value within a certain (extra) meta-field"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3092
+#: add-ons/user-listing/userlisting.php:3091
 msgid "Example:"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3094
+#: add-ons/user-listing/userlisting.php:3093
 msgid "Remember though, that the field-value combination must exist in the database."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3100
+#: add-ons/user-listing/userlisting.php:3099
 msgid "displays only the users that you specified the user_id for"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3106
+#: add-ons/user-listing/userlisting.php:3105
 msgid "displays all users except the ones you specified the user_id for"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3072
+#: add-ons/user-listing/userlisting.php:3071
 msgid "The shortcode will be available after you publish this form."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3114
+#: add-ons/user-listing/userlisting.php:3113
 msgid "Form Shortcode"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3173, features/admin-approval/class-admin-approval.php:206
+#: add-ons/user-listing/userlisting.php:3172, features/admin-approval/class-admin-approval.php:206
 msgid "Lastname"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3198
+#: add-ons/user-listing/userlisting.php:3197
 msgid "Random (very slow on large databases > 10K user)"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3201
+#: add-ons/user-listing/userlisting.php:3200
 msgid "Ascending"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3202
+#: add-ons/user-listing/userlisting.php:3201
 msgid "Descending"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3211, add-ons/user-listing/userlisting.php:3224
+#: add-ons/user-listing/userlisting.php:3210, add-ons/user-listing/userlisting.php:3223
 msgid "Roles to Display"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3211, add-ons/user-listing/userlisting.php:3224
+#: add-ons/user-listing/userlisting.php:3210, add-ons/user-listing/userlisting.php:3223
 msgid "Restrict the userlisting to these selected roles only<br/>If not specified, defaults to all existing roles"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3212, add-ons/user-listing/userlisting.php:3225
+#: add-ons/user-listing/userlisting.php:3211, add-ons/user-listing/userlisting.php:3224
 msgid "Number of Users/Page"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3212, add-ons/user-listing/userlisting.php:3225
+#: add-ons/user-listing/userlisting.php:3211, add-ons/user-listing/userlisting.php:3224
 msgid "Set the number of users to be displayed on every paginated part of the all-userlisting"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3213, add-ons/user-listing/userlisting.php:3226
+#: add-ons/user-listing/userlisting.php:3212, add-ons/user-listing/userlisting.php:3225
 msgid "Default Sorting Criteria"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3213, add-ons/user-listing/userlisting.php:3226
+#: add-ons/user-listing/userlisting.php:3212, add-ons/user-listing/userlisting.php:3225
 msgid "Set the default sorting criteria<br/>This can temporarily be changed for each new session"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3214, add-ons/user-listing/userlisting.php:3227
+#: add-ons/user-listing/userlisting.php:3213, add-ons/user-listing/userlisting.php:3226
 msgid "Default Sorting Order"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3214, add-ons/user-listing/userlisting.php:3227
+#: add-ons/user-listing/userlisting.php:3213, add-ons/user-listing/userlisting.php:3226
 msgid "Set the default sorting order<br/>This can temporarily be changed for each new session"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3215, add-ons/user-listing/userlisting.php:3228
+#: add-ons/user-listing/userlisting.php:3214, add-ons/user-listing/userlisting.php:3227
 msgid "Avatar Size (All-userlisting)"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3215, add-ons/user-listing/userlisting.php:3228
+#: add-ons/user-listing/userlisting.php:3214, add-ons/user-listing/userlisting.php:3227
 msgid "Set the avatar size on the all-userlisting only"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3216, add-ons/user-listing/userlisting.php:3229
+#: add-ons/user-listing/userlisting.php:3215, add-ons/user-listing/userlisting.php:3228
 msgid "Avatar Size (Single-userlisting)"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3216, add-ons/user-listing/userlisting.php:3229
+#: add-ons/user-listing/userlisting.php:3215, add-ons/user-listing/userlisting.php:3228
 msgid "Set the avatar size on the single-userlisting only"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230
+#: add-ons/user-listing/userlisting.php:3216, add-ons/user-listing/userlisting.php:3229
 msgid "Retina-Ready Avatar"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230, add-ons-advanced/form-fields-in-columns/index.php:154
+#: add-ons/user-listing/userlisting.php:3216, add-ons/user-listing/userlisting.php:3229, add-ons-advanced/form-fields-in-columns/index.php:154
 msgid "Enable"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230
+#: add-ons/user-listing/userlisting.php:3216, add-ons/user-listing/userlisting.php:3229
 msgid "Generate a 2x crop size for avatar images while keeping the display size above."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231
+#: add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230
 msgid "Visible only to logged in users?"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231
+#: add-ons/user-listing/userlisting.php:3217, add-ons/user-listing/userlisting.php:3230
 msgid "The userlisting will be visible only for logged in users"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3219, add-ons/user-listing/userlisting.php:3232
+#: add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231
 msgid "Visible to following Roles"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3219, add-ons/user-listing/userlisting.php:3232
+#: add-ons/user-listing/userlisting.php:3218, add-ons/user-listing/userlisting.php:3231
 msgid "The userlisting will only be visible to the following roles"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3233
+#: add-ons/user-listing/userlisting.php:3232
 msgid "Relation for Custom Fields Queries"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3233
+#: add-ons/user-listing/userlisting.php:3232
 msgid "The relation between multiple fields being added to the meta query"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3240
+#: add-ons/user-listing/userlisting.php:3239
 msgid "Userlisting Settings"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3294
+#: add-ons/user-listing/userlisting.php:3293
 msgid "Key"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3294
+#: add-ons/user-listing/userlisting.php:3293
 msgid "Choose the meta name for the desired field<br/>You can select from the options in the drop-down or type in a different one"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3295
+#: add-ons/user-listing/userlisting.php:3294
 msgid "Value"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3295
+#: add-ons/user-listing/userlisting.php:3294
 msgid "Input the field value"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3296
+#: add-ons/user-listing/userlisting.php:3295
 msgid "Compare"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3296
+#: add-ons/user-listing/userlisting.php:3295
 msgid "Choose the operator"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3297
+#: add-ons/user-listing/userlisting.php:3296
 msgid "Type"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3297
+#: add-ons/user-listing/userlisting.php:3296
 msgid "Choose the custom field type"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3303
+#: add-ons/user-listing/userlisting.php:3302
 msgid "Custom Field Queries"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3316
+#: add-ons/user-listing/userlisting.php:3315
 msgid "Label"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3316
+#: add-ons/user-listing/userlisting.php:3315
 msgid "Choose the facet name that appears on the frontend"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3317
+#: add-ons/user-listing/userlisting.php:3316
 msgid "Facet Type"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3317
+#: add-ons/user-listing/userlisting.php:3316
 msgid "Choose the facet menu type"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3318
+#: add-ons/user-listing/userlisting.php:3317
 msgid "Facet Meta"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3318
+#: add-ons/user-listing/userlisting.php:3317
 msgid "Choose the meta field for the facet menu. If you want to use a repeater meta or a meta outside Profile Builder just type the value and press enter."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3319
+#: add-ons/user-listing/userlisting.php:3318
 msgid "Behaviour"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3319
+#: add-ons/user-listing/userlisting.php:3318
 msgid "Narrow the results"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3319
+#: add-ons/user-listing/userlisting.php:3318
 msgid "Expand the results"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3319
+#: add-ons/user-listing/userlisting.php:3318
 msgid "Choose how multiple selections affect the results"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3320
+#: add-ons/user-listing/userlisting.php:3319
 msgid "Visible choices"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3320
+#: add-ons/user-listing/userlisting.php:3319
 msgid "Show a toggle link after this many choices. Leave blank for all"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3335
+#: add-ons/user-listing/userlisting.php:3334
 msgid "User Login"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3336
+#: add-ons/user-listing/userlisting.php:3335
 msgid "User Email"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3337
+#: add-ons/user-listing/userlisting.php:3336
 msgid "User Display Name"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3338
+#: add-ons/user-listing/userlisting.php:3337
 msgid "User Website"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3349
+#: add-ons/user-listing/userlisting.php:3348
 msgid "Search Fields"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3349
+#: add-ons/user-listing/userlisting.php:3348
 msgid "Choose the fields in which the Search Field will look in"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3354
+#: add-ons/user-listing/userlisting.php:3353
 msgid "Search Settings"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3398
+#: add-ons/user-listing/userlisting.php:3397
 msgid "CSV Download Role Restrictions"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3398
+#: add-ons/user-listing/userlisting.php:3397
 msgid "Select which user roles can see the \"Download All Users CSV\" and \"Download Current Page CSV\" buttons in userlistings<br/>If not specified, defaults to all existing roles"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3399
+#: add-ons/user-listing/userlisting.php:3398
 msgid "CSV Export Fields"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3399
+#: add-ons/user-listing/userlisting.php:3398
 msgid "Select which user fields to include in the CSV export<br/>If no fields are selected, all fields will be included<br/>Only fields present in your userlisting template are shown"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3405
+#: add-ons/user-listing/userlisting.php:3404
 msgid "CSV Download Settings"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3419
+#: add-ons/user-listing/userlisting.php:3418
 msgid "Themes: add style to your user listing section"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3553
+#: add-ons/user-listing/userlisting.php:3552
 msgid "Preview"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3577, admin/advanced-settings/includes/views/view-forms.php:183
+#: add-ons/user-listing/userlisting.php:3576, admin/advanced-settings/includes/views/view-forms.php:183
 msgid "Reset Data"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3591
+#: add-ons/user-listing/userlisting.php:3590
 msgid "Reset %s Theme Settings"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3592
+#: add-ons/user-listing/userlisting.php:3591
 msgid "%1$sNote:%2$s The settings on the page will be replaced with your active User-Listing Theme's Default settings, according to your choice from the options above."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3596, admin/advanced-settings/includes/views/view-forms.php:634
+#: add-ons/user-listing/userlisting.php:3595, admin/advanced-settings/includes/views/view-forms.php:634
 msgid "Select which settings you want to reset:"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3599
+#: add-ons/user-listing/userlisting.php:3598
 msgid "User-Listing Settings"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3602
+#: add-ons/user-listing/userlisting.php:3601
 msgid "All Theme Data"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:3615, admin/advanced-settings/includes/views/view-forms.php:662
+#: add-ons/user-listing/userlisting.php:3614, admin/advanced-settings/includes/views/view-forms.php:662
 msgid "Confirm"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4331
+#: add-ons/user-listing/userlisting.php:4330
 msgid "You need to activate the Userlisting feature from within the \"Add-ons\" page!"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4331
+#: add-ons/user-listing/userlisting.php:4330
 msgid "You can find it in the Profile Builder menu."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4517
+#: add-ons/user-listing/userlisting.php:4516
 msgid "No results found!"
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4936, add-ons/user-listing/userlisting.php:4957
+#: add-ons/user-listing/userlisting.php:4930, add-ons/user-listing/userlisting.php:4951
 msgid "You do not have permission to download CSV files."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4946, add-ons/user-listing/userlisting.php:4950
+#: add-ons/user-listing/userlisting.php:4940, add-ons/user-listing/userlisting.php:4944
 msgid "Security check failed."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:4962
+#: add-ons/user-listing/userlisting.php:4956
 msgid "Userlisting not found."
 msgstr ""
 
-#: add-ons/user-listing/userlisting.php:5027
+#: add-ons/user-listing/userlisting.php:5021
 msgid "No data to export."
 msgstr ""
 
@@ -6109,300 +6179,296 @@ msgstr ""
 msgid "Progress Bar Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:247
+#: add-ons-advanced/social-connect/index.php:243
 msgid "Display on the Following Forms"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:248
+#: add-ons-advanced/social-connect/index.php:244
 msgid "Disable Social Registration on Login forms"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:248
+#: add-ons-advanced/social-connect/index.php:244
 msgid "Allow only login with Social Connect on Profile Builder Login Form.<br>Social Connect will still automatically register users on other forms."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:249
+#: add-ons-advanced/social-connect/index.php:245
 msgid "Facebook Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:250
+#: add-ons-advanced/social-connect/index.php:246
 msgid "Facebook App ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:251
+#: add-ons-advanced/social-connect/index.php:247
 msgid "Google Login (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:252
+#: add-ons-advanced/social-connect/index.php:248
 msgid "Google Client ID (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:253
+#: add-ons-advanced/social-connect/index.php:249
 msgid "Google Client Name (Legacy)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:254
+#: add-ons-advanced/social-connect/index.php:250
 msgid "Google Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:255
+#: add-ons-advanced/social-connect/index.php:251
 msgid "Google Client ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:256
+#: add-ons-advanced/social-connect/index.php:252
 msgid "X Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:257
+#: add-ons-advanced/social-connect/index.php:253
 msgid "X API Key"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:258
+#: add-ons-advanced/social-connect/index.php:254
 msgid "X API Secret"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:259
+#: add-ons-advanced/social-connect/index.php:255
 msgid "LinkedIn Login"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:260
+#: add-ons-advanced/social-connect/index.php:256
 msgid "LinkedIn Client ID"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:261
+#: add-ons-advanced/social-connect/index.php:257
 msgid "LinkedIn Client Secret"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:262
+#: add-ons-advanced/social-connect/index.php:258
 msgid "Buttons Order"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:262
+#: add-ons-advanced/social-connect/index.php:258
 msgid "Drag and drop the dots to re-order."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:263
+#: add-ons-advanced/social-connect/index.php:259
 msgid "Buttons Re-Order"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:263
+#: add-ons-advanced/social-connect/index.php:259
 msgid "Save the buttons order from the buttons order checkboxes"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:264
+#: add-ons-advanced/social-connect/index.php:260
 msgid "Buttons Location"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:264
+#: add-ons-advanced/social-connect/index.php:260
 msgid "Display social buttons before or after the forms fields."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:265
+#: add-ons-advanced/social-connect/index.php:261
 msgid "Buttons Style"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:266
+#: add-ons-advanced/social-connect/index.php:262
 msgid "Google Sign In Button"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:267
+#: add-ons-advanced/social-connect/index.php:263
 msgid "Login/Register Form Heading"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:267, add-ons-advanced/social-connect/index.php:268
+#: add-ons-advanced/social-connect/index.php:263, add-ons-advanced/social-connect/index.php:264
 msgid "Empty field will remove the heading."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:268
+#: add-ons-advanced/social-connect/index.php:264
 msgid "Edit Profile Form Heading"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:269
+#: add-ons-advanced/social-connect/index.php:265
 msgid "Facebook Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:270
+#: add-ons-advanced/social-connect/index.php:266
 msgid "Google Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:271
+#: add-ons-advanced/social-connect/index.php:267
 msgid "X Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:272
+#: add-ons-advanced/social-connect/index.php:268
 msgid "LinkedIn Button Text (Login/Register)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:273
+#: add-ons-advanced/social-connect/index.php:269
 msgid "Facebook Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:274
+#: add-ons-advanced/social-connect/index.php:270
 msgid "Google Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:275
+#: add-ons-advanced/social-connect/index.php:271
 msgid "X Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:276
+#: add-ons-advanced/social-connect/index.php:272
 msgid "LinkedIn Button Text (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:277
+#: add-ons-advanced/social-connect/index.php:273
 msgid "Unlink Accounts (Edit Profile)"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:277
+#: add-ons-advanced/social-connect/index.php:273
 msgid "This option will display linked social platforms to users accounts and will allow to easily unlink them in Edit Profile page."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:278
+#: add-ons-advanced/social-connect/index.php:274
 msgid "Default Social Connect CSS"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:298
+#: add-ons-advanced/social-connect/index.php:294
 msgid "Help"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:369
+#: add-ons-advanced/social-connect/index.php:365
 msgid "Social Connect Buttons"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:377
+#: add-ons-advanced/social-connect/index.php:373
 msgid "Display Social Connect Buttons"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:427
+#: add-ons-advanced/social-connect/index.php:423
 msgid "You have successfully unlinked %% from your account."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:440
+#: add-ons-advanced/social-connect/index.php:436
 msgid "An account with this email address already exists.<br> Do you want to connect it?"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:442, features/admin-approval/admin-approval.php:387, assets/misc/elementor/widgets/class-pb-widget-l.php:80, assets/misc/elementor/widgets/class-pb-widget-l.php:94, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:181, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:198, assets/misc/elementor/widgets/class-pb-widget-rp.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:120
+#: add-ons-advanced/social-connect/index.php:438, features/admin-approval/admin-approval.php:387, assets/misc/elementor/widgets/class-pb-widget-l.php:80, assets/misc/elementor/widgets/class-pb-widget-l.php:94, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:181, assets/misc/elementor/widgets/class-pb-widget-rf-epf.php:198, assets/misc/elementor/widgets/class-pb-widget-rp.php:58, assets/misc/elementor/widgets/class-pb-widget-ul.php:120
 msgid "No"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:443
+#: add-ons-advanced/social-connect/index.php:439
 msgid "Please enter your website account password"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:444
+#: add-ons-advanced/social-connect/index.php:440
 msgid "Please enter a new email"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:445
+#: add-ons-advanced/social-connect/index.php:441
 msgid "You have successfully linked your account to %%."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:446, add-ons-advanced/social-connect/twitter/twitter.php:135
+#: add-ons-advanced/social-connect/index.php:442, add-ons-advanced/social-connect/twitter/twitter.php:135
 msgid "Something went wrong. Please try again later!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:447
+#: add-ons-advanced/social-connect/index.php:443
 msgid "Before you can access your account you need to confirm your email address. Please check your inbox and click the activation link."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:448
+#: add-ons-advanced/social-connect/index.php:444
 msgid "<strong>ERROR:</strong> You need to confirm your email address before you can log in."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:449
+#: add-ons-advanced/social-connect/index.php:445
 msgid "Before you can access your account an administrator has to approve it. You will be notified via email."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:450, features/admin-approval/admin-approval.php:243
+#: add-ons-advanced/social-connect/index.php:446, features/admin-approval/admin-approval.php:243
 msgid "<strong>ERROR:</strong> Your account has to be confirmed by an administrator before you can log in."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:451
+#: add-ons-advanced/social-connect/index.php:447
 msgid "<strong>ERROR:</strong> An email address is required to proceed but was not provided by the selected platform."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:452
+#: add-ons-advanced/social-connect/index.php:448
 msgid "You will be redirected in 5 seconds. If not, click %%."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:454
+#: add-ons-advanced/social-connect/index.php:450
 msgid "<strong>You can only login with social accounts, not register!</strong><br>Please link your social account to an existing user account first."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:455
+#: add-ons-advanced/social-connect/index.php:451
 msgid "Wrong password!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:456
+#: add-ons-advanced/social-connect/index.php:452
 msgid "Please log in using the login form."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:457
+#: add-ons-advanced/social-connect/index.php:453
 msgid "Please enter a valid email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:458
+#: add-ons-advanced/social-connect/index.php:454
 msgid "You can only login on this form.<br>Register with your social account on the register form."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:459, admin/setup-wizard/view-tab-addons.php:93, admin/setup-wizard/view-tab-general.php:156, admin/setup-wizard/view-tab-user-pages.php:130
+#: add-ons-advanced/social-connect/index.php:455, admin/setup-wizard/view-tab-addons.php:93, admin/setup-wizard/view-tab-general.php:156, admin/setup-wizard/view-tab-user-pages.php:130
 msgid "Continue"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:460, add-ons-advanced/social-connect/index.php:481, add-ons-advanced/social-connect/index.php:503
+#: add-ons-advanced/social-connect/index.php:456, add-ons-advanced/social-connect/index.php:477, add-ons-advanced/social-connect/index.php:499
 msgid "Ok"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:470
+#: add-ons-advanced/social-connect/index.php:466
 msgid "To create a new account please confirm:"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:471
+#: add-ons-advanced/social-connect/index.php:467
 msgid "You must agree to the Terms And Conditions to create a new account."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:479, add-ons-advanced/social-connect/index.php:480
+#: add-ons-advanced/social-connect/index.php:475, add-ons-advanced/social-connect/index.php:476
 msgid "Please enter your Facebook email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:500
+#: add-ons-advanced/social-connect/index.php:496
 msgid "Waiting for X..."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:501, add-ons-advanced/social-connect/index.php:502
+#: add-ons-advanced/social-connect/index.php:497, add-ons-advanced/social-connect/index.php:498
 msgid "Please enter your X email!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:850
+#: add-ons-advanced/social-connect/index.php:831
 msgid "Profile Builder not active!"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1009
+#: add-ons-advanced/social-connect/index.php:990
 msgid "Application Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1013
+#: add-ons-advanced/social-connect/index.php:994
 msgid "Appearance Settings"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1083
+#: add-ons-advanced/social-connect/index.php:1064
 msgid "Unlink"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1090
+#: add-ons-advanced/social-connect/index.php:1071
 msgid "Your account is linked with:"
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1156
+#: add-ons-advanced/social-connect/index.php:1137
 msgid "The current integration with %s is deprecated and will be removed in the future. Please migrate to the new %s integration."
 msgstr ""
 
-#: add-ons-advanced/social-connect/index.php:1158
+#: add-ons-advanced/social-connect/index.php:1139
 msgid "To switch, go to %sProfile Builder -> Social Connect%s -> Application Settings -> enable the Google App and add your new credentials."
-msgstr ""
-
-#: add-ons-advanced/social-connect/index.php:1160
-msgid "Learn More"
 msgstr ""
 
 #: add-ons-advanced/woocommerce/billing-fields.php:8, add-ons-advanced/woocommerce/shipping-fields.php:8
@@ -6537,7 +6603,7 @@ msgstr ""
 msgid "Whether the field should be added to the WooCommerce checkout form or not"
 msgstr ""
 
-#: add-ons-advanced/woocommerce/woo-checkout-field-support.php:356
+#: add-ons-advanced/woocommerce/woo-checkout-field-support.php:360
 msgid "%s exceeds the maximum character length of %d characters."
 msgstr ""
 
@@ -7263,15 +7329,15 @@ msgstr ""
 msgid "Number of items per page:"
 msgstr ""
 
-#: features/conditional-fields/conditional-fields.php:89
+#: features/conditional-fields/conditional-fields.php:91
 msgid "Conditional Logic"
 msgstr ""
 
-#: features/conditional-fields/conditional-fields.php:90
+#: features/conditional-fields/conditional-fields.php:92
 msgid "Conditional Rules"
 msgstr ""
 
-#: features/conditional-fields/conditional-fields.php:904
+#: features/conditional-fields/conditional-fields.php:948
 msgid "This field has conditional logic enabled."
 msgstr ""
 
@@ -7339,35 +7405,39 @@ msgstr ""
 msgid "Select Template"
 msgstr ""
 
-#: features/content-restriction/content-restriction-filtering.php:424, features/content-restriction/content-restriction-filtering.php:500
+#: features/content-restriction/content-restriction-filtering.php:436, features/content-restriction/content-restriction-filtering.php:512
 msgid "&hellip;"
 msgstr ""
 
-#: features/content-restriction/content-restriction-filtering.php:597
+#: features/content-restriction/content-restriction-filtering.php:758
 msgid "You must be logged in to view the comments."
 msgstr ""
 
-#: features/content-restriction/content-restriction-filtering.php:595
+#: features/content-restriction/content-restriction-filtering.php:756
 msgid "Comments are restricted for your user role."
 msgstr ""
 
-#: features/content-restriction/content-restriction-functions.php:162
+#: features/content-restriction/content-restriction-filtering.php:1416
+msgid "Sorry, you are not allowed to read this comment."
+msgstr ""
+
+#: features/content-restriction/content-restriction-functions.php:197
 msgid "This product cannot be purchased by your user role."
 msgstr ""
 
-#: features/content-restriction/content-restriction-functions.php:160, features/content-restriction/content-restriction-functions.php:189
+#: features/content-restriction/content-restriction-functions.php:195, features/content-restriction/content-restriction-functions.php:224
 msgid "This content is restricted for your user role."
 msgstr ""
 
-#: features/content-restriction/content-restriction-functions.php:158, features/content-restriction/content-restriction-functions.php:187
+#: features/content-restriction/content-restriction-functions.php:193, features/content-restriction/content-restriction-functions.php:222
 msgid "You must be logged in to view this content."
 msgstr ""
 
-#: features/content-restriction/content-restriction-meta-box.php:92, features/content-restriction/content-restriction-meta-box.php:236, features/content-restriction/content-restriction.php:122
+#: features/content-restriction/content-restriction-meta-box.php:92, features/content-restriction/content-restriction-meta-box.php:236, features/content-restriction/content-restriction.php:128
 msgid "Message"
 msgstr ""
 
-#: features/content-restriction/content-restriction-meta-box.php:92, features/content-restriction/content-restriction-meta-box.php:236, features/content-restriction/content-restriction.php:127
+#: features/content-restriction/content-restriction-meta-box.php:92, features/content-restriction/content-restriction-meta-box.php:236, features/content-restriction/content-restriction.php:133
 msgid "Redirect"
 msgstr ""
 
@@ -7375,7 +7445,7 @@ msgstr ""
 msgid "term"
 msgstr ""
 
-#: features/content-restriction/content-restriction-meta-box.php:113, features/content-restriction/content-restriction-meta-box.php:241, features/content-restriction/content-restriction.php:117
+#: features/content-restriction/content-restriction-meta-box.php:113, features/content-restriction/content-restriction-meta-box.php:241, features/content-restriction/content-restriction.php:123
 msgid "Type of Restriction"
 msgstr ""
 
@@ -7451,59 +7521,59 @@ msgstr ""
 msgid "Have a question? %1$sOpen a support ticket.%2$s"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:72
+#: features/content-restriction/content-restriction.php:78
 msgid "Content Restriction Settings"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:112
+#: features/content-restriction/content-restriction.php:118
 msgid "Activate Content Restriction."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:131
+#: features/content-restriction/content-restriction.php:137
 msgid "If you select \"Message\", the post's content will be protected by being replaced with a custom message."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:132
+#: features/content-restriction/content-restriction.php:138
 msgid "If you select \"Redirect\", the post's content will be protected by redirecting the user to the URL you specify. The redirect happens only when accessing a single post. On archive pages the restriction message will be displayed, instead of the content."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:139
+#: features/content-restriction/content-restriction.php:145
 msgid "The URL where the user will be redirected if a redirect restriction is selected above."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:143
+#: features/content-restriction/content-restriction.php:149
 msgid "Restricted Posts Preview"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:153
+#: features/content-restriction/content-restriction.php:159
 msgid "Show the first %s words of the post's content"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:158
+#: features/content-restriction/content-restriction.php:164
 msgid "Show the content before the \"more\" tag"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:162
+#: features/content-restriction/content-restriction.php:168
 msgid "Show a portion of the restricted post to logged-out users or users that are not allowed to see it."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:166
+#: features/content-restriction/content-restriction.php:172
 msgid "Exclude Restricted Posts from Queries"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:174
+#: features/content-restriction/content-restriction.php:180
 msgid "Activate this option to exclude the restricted posts from default WordPress and WooCommerce queries."
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:183
+#: features/content-restriction/content-restriction.php:189
 msgid "Message for logged-out users"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:191
+#: features/content-restriction/content-restriction.php:197
 msgid "Message for logged-in users"
 msgstr ""
 
-#: features/content-restriction/content-restriction.php:200
+#: features/content-restriction/content-restriction.php:206
 msgid "Message for WooCommerce Restricted Product Purchase"
 msgstr ""
 
@@ -8183,187 +8253,219 @@ msgstr ""
 msgid "Edit User Roles"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:105
+#: features/two-factor-authentication/class-two-factor-authentication.php:106
 msgid "Valid"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:106
+#: features/two-factor-authentication/class-two-factor-authentication.php:107
 msgid "Invalid"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:107, features/two-factor-authentication/class-two-factor-authentication.php:291, features/two-factor-authentication/class-two-factor-authentication.php:474
+#: features/two-factor-authentication/class-two-factor-authentication.php:108, features/two-factor-authentication/class-two-factor-authentication.php:298, features/two-factor-authentication/class-two-factor-authentication.php:506
 msgid "Backup Codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:108, features/two-factor-authentication/class-two-factor-authentication.php:294, features/two-factor-authentication/class-two-factor-authentication.php:477
+#: features/two-factor-authentication/class-two-factor-authentication.php:109, features/two-factor-authentication/class-two-factor-authentication.php:301, features/two-factor-authentication/class-two-factor-authentication.php:509
 msgid "Regenerate Backup Codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:109
+#: features/two-factor-authentication/class-two-factor-authentication.php:110
 msgid "Copy Codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:110
+#: features/two-factor-authentication/class-two-factor-authentication.php:111
 msgid "Download Codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:111
+#: features/two-factor-authentication/class-two-factor-authentication.php:112
 msgid "Regenerating will invalidate all existing codes. Continue?"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:112
+#: features/two-factor-authentication/class-two-factor-authentication.php:113
 msgid "Each code can only be used once. Please save these codes in a secure location."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:113
+#: features/two-factor-authentication/class-two-factor-authentication.php:114
 msgid "remaining codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:215, features/two-factor-authentication/class-two-factor-authentication.php:411
+#: features/two-factor-authentication/class-two-factor-authentication.php:216, features/two-factor-authentication/class-two-factor-authentication.php:431
 msgid "Two-Factor Authentication is required for your role. Please set it up now."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:211, features/two-factor-authentication/class-two-factor-authentication.php:407
+#: features/two-factor-authentication/class-two-factor-authentication.php:212, features/two-factor-authentication/class-two-factor-authentication.php:427
 msgid "You must set up Two-Factor Authentication within %d days. Your role requires 2FA for security."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:234, features/two-factor-authentication/class-two-factor-authentication.php:428
+#: features/two-factor-authentication/class-two-factor-authentication.php:236, features/two-factor-authentication/class-two-factor-authentication.php:449
 msgid "Relaxed Mode"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:235, features/two-factor-authentication/class-two-factor-authentication.php:431
+#: features/two-factor-authentication/class-two-factor-authentication.php:237, features/two-factor-authentication/class-two-factor-authentication.php:452
 msgid "Allow for more time drift on your phone clock ( &#177;4 min )."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:240
+#: features/two-factor-authentication/class-two-factor-authentication.php:242
 msgid "Description that you'll see in the Authenticator app."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:243, features/two-factor-authentication/class-two-factor-authentication.php:442
+#: features/two-factor-authentication/class-two-factor-authentication.php:245, features/two-factor-authentication/class-two-factor-authentication.php:463
 msgid "Secret"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:248
+#: features/two-factor-authentication/class-two-factor-authentication.php:250
 msgid "New Secret"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:249
+#: features/two-factor-authentication/class-two-factor-authentication.php:251
 msgid "QR Code"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:252, features/two-factor-authentication/class-two-factor-authentication.php:453
+#: features/two-factor-authentication/class-two-factor-authentication.php:254, features/two-factor-authentication/class-two-factor-authentication.php:476
 msgid "Scan this with the Authenticator app:"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:256, features/two-factor-authentication/class-two-factor-authentication.php:459
+#: features/two-factor-authentication/class-two-factor-authentication.php:258, features/two-factor-authentication/class-two-factor-authentication.php:482
 msgid "Verify TOTP"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:260, features/two-factor-authentication/class-two-factor-authentication.php:462
+#: features/two-factor-authentication/class-two-factor-authentication.php:262, features/two-factor-authentication/class-two-factor-authentication.php:485
 msgid "Check"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:304, features/two-factor-authentication/class-two-factor-authentication.php:484
+#: features/two-factor-authentication/class-two-factor-authentication.php:268, features/two-factor-authentication/class-two-factor-authentication.php:492, features/two-factor-authentication/class-two-factor-authentication.php:494
+msgid "Reset Secret"
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:311, features/two-factor-authentication/class-two-factor-authentication.php:516
 msgid "%d remaining codes"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:301, features/two-factor-authentication/class-two-factor-authentication.php:482
+#: features/two-factor-authentication/class-two-factor-authentication.php:308, features/two-factor-authentication/class-two-factor-authentication.php:514
 msgid "No remaining codes!"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:298, features/two-factor-authentication/class-two-factor-authentication.php:480
+#: features/two-factor-authentication/class-two-factor-authentication.php:305, features/two-factor-authentication/class-two-factor-authentication.php:512
 msgid "%d remaining codes!"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:398
+#: features/two-factor-authentication/class-two-factor-authentication.php:418
 msgid "Two-Factor Authentication Settings"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:438
+#: features/two-factor-authentication/class-two-factor-authentication.php:459
 msgid "Description that you'll see in the Authenticator app on your phone."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:446
+#: features/two-factor-authentication/class-two-factor-authentication.php:468
 msgid "Create new secret"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:447
+#: features/two-factor-authentication/class-two-factor-authentication.php:470
 msgid "Show/Hide QR code"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:510, features/two-factor-authentication/class-two-factor-authentication.php:660
+#: features/two-factor-authentication/class-two-factor-authentication.php:543, features/two-factor-authentication/class-two-factor-authentication.php:709
 msgid "Two-Factor Authentication is required for your role. Please enable it."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:518, features/two-factor-authentication/class-two-factor-authentication.php:653
+#: features/two-factor-authentication/class-two-factor-authentication.php:551, features/two-factor-authentication/class-two-factor-authentication.php:702
 msgid "You cannot disable Two-Factor Authentication as it is required for your role."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:547
+#: features/two-factor-authentication/class-two-factor-authentication.php:589
 msgid "Two-Factor Authentication has been successfully set up!"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:548
+#: features/two-factor-authentication/class-two-factor-authentication.php:590
 msgid "Continue to your destination"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:592
+#: features/two-factor-authentication/class-two-factor-authentication.php:634
 msgid "The Two-Factor Authentication secret could not be verified. Please reload the page and try again."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:637
+#: features/two-factor-authentication/class-two-factor-authentication.php:653
+msgid "The secret can't be changed while Two-Factor Authentication is active. Turn Two-Factor Authentication off and save, then turn it on again with the new secret."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:656
+msgid "This secret has expired or was not issued by Reset Secret. Please click Reset Secret again."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:681
 msgid "Please verify TOTP to edit your profile."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:680
+#: features/two-factor-authentication/class-two-factor-authentication.php:694
+msgid "Please verify TOTP to turn off Two-Factor Authentication"
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:729
 msgid "Please verify TOTP to change Two-Factor Authentication settings"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:678
+#: features/two-factor-authentication/class-two-factor-authentication.php:727
 msgid "Please verify TOTP to set up Two-Factor Authentication"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:833, features/two-factor-authentication/class-two-factor-authentication.php:1064, features/two-factor-authentication/class-two-factor-authentication.php:1068
+#: features/two-factor-authentication/class-two-factor-authentication.php:843
+msgid "Too many incorrect Two-Factor Authentication codes. Please wait 15 minutes and try again."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:1029
+msgid "Click Reset Secret to issue a new secret for this user, then save the profile. The user has to add the new secret to their Authenticator app."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:1032
+msgid "To set up a new Authenticator app, enter a current code in the Verify TOTP field and click Reset Secret."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:1147, features/two-factor-authentication/class-two-factor-authentication.php:1435, features/two-factor-authentication/class-two-factor-authentication.php:1439
 msgid "Please enter the code from your Authenticator app."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:837
+#: features/two-factor-authentication/class-two-factor-authentication.php:1151
 msgid "Your Authenticator code was incorrect. Please try again."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:911
+#: features/two-factor-authentication/class-two-factor-authentication.php:1225
 msgid "Application passwords are disabled because Two-Factor Authentication is required for your account."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1104
+#: features/two-factor-authentication/class-two-factor-authentication.php:1475
 msgid "Authentication Code"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1106
+#: features/two-factor-authentication/class-two-factor-authentication.php:1477
 msgid "Enter your 6-digit authenticator code or 16-digit backup code."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1601
+#: features/two-factor-authentication/class-two-factor-authentication.php:1972
 msgid "Your role requires Two-Factor Authentication. Please set it up immediately."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1597
+#: features/two-factor-authentication/class-two-factor-authentication.php:1968
 msgid "Your role requires Two-Factor Authentication. You have %d days remaining to set it up."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1607
+#: features/two-factor-authentication/class-two-factor-authentication.php:1978
 msgid "Set up 2FA Now"
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1935
-msgid "User not logged in."
+#: features/two-factor-authentication/class-two-factor-authentication.php:2314
+msgid "Turn on Two-Factor Authentication and save the profile before regenerating backup codes."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1940
+#: features/two-factor-authentication/class-two-factor-authentication.php:2319
 msgid "Please wait before regenerating backup codes again."
 msgstr ""
 
-#: features/two-factor-authentication/class-two-factor-authentication.php:1949
+#: features/two-factor-authentication/class-two-factor-authentication.php:2323
+msgid "Enter a current code from your Authenticator app in the Verify TOTP field, then click Regenerate Backup Codes."
+msgstr ""
+
+#: features/two-factor-authentication/class-two-factor-authentication.php:2332
 msgid "Backup codes generated"
 msgstr ""
 
@@ -8379,63 +8481,63 @@ msgstr ""
 msgid "ERROR"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:212
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:238
 msgid "Limit"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:212
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:238
 msgid "Enable limit to the number of fields to be generated by users in front end forms "
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:213
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:239
 msgid "General Limit"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:213
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:239
 msgid "Default limit for this repeater group. <br>Leave 0 for unlimited."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:214
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:240
 msgid "Limit reached message"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:214
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:240
 msgid "The maximum number of fields has been reached."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:214
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:240
 msgid "The popup message to display when the limit of repeater groups is reached."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:215
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:241
 msgid "Limit per Role"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:215
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:241
 msgid "Leave 0 for unlimited."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:216
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:242
 msgid "Repeated field group"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:216
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:242
 msgid "Manage field or group of fields that will be repeatable."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:281
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:307
 msgid "Edit field group"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:282
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:308
 msgid "Repeatable fields saved!"
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:299
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:325
 msgid "Please enter a unique field title."
 msgstr ""
 
-#: add-ons/repeater-field/admin/repeater-manage-fields.php:349
+#: add-ons/repeater-field/admin/repeater-manage-fields.php:375
 msgid ""
 "Please enter a unique field title.\n"
 ""
@@ -9303,7 +9405,7 @@ msgstr ""
 msgid "This add-on can not be activated back without a valid license. Are you sure you want to deactivate it?"
 msgstr ""
 
-#: assets/lib/class-mustache-templates/class-mustache-templates.php:656
+#: assets/lib/class-mustache-templates/class-mustache-templates.php:653
 msgid "The template was not saved because its Mustache tags could turn it into unsafe HTML when rendered. The previous template was kept."
 msgstr ""
 
@@ -9319,23 +9421,23 @@ msgstr ""
 msgid "Please enter a value for the required field "
 msgstr ""
 
-#: assets/lib/wck-api/wordpress-creation-kit.php:1378
+#: assets/lib/wck-api/wordpress-creation-kit.php:1408
 msgid "You need an active license to add new custom redirects. <br>%1$sRenew%2$s or %3$spurchase a new one here%4$s."
 msgstr ""
 
-#: assets/lib/wck-api/wordpress-creation-kit.php:1376
+#: assets/lib/wck-api/wordpress-creation-kit.php:1406
 msgid "Please %1$senter your license key%2$s first, to add new custom redirects."
 msgstr ""
 
-#: assets/lib/wck-api/wordpress-creation-kit.php:1458
+#: assets/lib/wck-api/wordpress-creation-kit.php:1488
 msgid "This field is available in our paid plans."
 msgstr ""
 
-#: assets/lib/wck-api/wordpress-creation-kit.php:1456
+#: assets/lib/wck-api/wordpress-creation-kit.php:1486
 msgid "A Map field must be created first."
 msgstr ""
 
-#: assets/lib/wck-api/wordpress-creation-kit.php:1454
+#: assets/lib/wck-api/wordpress-creation-kit.php:1484
 msgid "Install the free Paid Member Subscriptions plugin to get access this field."
 msgstr ""
 
@@ -9343,12 +9445,8 @@ msgstr ""
 msgid "Profile Builder Forms"
 msgstr ""
 
-#: front-end/default-fields/avatar/avatar.php:25, front-end/default-fields/upload/upload_helper_functions.php:327, front-end/extra-fields/upload/upload.php:22, assets/lib/wck-api/fields/upload.php:43
+#: front-end/default-fields/avatar/avatar.php:25, front-end/default-fields/upload/upload_helper_functions.php:372, front-end/extra-fields/upload/upload.php:22, assets/lib/wck-api/fields/upload.php:43
 msgid "Remove"
-msgstr ""
-
-#: front-end/default-fields/avatar/avatar.php:183, front-end/default-fields/upload/upload_helper_functions.php:99, front-end/default-fields/upload/upload_helper_functions.php:110, front-end/default-fields/upload/upload_helper_functions.php:384, front-end/extra-fields/upload/upload.php:193
-msgid "Sorry, you cannot upload this file type for this field."
 msgstr ""
 
 #: front-end/default-fields/blog-details/blog-details.php:68
@@ -9435,19 +9533,19 @@ msgstr ""
 msgid "To use reCAPTCHA you must get an API key from"
 msgstr ""
 
-#: front-end/default-fields/recaptcha/recaptcha.php:450
+#: front-end/default-fields/recaptcha/recaptcha.php:462
 msgid "For security reasons, you must pass the remote ip to reCAPTCHA!"
 msgstr ""
 
-#: front-end/default-fields/recaptcha/recaptcha.php:571
+#: front-end/default-fields/recaptcha/recaptcha.php:583
 msgid "To use reCAPTCHA you must get an API public key from:"
 msgstr ""
 
-#: front-end/default-fields/recaptcha/recaptcha.php:920, front-end/default-fields/turnstile/turnstile.php:573
+#: front-end/default-fields/recaptcha/recaptcha.php:932, front-end/default-fields/turnstile/turnstile.php:573
 msgid "Click the BACK button on your browser, and try again."
 msgstr ""
 
-#: front-end/default-fields/recaptcha/recaptcha.php:1092
+#: front-end/default-fields/recaptcha/recaptcha.php:1104
 msgid "reCAPTCHA v3 is not compatible with Paid Member Subscriptions versions that are older than <strong>2.12.7</strong>. <br>Please update Paid Member Subscriptions to a newer version to avoid any issues."
 msgstr ""
 
@@ -9467,31 +9565,35 @@ msgstr ""
 msgid "Cloudflare Turnstile could not be verified. Please try again."
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:61, front-end/default-fields/upload/upload_helper_functions.php:77, front-end/default-fields/upload/upload_helper_functions.php:383
+#: front-end/default-fields/upload/upload_helper_functions.php:61, front-end/default-fields/upload/upload_helper_functions.php:77, front-end/default-fields/upload/upload_helper_functions.php:196, front-end/default-fields/upload/upload_helper_functions.php:428
 msgid "Files must be smaller than "
+msgstr ""
+
+#: front-end/default-fields/upload/upload_helper_functions.php:99, front-end/default-fields/upload/upload_helper_functions.php:110, front-end/default-fields/upload/upload_helper_functions.php:200, front-end/default-fields/upload/upload_helper_functions.php:429, front-end/extra-fields/upload/upload.php:203
+msgid "Sorry, you cannot upload this file type for this field."
 msgstr ""
 
 #: front-end/default-fields/upload/upload_helper_functions.php:119
 msgid "An error occurred, please try again later."
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:398
+#: front-end/default-fields/upload/upload_helper_functions.php:443
 msgid "Select File"
 msgstr ""
 
-#: front-end/default-fields/upload/upload_helper_functions.php:404, assets/lib/wck-api/fields/upload.php:75
+#: front-end/default-fields/upload/upload_helper_functions.php:449, assets/lib/wck-api/fields/upload.php:75
 msgid "Upload "
 msgstr ""
 
-#: front-end/default-fields/user-role/user-role.php:110
+#: front-end/default-fields/user-role/user-role.php:116
 msgid "As an administrator you cannot change your role."
 msgstr ""
 
-#: front-end/default-fields/user-role/user-role.php:115, front-end/default-fields/user-role/user-role.php:101
+#: front-end/default-fields/user-role/user-role.php:121, front-end/default-fields/user-role/user-role.php:107
 msgid "Only administrators can see this field on edit profile forms."
 msgstr ""
 
-#: front-end/default-fields/user-role/user-role.php:152, front-end/default-fields/user-role/user-role.php:182, front-end/default-fields/user-role/user-role.php:177
+#: front-end/default-fields/user-role/user-role.php:158, front-end/default-fields/user-role/user-role.php:187, front-end/default-fields/user-role/user-role.php:182
 msgid "You cannot register this user role"
 msgstr ""
 
@@ -9951,11 +10053,16 @@ msgid "Enabling this option, when changing the meta key of a field, existing ent
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-fields.php:279
-msgid "Field management is now built into the form editor via the Existing Fields panel. The legacy Form Fields page remains available for reviewing the global field list and for debugging."
+msgid "Fields are now managed inside the form editor, from the Existing Fields panel. Open a form from Profile Builder → Forms to add, edit or reuse fields."
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-fields.php:283
-msgid "Open Form Fields"
+msgid "Open Forms"
+msgstr ""
+
+#. translators: %s: URL of the legacy Form Fields page
+#: admin/advanced-settings/includes/views/view-fields.php:289
+msgid "The <a href=\"%s\">legacy Form Fields page</a> lists every field on the site and is kept for debugging."
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-forms.php:90
@@ -10231,7 +10338,7 @@ msgid "By enabling this option, each time a user logins, the date and time will 
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-forms.php:483
-msgid "You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-login#Manage_existing_custom_fields_with_Profile_Builder\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms."
+msgid "You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-login#Field_Settings\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms."
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-forms.php:487
@@ -10247,7 +10354,7 @@ msgid "By enabling this option, each time a user modifies his profile the date a
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-forms.php:499
-msgid "You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-profile-update#Manage_existing_custom_fields_with_Profile_Builder\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms."
+msgid "You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-profile-update#Field_Settings\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms."
 msgstr ""
 
 #: admin/advanced-settings/includes/views/view-forms.php:503

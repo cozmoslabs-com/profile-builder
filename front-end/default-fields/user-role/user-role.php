@@ -1,6 +1,14 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+/* the roles a User Role field offers, none when the field has no saved roles list */
+function wppb_user_role_field_roles( $field ){
+    if( empty( $field['user-roles'] ) )
+        return array();
+
+    return array_values( array_filter( array_map( 'trim', explode( ',', $field['user-roles'] ) ) ) );
+}
+
 /* handle field output */
 function wppb_user_role_handler( $output, $form_location, $field, $user_id, $field_check_errors, $request_data ){
     if ( $field['field'] == 'Select (User Role)' ){
@@ -45,20 +53,18 @@ function wppb_user_role_handler( $output, $form_location, $field, $user_id, $fie
         $item_description = wppb_icl_t( 'plugin profile-builder-pro', 'custom_field_'.$field['id'].'_description_translation', $field['description'], true );
 
         //get user roles
-        if( !empty( $field['user-roles'] ) ) {
-            global $wp_roles;
+        global $wp_roles;
 
-            $available_user_roles = explode( ', ', $field['user-roles'] );
+        $available_user_roles = wppb_user_role_field_roles( $field );
 
-            foreach( $available_user_roles as $key => $role_slug ) {
-                if( isset( $wp_roles->roles[$role_slug]['name'] ) ) {
-                    $available_user_roles[$key] = array(
-                        'slug' => $role_slug,
-                        'name' => $wp_roles->roles[$role_slug]['name']
-                    );
-                } else {
-                    unset( $available_user_roles[$key] );
-                }
+        foreach( $available_user_roles as $key => $role_slug ) {
+            if( isset( $wp_roles->roles[$role_slug]['name'] ) ) {
+                $available_user_roles[$key] = array(
+                    'slug' => $role_slug,
+                    'name' => $wp_roles->roles[$role_slug]['name']
+                );
+            } else {
+                unset( $available_user_roles[$key] );
             }
         }
 
@@ -168,8 +174,7 @@ function wppb_check_user_role_value( $message, $field, $request_data, $form_loca
         }
 
         if( isset( $request_data['custom_field_user_role'] ) ) {
-            // a field without a saved roles list allows no roles
-            $available_user_roles = explode(', ', isset( $field['user-roles'] ) ? $field['user-roles'] : '' );
+            $available_user_roles = wppb_user_role_field_roles( $field );
 
             if( $roles_editor_active && is_array( $request_data['custom_field_user_role'] ) ) {
                 foreach( $request_data['custom_field_user_role'] as $key => $value ) {
@@ -194,34 +199,48 @@ add_filter( 'wppb_check_form_field_select-user-role', 'wppb_check_user_role_valu
 /* handle field save */
 function wppb_userdata_add_user_role( $userdata, $global_request, $form_args ){
 
-    if( wppb_field_exists_in_form( 'Select (User Role)', $form_args ) ) {
+    if( !isset( $global_request['custom_field_user_role'] ) || empty( $form_args['form_fields'] ) )
+        return $userdata;
 
-        $roles_editor_active = false;
-        $wppb_generalSettings = get_option('wppb_general_settings', 'not_found');
-        if ($wppb_generalSettings != 'not_found') {
-            if (!empty($wppb_generalSettings['rolesEditor']) && $wppb_generalSettings['rolesEditor'] === 'yes' && current_user_can('manage_options')) {
-                $roles_editor_active = true;
-            }
+    $field = null;
+    foreach( $form_args['form_fields'] as $form_field ) {
+        if( $form_field['field'] === 'Select (User Role)' ) {
+            $field = $form_field;
+            break;
         }
+    }
 
-        if (isset($global_request['custom_field_user_role'])) {
-            if ($roles_editor_active && is_array($global_request['custom_field_user_role'])) {
-                $user_roles = array_map('trim', $global_request['custom_field_user_role']);
-                $user_roles = array_map('sanitize_text_field', $user_roles);
+    if( $field === null )
+        return $userdata;
 
-                //don't allow administrator value. it should never be here but just in case make a hard check
-                if (($key = array_search("administrator", $user_roles)) !== false) {
-                    unset($user_roles[$key]);
-                }
+    $form_location = ( isset( $form_args['form_type'] ) && $form_args['form_type'] === 'register' ) ? 'register' : 'edit_profile';
 
-                $userdata['role'] = $user_roles;
-            } else {
-                $role = sanitize_text_field(trim($global_request['custom_field_user_role']));
-                if( $role !== 'administrator' ) {//don't allow administrator value. it should never be here but just in case make a hard check
-                    $userdata['role'] = $role;
-                }
-            }
+    // Conditional Fields clears every validation error of a hidden field, so a role posted for it was never checked
+    if( apply_filters( 'wppb_field_hidden_on_submit', false, $field, $global_request, $form_location ) )
+        return $userdata;
+
+    $allowed_roles = array_diff( wppb_user_role_field_roles( $field ), array( 'administrator' ) );
+
+    $roles_editor_active = false;
+    $wppb_generalSettings = get_option('wppb_general_settings', 'not_found');
+    if ($wppb_generalSettings != 'not_found') {
+        if (!empty($wppb_generalSettings['rolesEditor']) && $wppb_generalSettings['rolesEditor'] === 'yes' && current_user_can('manage_options')) {
+            $roles_editor_active = true;
         }
+    }
+
+    if ($roles_editor_active && is_array($global_request['custom_field_user_role'])) {
+        $user_roles = array_map('trim', $global_request['custom_field_user_role']);
+        $user_roles = array_map('sanitize_text_field', $user_roles);
+        $user_roles = array_values( array_intersect( $user_roles, $allowed_roles ) );
+
+        if( !empty( $user_roles ) )
+            $userdata['role'] = $user_roles;
+    } elseif( is_string( $global_request['custom_field_user_role'] ) ) {
+        $role = sanitize_text_field(trim($global_request['custom_field_user_role']));
+
+        if( in_array( $role, $allowed_roles, true ) )
+            $userdata['role'] = $role;
     }
 
     return $userdata;

@@ -11,7 +11,7 @@ function wppb_content_restriction_is_post_restricted( $post_id = null ) {
     global $post, $wppb_show_content, $wppb_is_post_restricted_arr;
 
     // null is deprecated as an array offset in PHP 8.5
-    $cache_key = is_null( $post_id ) ? '' : $post_id;
+    $cache_key = get_current_blog_id() . '|' . ( is_null( $post_id ) ? '' : $post_id );
 
     // If we have a cached result, return it
     if( isset( $wppb_is_post_restricted_arr[$cache_key] ) ) {
@@ -37,6 +37,13 @@ function wppb_content_restriction_is_post_restricted( $post_id = null ) {
     return $wppb_is_post_restricted_arr[$cache_key];
 
 }
+
+function wppb_content_restriction_reset_post_restriction_cache() {
+    global $wppb_is_post_restricted_arr;
+
+    $wppb_is_post_restricted_arr = array();
+}
+add_action( 'set_current_user', 'wppb_content_restriction_reset_post_restriction_cache' );
 
 function wppb_content_restriction_check_user_access( $user_status, $user_roles = array(), $user_id = 0 ) {
 
@@ -108,22 +115,50 @@ function wppb_content_restriction_get_restricted_term_for_post( $post_id ) {
         return false;
     }
 
+    // one query for all taxonomies, unless the restricted post list already primed the post with many others
+    update_object_term_cache( array( $post->ID ), $post->post_type );
+
+    $restricted_terms = array();
+
+    foreach ( $taxonomies as $taxonomy ) {
+        $terms = get_the_terms( $post, $taxonomy );
+
+        if ( empty( $terms ) || is_wp_error( $terms ) ) {
+            continue;
+        }
+
+        foreach ( $terms as $term ) {
+            if ( wppb_content_restriction_term_has_rules( $term->term_id ) ) {
+                $restricted_terms[] = $term;
+            }
+        }
+    }
+
+    if ( count( $restricted_terms ) < 2 ) {
+        return empty( $restricted_terms ) ? false : $restricted_terms[0];
+    }
+
+    // of several restricted terms the first by name wins, in the database collation's order
     $terms = wp_get_post_terms( $post_id, $taxonomies );
 
-    if ( empty( $terms ) || is_wp_error( $terms ) ) {
-        return false;
+    if ( is_wp_error( $terms ) ) {
+        return $restricted_terms[0];
     }
 
     foreach ( $terms as $term ) {
-        $user_status = get_term_meta( $term->term_id, 'wppb-content-restrict-user-status', true );
-        $user_roles  = get_term_meta( $term->term_id, 'wppb-content-restrict-user-role' );
-
-        if ( ! empty( $user_status ) || ! empty( $user_roles ) ) {
+        if ( wppb_content_restriction_term_has_rules( $term->term_id ) ) {
             return $term;
         }
     }
 
     return false;
+}
+
+function wppb_content_restriction_term_has_rules( $term_id ) {
+    $user_status = get_term_meta( $term_id, 'wppb-content-restrict-user-status', true );
+    $user_roles  = get_term_meta( $term_id, 'wppb-content-restrict-user-role' );
+
+    return ! empty( $user_status ) || ! empty( $user_roles );
 }
 
 function wppb_content_restriction_get_restricted_term_from_query() {
@@ -460,7 +495,7 @@ function wppb_content_restriction_merge_tags( $text, $user_info, $post_id = 0 ) 
     if( ! empty( $merge_tags ) ) {
         foreach( $merge_tags as $merge_tag ) {
             $merge_tag_value = apply_filters( 'wppb_content_restriction_merge_tag_'. $merge_tag, '', $user_info, $post_id );
-            $text = str_replace( '{{'. $merge_tag .'}}', esc_html( $merge_tag_value ), $text );
+            $text = str_replace( '{{'. $merge_tag .'}}', wppb_disarm_shortcodes( esc_html( $merge_tag_value ) ), $text );
         }
     }
 
@@ -476,7 +511,7 @@ function wppb_content_restriction_merge_term_tags( $text, $user_info, $term_id =
     if( ! empty( $merge_tags ) ) {
         foreach( $merge_tags as $merge_tag ) {
             $merge_tag_value = apply_filters( 'wppb_term_content_restriction_merge_tag_'. $merge_tag, '', $user_info, $term_id );
-            $text = str_replace( '{{'. $merge_tag .'}}', esc_html( $merge_tag_value ), $text );
+            $text = str_replace( '{{'. $merge_tag .'}}', wppb_disarm_shortcodes( esc_html( $merge_tag_value ) ), $text );
         }
     }
 
@@ -660,3 +695,216 @@ function wppb_content_restriction_shortcode( $atts, $content = null ) {
 
 }
 add_shortcode( 'wppb-restrict', 'wppb_content_restriction_shortcode' );
+
+
+/*
+ * The posts that content restriction hides from the current visitor, which queries leave out of listings and searches.
+ * Checking a post costs about as much as showing it, so the list is stored for each visitor type and built again when a
+ * restriction rule, or the terms of a post, change. A build stops after about 2 seconds and continues on the next request;
+ * until it ends, the posts it has not checked yet count as restricted.
+ * False when the posts that rules apply to couldn't be read: every post then counts as restricted.
+ */
+function wppb_content_restriction_get_restricted_post_ids() {
+    static $lists = array();
+
+    if ( current_user_can( 'manage_options' ) ) {
+        return array();
+    }
+
+    $visitor_key = wppb_content_restriction_visitor_key();
+    $version     = wppb_content_restriction_restricted_list_version();
+
+    $request_key = get_current_blog_id() . '|' . $visitor_key . '|' . $version;
+
+    if ( ! isset( $lists[ $request_key ] ) ) {
+        $lists[ $request_key ] = wppb_content_restriction_load_restricted_post_list( md5( $visitor_key ), $version );
+    }
+
+    return $lists[ $request_key ];
+}
+
+/*
+ * Visitors with the same key are restricted from the same posts: rules go by login status and roles.
+ * Code that restricts posts by anything else has to give those visitors a key of their own.
+ */
+function wppb_content_restriction_visitor_key() {
+    $user = wp_get_current_user();
+    $key  = 'out';
+
+    if ( $user->exists() ) {
+        $roles = $user->roles;
+        sort( $roles );
+
+        $key = 'in|' . implode( ',', $roles );
+    }
+
+    return (string) apply_filters( 'wppb_content_restriction_visitor_key', $key, $user->ID );
+}
+
+function wppb_content_restriction_restricted_list_version() {
+    $version = (string) get_option( 'wppb_content_restriction_list_version', '1' );
+
+    if ( ! apply_filters( 'wppb_content_restriction_enable_user_roles_without_logged_in_option', true ) ) {
+        $version .= '|roles-need-login';
+    }
+
+    return $version;
+}
+
+function wppb_content_restriction_load_restricted_post_list( $name, $version ) {
+    $list = get_transient( 'wppb_cr_list_' . $name );
+
+    if ( is_array( $list ) && isset( $list['version'], $list['ids'] ) && $list['version'] === $version ) {
+        return $list['ids'];
+    }
+
+    // another request is building the list. Not atomic: two requests that check at the same moment both build it
+    if ( false !== get_transient( 'wppb_cr_lock_' . $name ) ) {
+        $progress = wppb_content_restriction_get_restricted_list_progress( $name, $version );
+
+        // the building request stores its progress right after it reads the posts to check
+        return $progress ? array_merge( $progress['ids'], $progress['todo'] ) : wppb_content_restriction_get_restrictable_post_ids();
+    }
+
+    set_transient( 'wppb_cr_lock_' . $name, 1, 30 );
+
+    $progress = wppb_content_restriction_get_restricted_list_progress( $name, $version );
+
+    if ( ! $progress ) {
+        $post_ids = wppb_content_restriction_get_restrictable_post_ids();
+
+        if ( false === $post_ids ) {
+            delete_transient( 'wppb_cr_lock_' . $name );
+            return false;
+        }
+
+        // stored before the checks, so that the next request continues if this one doesn't get to the end
+        $progress = array( 'version' => $version, 'todo' => $post_ids, 'ids' => array() );
+        set_transient( 'wppb_cr_progress_' . $name, $progress, HOUR_IN_SECONDS );
+    }
+
+    $progress = wppb_content_restriction_check_restrictable_posts( $progress, microtime( true ) + 2 );
+    delete_transient( 'wppb_cr_lock_' . $name );
+
+    if ( empty( $progress['todo'] ) ) {
+        set_transient( 'wppb_cr_list_' . $name, array( 'version' => $version, 'ids' => $progress['ids'] ), 12 * HOUR_IN_SECONDS );
+        delete_transient( 'wppb_cr_progress_' . $name );
+
+        return $progress['ids'];
+    }
+
+    set_transient( 'wppb_cr_progress_' . $name, $progress, HOUR_IN_SECONDS );
+
+    return array_merge( $progress['ids'], $progress['todo'] );
+}
+
+function wppb_content_restriction_get_restricted_list_progress( $name, $version ) {
+    $progress = get_transient( 'wppb_cr_progress_' . $name );
+
+    if ( ! is_array( $progress ) || ! isset( $progress['version'], $progress['todo'], $progress['ids'] ) || $progress['version'] !== $version ) {
+        return false;
+    }
+
+    return $progress;
+}
+
+function wppb_content_restriction_check_restrictable_posts( $progress, $deadline ) {
+    global $wppb_is_post_restricted_arr, $pms_is_post_restricted_arr, $pms_show_content, $wppb_show_content;
+
+    // answers given earlier in this request can depend on what PMS checked, and PB leaves to PMS the posts PMS restricts
+    $request_state = array( $wppb_is_post_restricted_arr, $pms_is_post_restricted_arr, $pms_show_content, $wppb_show_content );
+    $wppb_is_post_restricted_arr = $pms_is_post_restricted_arr = array();
+    $pms_show_content = null;
+
+    while ( ! empty( $progress['todo'] ) && microtime( true ) < $deadline ) {
+        $chunk = array_splice( $progress['todo'], 0, 100 );
+
+        // posts this build loads are dropped after their check, so that a build holds one chunk of posts in memory
+        $loaded = array();
+
+        foreach ( $chunk as $post_id ) {
+            if ( false === wp_cache_get( $post_id, 'posts' ) ) {
+                $loaded[] = $post_id;
+            }
+        }
+
+        _prime_post_caches( $chunk, false, true );
+        update_object_term_cache( $chunk, array_filter( array_unique( array_map( 'get_post_type', $chunk ) ) ) );
+
+        foreach ( $chunk as $post_id ) {
+            $wppb_is_post_restricted_arr = array();
+
+            // the check keeps the previous answer for a post that doesn't exist
+            if ( get_post( $post_id ) && wppb_content_restriction_is_post_restricted( $post_id ) ) {
+                $progress['ids'][] = $post_id;
+            }
+        }
+
+        foreach ( $loaded as $post_id ) {
+            wp_cache_delete( $post_id, 'posts' );
+            wp_cache_delete( $post_id, 'post_meta' );
+        }
+    }
+
+    list( $wppb_is_post_restricted_arr, $pms_is_post_restricted_arr, $pms_show_content, $wppb_show_content ) = $request_state;
+
+    return $progress;
+}
+
+// posts with a restriction rule on themselves or on one of their terms, false when the query fails
+function wppb_content_restriction_get_restrictable_post_ids() {
+    global $wpdb;
+
+    $meta_keys = "'wppb-content-restrict-user-status', 'wppb-content-restrict-user-role'";
+
+    // get_col() returns an empty list for a failed query too
+    $result = $wpdb->query( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ( $meta_keys ) AND meta_value != ''
+        UNION SELECT tr.object_id FROM {$wpdb->termmeta} tm
+            INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id
+            INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+            WHERE tm.meta_key IN ( $meta_keys ) AND tm.meta_value != ''" );
+
+    if ( false === $result ) {
+        return false;
+    }
+
+    return array_map( 'intval', $wpdb->get_col() );
+}
+
+// a unique value, so that two changes at the same time can't leave a list built in between looking current
+function wppb_content_restriction_flush_restricted_post_lists() {
+    update_option( 'wppb_content_restriction_list_version', uniqid( '', true ) );
+}
+
+function wppb_content_restriction_flush_restricted_post_lists_on_meta( $meta_id, $object_id, $meta_key ) {
+    if ( in_array( $meta_key, array( 'wppb-content-restrict-user-status', 'wppb-content-restrict-user-role' ), true ) ) {
+        wppb_content_restriction_flush_restricted_post_lists();
+    }
+}
+
+// a post joined or left a term that has a restriction rule
+function wppb_content_restriction_flush_restricted_post_lists_on_post_terms( $object_id, $tt_ids, $taxonomy ) {
+    global $wpdb;
+
+    $tt_ids = array_filter( array_map( 'intval', (array) $tt_ids ) );
+
+    if ( empty( $tt_ids ) ) {
+        return;
+    }
+
+    $has_rule = $wpdb->get_var( "SELECT tm.meta_id FROM {$wpdb->termmeta} tm
+        INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id
+        WHERE tt.term_taxonomy_id IN ( " . implode( ',', $tt_ids ) . " )
+        AND tm.meta_key IN ( 'wppb-content-restrict-user-status', 'wppb-content-restrict-user-role' ) AND tm.meta_value != '' LIMIT 1" );
+
+    if ( $has_rule ) {
+        wppb_content_restriction_flush_restricted_post_lists();
+    }
+}
+
+foreach ( array( 'added', 'updated', 'deleted' ) as $wppb_meta_action ) {
+    add_action( $wppb_meta_action . '_post_meta', 'wppb_content_restriction_flush_restricted_post_lists_on_meta', 10, 3 );
+    add_action( $wppb_meta_action . '_term_meta', 'wppb_content_restriction_flush_restricted_post_lists_on_meta', 10, 3 );
+}
+add_action( 'added_term_relationship', 'wppb_content_restriction_flush_restricted_post_lists_on_post_terms', 10, 3 );
+add_action( 'deleted_term_relationships', 'wppb_content_restriction_flush_restricted_post_lists_on_post_terms', 10, 3 );

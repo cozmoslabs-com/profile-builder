@@ -39,17 +39,23 @@ function wppb_hide_content_restriction_menu(){
 
 function wppb_content_restriction_settings_defaults() {
 
-    add_option( 'wppb_content_restriction_settings',
-        array(
-            'restrict_type'         => 'message',
-            'redirect_url'          => '',
-            'message_logged_out'    => '',
-            'message_logged_in'     => '',
-            'purchasing_restricted' => '',
-            'post_preview'          => 'none',
-            'post_preview_length'   => '20',
-        )
+    $defaults = array(
+        'restrict_type'         => 'message',
+        'redirect_url'          => '',
+        'message_logged_out'    => '',
+        'message_logged_in'     => '',
+        'purchasing_restricted' => '',
+        'post_preview'          => 'none',
+        'post_preview_length'   => '20',
     );
+
+    $settings = get_option( 'wppb_content_restriction_settings', array() );
+    if ( ! is_array( $settings ) )
+        $settings = array();
+
+    // The setup wizard creates the option with only the contentRestriction key, so filling in missing keys is needed, not just adding the option
+    if ( array_diff_key( $defaults, $settings ) )
+        update_option( 'wppb_content_restriction_settings', $settings + $defaults );
 
 }
 

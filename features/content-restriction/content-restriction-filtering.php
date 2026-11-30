@@ -32,6 +32,9 @@ function wppb_content_restriction_filter_content( $content, $post = null ) {
         return $content;
     }
 
+    // wppb_content_restriction_is_post_restricted() only reads $wppb_show_content, so it gets no message (and no shortcodes run)
+    $is_restriction_check = doing_filter( 'wppb_content_restriction_post_check' );
+
     // Check if any PMS restriction should take place. PMS restrictions have priority
     if( isset( $pms_is_post_restricted_arr[$post->ID] ) && $pms_is_post_restricted_arr[$post->ID] === true ) {
         return $content;
@@ -45,6 +48,9 @@ function wppb_content_restriction_filter_content( $content, $post = null ) {
 
         if ( ! wppb_content_restriction_check_user_access( $term_user_status, $term_user_roles, $user_ID ) ) {
             $wppb_show_content = false;
+
+            if ( $is_restriction_check )
+                return $content;
 
             if ( is_user_logged_in() ) {
                 $message = wppb_content_restriction_process_term_content_message( 'logged_in', $user_ID, $restricted_term->term_id );
@@ -93,6 +99,9 @@ function wppb_content_restriction_filter_content( $content, $post = null ) {
 
                 $wppb_show_content = false;
 
+                if( $is_restriction_check )
+                    return $content;
+
                 $message = wppb_content_restriction_process_content_message( 'logged_in', $user_ID, $post->ID );
 
                 return do_shortcode( apply_filters( 'wppb_content_restriction_message_logged_in', $message, $content, $post, $user_ID ) );
@@ -102,6 +111,9 @@ function wppb_content_restriction_filter_content( $content, $post = null ) {
         } else {
             // If user is not logged in prompt the correct message
             $wppb_show_content = false;
+
+            if( $is_restriction_check )
+                return $content;
 
             $message = wppb_content_restriction_process_content_message( 'logged_out', $user_ID, $post->ID );
 
@@ -508,7 +520,10 @@ function wppb_content_restriction_add_post_preview( $message, $content, $post, $
         $content_parts = get_extended( $post->post_content );
 
         if( ! empty( $content_parts['extended'] ) ) {
-            $preview = $content_parts['main'];
+            if( function_exists( 'has_blocks' ) && has_blocks( $post->post_content ) )
+                return wppb_content_restriction_close_restrict_shortcode_in_preview( wppb_content_restriction_restrict_saved_blocks_html( wppb_content_restriction_get_blocks_before_more_tag( $post->post_content ) ) ) . $message;
+
+            $preview = wppb_content_restriction_close_restrict_shortcode_in_preview( $content_parts['main'] );
         }
     }
 
@@ -518,6 +533,152 @@ function wppb_content_restriction_add_post_preview( $message, $content, $post, $
 }
 add_filter( 'wppb_content_restriction_message_logged_in', 'wppb_content_restriction_add_post_preview', 30, 4 );
 add_filter( 'wppb_content_restriction_message_logged_out', 'wppb_content_restriction_add_post_preview', 30, 4 );
+
+/**
+ * Closes the [wppb-restrict] and, when Paid Member Subscriptions is active, [pms-restrict] regions that open in the preview and close after the cut
+ *
+ * WordPress treats an enclosing shortcode without its closing tag as self-closing, so the restricted text
+ * after the opening tag would print in full. One closing tag per shortcode is enough: the first open region holds the rest of the preview
+ *
+ * @param string $preview
+ *
+ * @return string
+ */
+function wppb_content_restriction_close_restrict_shortcode_in_preview( $preview ) {
+
+    $prefixes = array( 'wppb' );
+
+    if( shortcode_exists( 'pms-restrict' ) )
+        $prefixes[] = 'pms';
+
+    $prefixes = array_filter( $prefixes, function( $prefix ) use ( $preview ) {
+        return strpos( $preview, '[' . $prefix . '-restrict' ) !== false;
+    } );
+
+    if( empty( $prefixes ) )
+        return $preview;
+
+    // do_shortcode() does not pair tags found inside HTML comments or HTML tags, so blank those out and keep the offsets.
+    // The extra space joins the last part when the preview ends inside an unterminated comment, CDATA section or tag (a bare "<" starts one)
+    $parts = array_filter( wp_html_split( $preview . ' ' ), 'strlen' );
+    $text  = '';
+
+    foreach( $parts as $part )
+        $text .= $part[0] === '<' ? str_repeat( ' ', strlen( $part ) ) : $part;
+
+    // A closing tag added inside that unterminated element would be skipped too, so end the element first
+    $last     = end( $parts );
+    $html_end = $last[0] !== '<' ? '' : ( strpos( $last, '<![CDATA[' ) === 0 ? ']]>' : '<!-- -->' );
+
+    // Closing tags keyed by the offset of the region they close
+    $closing_tags = array();
+
+    foreach( $prefixes as $prefix ) {
+
+        preg_match_all( '/' . get_shortcode_regex( array( $prefix . '-restrict' ) ) . '/', $text, $shortcodes, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+
+        foreach( $shortcodes as $shortcode ) {
+
+            $is_escaped     = $shortcode[1][0] === '[' && $shortcode[6][0] === ']';
+            $is_self_closed = $shortcode[4][1] !== -1;
+            $is_closed      = $shortcode[5][1] !== -1;
+
+            if( $is_escaped || $is_self_closed || $is_closed )
+                continue;
+
+            $closing_tag = '[/' . $prefix . '-restrict]';
+
+            // The Content Restriction Start block wraps its opening tag in a div, which the End block markup closes
+            if( preg_match( '/<div [^>]*wp-block-' . $prefix . '-content-restriction-start[^>]*>$/', substr( $preview, 0, $shortcode[0][1] ) ) )
+                $closing_tag = '<div class="wp-block-' . $prefix . '-content-restriction-end">' . $closing_tag . '</div>';
+
+            $closing_tags[ $shortcode[0][1] ] = $closing_tag;
+
+            break;
+
+        }
+
+    }
+
+    if( empty( $closing_tags ) )
+        return $preview;
+
+    // A region opened inside another one must close first, or do_shortcode() pairs the outer tags around its unclosed opening tag
+    krsort( $closing_tags );
+
+    return $preview . $html_end . implode( '', $closing_tags );
+
+}
+
+/**
+ * Returns the parsed top level blocks placed before the "more" tag, or an empty array if no block holds the tag
+ *
+ * The block holding the tag keeps its part before the tag only when it has no inner blocks: cutting the raw content
+ * with get_extended() can leave a block open, and the WordPress 7.1 block parser builds a broken block tree from it
+ *
+ * @param string $post_content
+ *
+ * @return array
+ */
+function wppb_content_restriction_get_blocks_before_more_tag( $post_content ) {
+
+    $blocks = array();
+
+    foreach( parse_blocks( $post_content ) as $block ) {
+
+        if( ! preg_match( '/<!--more(.*?)?-->/', serialize_block( $block ) ) ) {
+            $blocks[] = $block;
+            continue;
+        }
+
+        if( empty( $block['innerBlocks'] ) ) {
+            $content_parts         = get_extended( $block['innerHTML'] );
+            $block['innerHTML']    = $content_parts['main'];
+            $block['innerContent'] = array( $content_parts['main'] );
+            $blocks[]              = $block;
+        }
+
+        return $blocks;
+
+    }
+
+    return array();
+
+}
+
+/**
+ * Builds the saved HTML of parsed blocks with block content restriction applied
+ *
+ * Block render callbacks are not run, because the post preview is built inside the post restriction check
+ *
+ * @param array $blocks Parsed blocks
+ *
+ * @return string
+ */
+function wppb_content_restriction_restrict_saved_blocks_html( $blocks ) {
+
+    $output = '';
+
+    foreach( $blocks as $block ) {
+
+        $block_content = '';
+        $inner_index   = 0;
+
+        foreach( $block['innerContent'] as $chunk )
+            $block_content .= is_string( $chunk ) ? $chunk : wppb_content_restriction_restrict_saved_blocks_html( array( $block['innerBlocks'][ $inner_index++ ] ) );
+
+        $block_content = wppb_render_blocks( $block_content, $block );
+
+        if( function_exists( 'pms_render_blocks' ) )
+            $block_content = pms_render_blocks( $block_content, $block );
+
+        $output .= $block_content;
+
+    }
+
+    return $output;
+
+}
 
 /* Drop a restricted post's manual excerpt so wp_trim_excerpt() builds it from the_content, which adds the restriction message and post preview */
 function wppb_content_restriction_filter_excerpt( $excerpt, $post = null ) {
@@ -625,17 +786,605 @@ if( !function_exists( 'pms_exclude_restricted_comments' ) )
 
 function wppb_exclude_restricted_comments( $comments, $query ){
     if( !empty( $comments ) && !current_user_can( 'manage_options' ) ){
-        $user_id = get_current_user_id();
         foreach ( $comments as $key => $comment ){
-            $post = get_post( $comment->comment_post_ID );
-            if( empty( $post ) )
-                continue;
-            if( ( $post->post_type == 'private-page' && $user_id != (int)$post->post_author ) || ( function_exists( 'wppb_content_restriction_is_post_restricted' ) && wppb_content_restriction_is_post_restricted( $comment->comment_post_ID ) ) || ( function_exists( 'pms_is_post_restricted' ) && pms_is_post_restricted( $comment->comment_post_ID ) ) ){
+            if( wppb_is_comment_post_restricted( $comment->comment_post_ID ) ){
                 unset( $comments[$key] );
             }
         }
     }
     return $comments;
+}
+
+function wppb_is_comment_post_restricted( $post_id ){
+    $post = get_post( $post_id );
+    if( empty( $post ) )
+        return false;
+
+    return ( $post->post_type == 'private-page' && get_current_user_id() != (int)$post->post_author ) || ( function_exists( 'wppb_content_restriction_is_post_restricted' ) && wppb_content_restriction_is_post_restricted( $post->ID ) ) || ( function_exists( 'pms_is_post_restricted' ) && pms_is_post_restricted( $post->ID ) );
+}
+
+// WP_Comment_Query returns counts (the count argument, X-WP-Total) and comment IDs before the_comments runs,
+// so a search narrowed to one restricted comment would reveal whether it holds the searched text
+if( apply_filters( 'wppb_enable_comment_restriction', true ) )
+    add_action( 'pre_get_comments', 'wppb_exclude_restricted_posts_from_comment_query' );
+
+function wppb_exclude_restricted_posts_from_comment_query( $query ){
+    // WP-CLI and cron act for the site, not a visitor, and delete or export comments by ID
+    if( wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) )
+        return;
+
+    $vars = $query->query_vars;
+
+    $exposes_unfiltered_results = !empty( $vars['count'] ) || $vars['fields'] == 'ids' || ( empty( $vars['no_found_rows'] ) && !empty( $vars['number'] ) );
+
+    // get_comment_count(), behind wp_count_comments(), whose per-post cache all users share; a count without a search
+    // reveals no comment text. The REST API repeats this count with no_found_rows false when a page is out of range
+    $is_get_comment_count = !empty( $vars['count'] ) && $vars['orderby'] == 'none' && $vars['update_comment_meta_cache'] === false && !empty( $vars['no_found_rows'] ) && $vars['search'] === '';
+
+    if( !$exposes_unfiltered_results || $is_get_comment_count || current_user_can( 'manage_options' ) )
+        return;
+
+    $post_ids    = array_filter( array_merge( wp_parse_id_list( $vars['post__in'] ), array( absint( $vars['post_id'] ) ) ) );
+    $comment_ids = array_filter( wp_parse_id_list( $vars['comment__in'] ) );
+    $parent_ids  = array_filter( array_merge( wp_parse_id_list( $vars['parent__in'] ), array( absint( $vars['parent'] ) ) ) );
+
+    // post__in has no size limit, so only small sets are checked post by post; larger ones use the stored lists
+    if( !empty( $post_ids ) && count( $post_ids ) <= 20 && empty( $comment_ids ) && empty( $parent_ids ) ){
+        _prime_post_caches( $post_ids, true, true );
+
+        $restricted_ids = array_filter( $post_ids, 'wppb_is_comment_post_restricted' );
+    }
+    else {
+        $restricted_ids = wppb_get_restricted_comment_post_ids();
+
+        // fail closed: the restricted posts couldn't be read, so no comment is visible
+        if( false === $restricted_ids ){
+            $query->query_vars['comment__in'] = array( 0 );
+            return;
+        }
+
+        if( !empty( $restricted_ids ) && !empty( $post_ids ) )
+            $restricted_ids = array_intersect( $restricted_ids, $post_ids );
+
+        // narrowed to these comments' posts, so each per-comment reply query doesn't carry the whole list
+        elseif( !empty( $restricted_ids ) && ( !empty( $comment_ids ) || !empty( $parent_ids ) ) ){
+            $comment_post_ids = wppb_get_comment_post_ids( $comment_ids, $parent_ids );
+
+            if( false !== $comment_post_ids )
+                $restricted_ids = array_intersect( $restricted_ids, $comment_post_ids );
+        }
+    }
+
+    // a query var, not comments_clauses: WP_Comment_Query builds its cache key from query vars, so the key differs per visitor
+    if( !empty( $restricted_ids ) )
+        $query->query_vars['post__not_in'] = array_merge( wp_parse_id_list( $vars['post__not_in'] ), $restricted_ids );
+}
+
+function wppb_get_comment_post_ids( $comment_ids, $parent_ids ){
+    global $wpdb, $wppb_comment_reply_post_ids;
+
+    $reply_post_ids = isset( $wppb_comment_reply_post_ids[get_current_blog_id()] ) ? $wppb_comment_reply_post_ids[get_current_blog_id()] : null;
+
+    // the REST API counts replies of every comment it returns; wppb_prime_comment_reply_post_ids() already read their posts in one query
+    if( empty( $comment_ids ) && is_array( $reply_post_ids ) && !array_diff( $parent_ids, array_keys( $reply_post_ids ) ) ){
+        $post_ids = array();
+
+        foreach( $parent_ids as $parent_id )
+            $post_ids = array_merge( $post_ids, $reply_post_ids[$parent_id] );
+
+        return $post_ids;
+    }
+
+    $conditions = array();
+
+    if( !empty( $comment_ids ) )
+        $conditions[] = 'comment_ID IN ( ' . implode( ',', $comment_ids ) . ' )';
+
+    if( !empty( $parent_ids ) )
+        $conditions[] = 'comment_parent IN ( ' . implode( ',', $parent_ids ) . ' )';
+
+    if( false === $wpdb->query( "SELECT DISTINCT comment_post_ID FROM {$wpdb->comments} WHERE " . implode( ' OR ', $conditions ) ) )
+        return false;
+
+    return array_map( 'intval', $wpdb->get_col() );
+}
+
+if( apply_filters( 'wppb_enable_comment_restriction', true ) )
+    add_filter( 'the_comments', 'wppb_prime_comment_reply_post_ids', 20 );
+
+// core then counts replies of each listed comment (REST listings); read their posts in one query, only when the visitor's restricted list was needed
+function wppb_prime_comment_reply_post_ids( $comments ){
+    global $wpdb, $wppb_restricted_comment_post_ids, $wppb_comment_reply_post_ids;
+
+    $blog_id = get_current_blog_id();
+
+    if( empty( $comments ) || !is_array( $comments ) || !( reset( $comments ) instanceof WP_Comment ) || empty( $wppb_restricted_comment_post_ids[$blog_id . '|' . get_current_user_id()] ) )
+        return $comments;
+
+    $comment_ids = array_diff( array_map( 'intval', wp_list_pluck( $comments, 'comment_ID' ) ), isset( $wppb_comment_reply_post_ids[$blog_id] ) ? array_keys( $wppb_comment_reply_post_ids[$blog_id] ) : array() );
+
+    if( empty( $comment_ids ) )
+        return $comments;
+
+    $replies = $wpdb->get_results( "SELECT DISTINCT comment_parent, comment_post_ID FROM {$wpdb->comments} WHERE comment_parent IN ( " . implode( ',', $comment_ids ) . ' )' );
+
+    if( !is_array( $replies ) || $wpdb->last_error )
+        return $comments;
+
+    foreach( $comment_ids as $comment_id )
+        $wppb_comment_reply_post_ids[$blog_id][$comment_id] = array();
+
+    foreach( $replies as $reply )
+        $wppb_comment_reply_post_ids[$blog_id][(int)$reply->comment_parent][] = (int)$reply->comment_post_ID;
+
+    return $comments;
+}
+
+function wppb_get_restricted_comment_post_ids(){
+    global $wpdb, $wppb_restricted_comment_post_ids;
+
+    $user_id = get_current_user_id();
+    $key     = get_current_blog_id() . '|' . $user_id;
+
+    if( isset( $wppb_restricted_comment_post_ids[$key] ) )
+        return $wppb_restricted_comment_post_ids[$key];
+
+    // re-entrancy guard: a comment query run while the lists build sees false (no comment visible) instead of building them again
+    $wppb_restricted_comment_post_ids[$key] = false;
+
+    $restricted_ids    = wppb_content_restriction_get_restricted_post_ids();
+    $pms_ids           = wppb_get_pms_restricted_post_ids();
+    $private_page_ids  = wppb_get_commented_post_ids( array( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'private-page' AND post_author != %d", $user_id ) ) );
+
+    if( false === $restricted_ids || false === $pms_ids || false === $private_page_ids )
+        return $wppb_restricted_comment_post_ids[$key] = false;
+
+    $restricted_ids = wppb_get_commented_post_ids_in( array_unique( array_merge( $restricted_ids, $pms_ids ) ) );
+
+    if( false === $restricted_ids )
+        return $wppb_restricted_comment_post_ids[$key] = false;
+
+    return $wppb_restricted_comment_post_ids[$key] = array_values( array_unique( array_merge( $restricted_ids, $private_page_ids ) ) );
+}
+
+function wppb_get_pms_restricted_post_ids(){
+    if( !function_exists( 'pms_is_post_restricted' ) )
+        return array();
+
+    // PMS 3.1.6+ keeps this list only while restricted posts are left out of listings
+    if( function_exists( 'pms_query_restricted_post_ids' ) )
+        return array_map( 'intval', (array)pms_query_restricted_post_ids( true ) );
+
+    return wppb_get_pms_restricted_comment_post_list();
+}
+
+/*
+ * For when PMS keeps no list: before 3.1.6, or when restricted posts stay in listings.
+ * Fail closed: a post not checked yet counts as restricted.
+ */
+function wppb_get_pms_restricted_comment_post_list(){
+    global $wpdb;
+
+    $name    = md5( wppb_get_pms_visitor_key() );
+    $version = (string)get_option( 'wppb_comment_pms_restriction_version', '1' );
+    $stored  = get_transient( 'wppb_cr_pms_' . $name );
+    $changed = false;
+
+    if( is_array( $stored ) && isset( $stored['version'], $stored['expires'], $stored['comment_id'], $stored['todo'], $stored['restricted'], $stored['visible'] ) && $stored['version'] === $version && $stored['expires'] > time() ){
+        $list = array( 'expires' => $stored['expires'], 'comment_id' => (int)$stored['comment_id'] );
+
+        foreach( array( 'todo', 'restricted', 'visible' ) as $key )
+            $list[$key] = wppb_unpack_post_ids( $stored[$key] );
+
+        // re-read the last 100 IDs too: a comment can commit after one with a higher ID
+        $commented = $wpdb->get_results( $wpdb->prepare( "SELECT comment_post_ID, MAX(comment_ID) AS comment_id FROM {$wpdb->comments} WHERE comment_ID > %d GROUP BY comment_post_ID", max( 0, $list['comment_id'] - 100 ) ) );
+
+        if( !is_array( $commented ) || $wpdb->last_error )
+            return false;
+
+        $new_post_ids = array();
+
+        foreach( $commented as $row ){
+            $list['comment_id'] = max( $list['comment_id'], (int)$row->comment_id );
+            $new_post_ids[]     = (int)$row->comment_post_ID;
+        }
+
+        $new_post_ids = array_diff( array_unique( $new_post_ids ), $list['todo'], $list['restricted'], $list['visible'] );
+        $changed      = !empty( $new_post_ids ) || $list['comment_id'] > (int)$stored['comment_id'];
+        $list['todo'] = array_merge( $list['todo'], array_values( $new_post_ids ) );
+    }
+    else {
+        $comment_id = $wpdb->get_var( "SELECT MAX(comment_ID) FROM {$wpdb->comments}" );
+        $candidates = $wpdb->last_error ? false : wppb_get_commented_post_ids( array_merge( array( wppb_get_restriction_meta_post_ids_sql( wppb_pms_restriction_meta_keys( 'rules' ) ) ), wppb_get_pms_rule_post_ids_sql() ) );
+
+        if( false === $candidates )
+            return false;
+
+        $list    = array( 'expires' => time() + 12 * HOUR_IN_SECONDS, 'comment_id' => (int)$comment_id, 'todo' => $candidates, 'restricted' => array(), 'visible' => array() );
+        $changed = true;
+    }
+
+    if( ( $changed || !empty( $list['todo'] ) ) && false === get_transient( 'wppb_cr_pms_lock_' . $name ) ){
+        set_transient( 'wppb_cr_pms_lock_' . $name, 1, 30 );
+
+        $list = wppb_check_pms_restricted_comment_posts( $list, microtime( true ) + 2 );
+
+        // the TTL runs to the original expiry, so rewriting the list doesn't keep its earlier results longer
+        set_transient( 'wppb_cr_pms_' . $name, array(
+            'version'    => $version,
+            'expires'    => $list['expires'],
+            'comment_id' => $list['comment_id'],
+            'todo'       => wppb_pack_post_ids( $list['todo'] ),
+            'restricted' => wppb_pack_post_ids( $list['restricted'] ),
+            'visible'    => wppb_pack_post_ids( $list['visible'] ),
+        ), max( 1, $list['expires'] - time() ) );
+        delete_transient( 'wppb_cr_pms_lock_' . $name );
+    }
+
+    return array_merge( $list['restricted'], $list['todo'] );
+}
+
+function wppb_check_pms_restricted_comment_posts( $list, $deadline ){
+    global $pms_is_post_restricted_arr, $pms_show_content;
+
+    $request_state = array( $pms_is_post_restricted_arr, $pms_show_content );
+    $pms_show_content = null;
+
+    while( !empty( $list['todo'] ) && microtime( true ) < $deadline ){
+        $chunk = array_splice( $list['todo'], 0, 100 );
+
+        $loaded = array();
+
+        foreach( $chunk as $post_id ){
+            if( false === wp_cache_get( $post_id, 'posts' ) )
+                $loaded[] = $post_id;
+        }
+
+        _prime_post_caches( $chunk, false, true );
+        update_object_term_cache( $chunk, array_filter( array_unique( array_map( 'get_post_type', $chunk ) ) ) );
+
+        foreach( $chunk as $post_id ){
+            $pms_is_post_restricted_arr = array();
+
+            if( pms_is_post_restricted( $post_id ) )
+                $list['restricted'][] = $post_id;
+            else
+                $list['visible'][] = $post_id;
+        }
+
+        foreach( $loaded as $post_id ){
+            wp_cache_delete( $post_id, 'posts' );
+            wp_cache_delete( $post_id, 'post_meta' );
+        }
+    }
+
+    list( $pms_is_post_restricted_arr, $pms_show_content ) = $request_state;
+
+    return $list;
+}
+
+// delta-encoded in base 36 so large lists fit in one object cache item
+function wppb_pack_post_ids( $post_ids ){
+    sort( $post_ids );
+
+    $gaps     = array();
+    $previous = 0;
+
+    foreach( $post_ids as $post_id ){
+        $gaps[]   = base_convert( $post_id - $previous, 10, 36 );
+        $previous = $post_id;
+    }
+
+    return implode( ',', $gaps );
+}
+
+function wppb_unpack_post_ids( $packed ){
+    $post_ids = array();
+    $post_id  = 0;
+
+    foreach( ( $packed === '' ? array() : explode( ',', $packed ) ) as $gap ){
+        $post_id   += (int)base_convert( $gap, 36, 10 );
+        $post_ids[] = $post_id;
+    }
+
+    return $post_ids;
+}
+
+// groups visitors as pms_restricted_visitor_cache_key() does, which PMS defines only while it keeps its own list
+function wppb_get_pms_visitor_key(){
+    $user = wp_get_current_user();
+    $key  = 'out';
+
+    if( $user->exists() ){
+        $plans = array();
+
+        if( function_exists( 'pms_get_member_subscriptions' ) ){
+            foreach( pms_get_member_subscriptions( array( 'user_id' => $user->ID ) ) as $subscription ){
+                if( $subscription->status !== 'active' && $subscription->status !== 'canceled' )
+                    continue;
+
+                $plans[] = (int)$subscription->subscription_plan_id . ( !empty( $subscription->expiration_date ) && time() > strtotime( $subscription->expiration_date ) ? ':lapsed' : '' );
+            }
+        }
+
+        sort( $plans );
+
+        $key = 'in|' . implode( ',', $plans ) . '|' . wppb_get_pms_unlocked_dripping_rules( $user->ID ) . ( current_user_can( apply_filters( 'pms_content_restriction_capability', 'pms_bypass_content_restriction' ) ) ? '|bypass' : '' );
+    }
+
+    /** This filter is documented in paid-member-subscriptions/includes/functions-content-restriction.php */
+    return (string)apply_filters( 'pms_restricted_visitor_cache_key', $key, $user->ID );
+}
+
+function wppb_get_pms_unlocked_dripping_rules( $user_id ){
+    if( !function_exists( 'pms_in_cd_filter_content' ) )
+        return '';
+
+    if( function_exists( 'pms_cd_unlocked_rules_signature' ) )
+        return pms_cd_unlocked_rules_signature( $user_id );
+
+    // a key per member when the start dates can't be read
+    if( !function_exists( 'pms_get_member' ) )
+        return 'member-' . $user_id;
+
+    $unlocked = array();
+    $member   = pms_get_member( $user_id );
+    $sets     = get_posts( array( 'post_type' => 'pms-content-dripping', 'post_status' => 'active', 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => true ) );
+
+    foreach( $sets as $set_id ){
+        $subscription = $member->get_subscription( get_post_meta( $set_id, 'pms_content_dripping_set_subscription_plan', true ) );
+        $rules        = get_post_meta( $set_id, 'pms-content-dripping-rules', true );
+
+        if( empty( $subscription ) || !in_array( $subscription['status'], array( 'active', 'canceled' ) ) || empty( $rules ) || !is_array( $rules ) )
+            continue;
+
+        foreach( $rules as $index => $rule ){
+            $delay = ( isset( $rule['delay'] ) ? $rule['delay'] : '' ) . ' ' . ( isset( $rule['delay_unit'] ) ? $rule['delay_unit'] : '' );
+
+            if( !( strtotime( $subscription['start_date'] . '+' . $delay ) > time() ) )
+                $unlocked[] = $set_id . '.' . $index;
+        }
+    }
+
+    return implode( ',', $unlocked );
+}
+
+function wppb_pms_restriction_meta_keys( $which = 'all' ){
+    $keys = array( 'pms-content-restrict-user-status', 'pms-content-restrict-subscription-plan', 'pms-content-restrict-all-subscription-plans' );
+
+    if( $which === 'all' )
+        $keys = array_merge( $keys, array( 'pms_nr_of_rules', 'pms_subscription_plan_status', 'pms-content-dripping-rules', 'pms_content_dripping_set_subscription_plan', 'pms_content_dripping_set_status' ) );
+
+    return $keys;
+}
+
+// a unique value, so two concurrent changes can't leave a list built between them looking current
+function wppb_flush_pms_comment_restrictions(){
+    global $wppb_restricted_comment_post_ids, $wppb_comment_reply_post_ids, $wppb_pms_rule_targets, $wppb_pms_rule_term_taxonomy_ids;
+
+    $wppb_restricted_comment_post_ids = $wppb_comment_reply_post_ids = $wppb_pms_rule_targets = $wppb_pms_rule_term_taxonomy_ids = null;
+
+    update_option( 'wppb_comment_pms_restriction_version', uniqid( '', true ) );
+}
+
+function wppb_flush_pms_comment_restrictions_on_meta( $meta_id, $object_id, $meta_key ){
+    if( function_exists( 'pms_is_post_restricted' ) && ( in_array( $meta_key, wppb_pms_restriction_meta_keys(), true ) || strpos( (string)$meta_key, 'pms_content_rule_' ) === 0 ) )
+        wppb_flush_pms_comment_restrictions();
+}
+
+function wppb_flush_pms_comment_restrictions_on_post_terms( $object_id, $tt_ids, $taxonomy ){
+    $tt_ids = array_filter( array_map( 'intval', (array)$tt_ids ) );
+
+    if( empty( $tt_ids ) || !function_exists( 'pms_is_post_restricted' ) )
+        return;
+
+    $rules = wppb_get_pms_rule_targets();
+    $terms = wppb_get_pms_rule_term_taxonomy_ids();
+
+    if( false === $terms || in_array( $taxonomy, $rules['taxonomies'], true ) || array_intersect( $tt_ids, $terms['named'] ) ){
+        wppb_flush_pms_comment_restrictions();
+
+        // PMS flushes its own list only for posts already on it and for terms with core restrictions
+        if( function_exists( 'pms_flush_restricted_post_query_cache' ) )
+            pms_flush_restricted_post_query_cache();
+    }
+    elseif( array_intersect( $tt_ids, $terms['restricted'] ) )
+        wppb_flush_pms_comment_restrictions();
+}
+
+function wppb_get_pms_rule_term_taxonomy_ids(){
+    global $wpdb, $wppb_pms_rule_term_taxonomy_ids;
+
+    $blog_id = get_current_blog_id();
+
+    if( isset( $wppb_pms_rule_term_taxonomy_ids[$blog_id] ) )
+        return $wppb_pms_rule_term_taxonomy_ids[$blog_id];
+
+    $rules = wppb_get_pms_rule_targets();
+    $named = empty( $rules['term_ids'] ) ? '' : "SELECT term_taxonomy_id, 'named' AS terms FROM {$wpdb->term_taxonomy} WHERE term_id IN ( " . implode( ',', $rules['term_ids'] ) . ' ) UNION ';
+
+    $rows = $wpdb->get_results( $named . "SELECT tt.term_taxonomy_id, 'restricted' AS terms FROM {$wpdb->termmeta} tm
+        INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id
+        WHERE tm.meta_key IN ( '" . implode( "', '", wppb_pms_restriction_meta_keys( 'rules' ) ) . "' ) AND tm.meta_value != ''" );
+
+    if( !is_array( $rows ) || $wpdb->last_error )
+        return $wppb_pms_rule_term_taxonomy_ids[$blog_id] = false;
+
+    $term_taxonomy_ids = array( 'named' => array(), 'restricted' => array() );
+
+    foreach( $rows as $row )
+        $term_taxonomy_ids[$row->terms][] = (int)$row->term_taxonomy_id;
+
+    return $wppb_pms_rule_term_taxonomy_ids[$blog_id] = $term_taxonomy_ids;
+}
+
+// PMS applies the rules of plans and Content Dripping sets only while they are active
+function wppb_flush_pms_comment_restrictions_on_status( $new_status, $old_status, $post ){
+    if( $new_status !== $old_status && in_array( $post->post_type, array( 'pms-subscription', 'pms-content-dripping' ), true ) && function_exists( 'pms_is_post_restricted' ) )
+        wppb_flush_pms_comment_restrictions();
+}
+
+function wppb_flush_pms_comment_restrictions_on_post_type( $post_id, $post_after, $post_before ){
+    if( $post_after->post_type !== $post_before->post_type && function_exists( 'pms_is_post_restricted' ) )
+        wppb_flush_pms_comment_restrictions();
+}
+
+// a moved comment keeps its ID, so the stored lists, which read only newer IDs, miss the move. Flushed on edit_comment,
+// after the save, so a list built in between can't keep the old post
+function wppb_flush_pms_comment_restrictions_on_comment_move( $data, $comment ){
+    if( isset( $data['comment_post_ID'], $comment['comment_post_ID'] ) && (int)$data['comment_post_ID'] !== (int)$comment['comment_post_ID'] && function_exists( 'pms_is_post_restricted' ) )
+        add_action( 'edit_comment', 'wppb_flush_pms_comment_restrictions_after_comment_move' );
+
+    return $data;
+}
+
+function wppb_flush_pms_comment_restrictions_after_comment_move(){
+    remove_action( 'edit_comment', 'wppb_flush_pms_comment_restrictions_after_comment_move' );
+    wppb_flush_pms_comment_restrictions();
+}
+
+// MySQL 5.7 and earlier reset AUTO_INCREMENT to MAX(id) + 1 on restart, so new comments can reuse IDs the stored lists already read past
+function wppb_flush_pms_comment_restrictions_on_comment_delete( $comment_id ){
+    global $wpdb;
+
+    if( function_exists( 'pms_is_post_restricted' ) && (int)$wpdb->get_var( "SELECT MAX(comment_ID) FROM {$wpdb->comments}" ) <= (int)$comment_id )
+        wppb_flush_pms_comment_restrictions();
+}
+
+if( apply_filters( 'wppb_enable_comment_restriction', true ) ){
+    foreach( array( 'added', 'updated', 'deleted' ) as $wppb_meta_action ){
+        add_action( $wppb_meta_action . '_post_meta', 'wppb_flush_pms_comment_restrictions_on_meta', 10, 3 );
+        add_action( $wppb_meta_action . '_term_meta', 'wppb_flush_pms_comment_restrictions_on_meta', 10, 3 );
+    }
+
+    add_action( 'added_term_relationship', 'wppb_flush_pms_comment_restrictions_on_post_terms', 10, 3 );
+    add_action( 'deleted_term_relationships', 'wppb_flush_pms_comment_restrictions_on_post_terms', 10, 3 );
+    add_action( 'transition_post_status', 'wppb_flush_pms_comment_restrictions_on_status', 10, 3 );
+    add_action( 'post_updated', 'wppb_flush_pms_comment_restrictions_on_post_type', 10, 3 );
+    add_filter( 'wp_update_comment_data', 'wppb_flush_pms_comment_restrictions_on_comment_move', 10, 2 );
+    add_action( 'deleted_comment', 'wppb_flush_pms_comment_restrictions_on_comment_delete' );
+}
+
+function wppb_get_restriction_meta_post_ids_sql( $meta_keys ){
+    global $wpdb;
+
+    $meta_keys = "'" . implode( "', '", $meta_keys ) . "'";
+
+    return "SELECT post_id AS ID FROM {$wpdb->postmeta} WHERE meta_key IN ( $meta_keys ) AND meta_value != ''
+        UNION SELECT tr.object_id FROM {$wpdb->termmeta} tm
+            INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id
+            INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+            WHERE tm.meta_key IN ( $meta_keys ) AND tm.meta_value != ''";
+}
+
+function wppb_get_pms_rule_targets(){
+    global $wppb_pms_rule_targets;
+
+    $blog_id = get_current_blog_id();
+
+    if( isset( $wppb_pms_rule_targets[$blog_id] ) )
+        return $wppb_pms_rule_targets[$blog_id];
+
+    $targets = array( 'post_types' => array(), 'taxonomies' => array(), 'term_ids' => array(), 'post_ids' => array() );
+
+    if( class_exists( 'PMS_IN_Meta_Box_Subscription_Content_Restriction' ) && function_exists( 'pms_get_subscription_plans' ) ){
+        foreach( pms_get_subscription_plans() as $plan ){
+            $nr_of_rules = (int)get_post_meta( $plan->id, 'pms_nr_of_rules', true );
+
+            for( $rule = 1; $rule <= $nr_of_rules; $rule++ ){
+                $post_type       = get_post_meta( $plan->id, 'pms_content_rule_post_type_' . $rule, true );
+                $rule_taxonomies = get_post_meta( $plan->id, 'pms_content_rule_taxonomies_' . $rule, true );
+
+                if( empty( $post_type ) )
+                    continue;
+
+                if( empty( $rule_taxonomies ) ){
+                    $targets['post_types'][] = $post_type;
+                    continue;
+                }
+
+                foreach( explode( ',', $rule_taxonomies ) as $taxonomy ){
+                    $rule_terms = get_post_meta( $plan->id, 'pms_content_rule_tax_terms_' . $post_type . '_' . $taxonomy, true );
+
+                    if( empty( $rule_terms ) )
+                        $targets['taxonomies'][] = $taxonomy;
+                    else
+                        $targets['term_ids'] = array_merge( $targets['term_ids'], wp_parse_id_list( $rule_terms ) );
+                }
+            }
+        }
+    }
+
+    if( function_exists( 'pms_in_cd_filter_content' ) ){
+        $sets = get_posts( array( 'post_type' => 'pms-content-dripping', 'post_status' => 'active', 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => true ) );
+
+        foreach( $sets as $set_id ){
+            $rules = get_post_meta( $set_id, 'pms-content-dripping-rules', true );
+
+            foreach( ( is_array( $rules ) ? $rules : array() ) as $rule ){
+                if( empty( $rule['type'] ) || empty( $rule['content'] ) )
+                    continue;
+
+                if( $rule['type'] == 'pms_list_of_posts' )
+                    $targets['post_ids'] = array_merge( $targets['post_ids'], wp_parse_id_list( $rule['content'] ) );
+                else
+                    $targets['term_ids'] = array_merge( $targets['term_ids'], wp_parse_id_list( $rule['content'] ) );
+            }
+        }
+    }
+
+    return $wppb_pms_rule_targets[$blog_id] = array_map( 'array_unique', $targets );
+}
+
+function wppb_get_pms_rule_post_ids_sql(){
+    global $wpdb;
+
+    $targets   = wppb_get_pms_rule_targets();
+    $queries   = array();
+    $relations = "SELECT tr.object_id AS ID FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE ";
+
+    if( !empty( $targets['post_types'] ) )
+        $queries[] = "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( '" . implode( "', '", esc_sql( $targets['post_types'] ) ) . "' )";
+
+    if( !empty( $targets['taxonomies'] ) )
+        $queries[] = $relations . "tt.taxonomy IN ( '" . implode( "', '", esc_sql( $targets['taxonomies'] ) ) . "' )";
+
+    if( !empty( $targets['term_ids'] ) )
+        $queries[] = $relations . 'tt.term_id IN ( ' . implode( ',', $targets['term_ids'] ) . ' )';
+
+    if( !empty( $targets['post_ids'] ) )
+        $queries[] = "SELECT ID FROM {$wpdb->posts} WHERE ID IN ( " . implode( ',', $targets['post_ids'] ) . ' )';
+
+    return $queries;
+}
+
+function wppb_get_commented_post_ids( $post_id_queries ){
+    global $wpdb;
+
+    if( empty( $post_id_queries ) )
+        return array();
+
+    // one derived table, read once; MySQL can run an IN ( ... UNION ... ) subquery again for every row
+    // query() rather than get_col() alone, which returns an empty list for a failed query too
+    if( false === $wpdb->query( "SELECT DISTINCT c.comment_post_ID FROM {$wpdb->comments} c INNER JOIN ( " . implode( ' UNION ', $post_id_queries ) . " ) candidates ON candidates.ID = c.comment_post_ID" ) )
+        return false;
+
+    return array_map( 'intval', $wpdb->get_col() );
+}
+
+function wppb_get_commented_post_ids_in( $post_ids ){
+    global $wpdb;
+
+    $commented_post_ids = array();
+
+    foreach( array_chunk( array_unique( $post_ids ), 5000 ) as $chunk ){
+        if( false === $wpdb->query( "SELECT DISTINCT comment_post_ID FROM {$wpdb->comments} WHERE comment_post_ID IN ( " . implode( ',', $chunk ) . ' )' ) )
+            return false;
+
+        $commented_post_ids = array_merge( $commented_post_ids, $wpdb->get_col() );
+    }
+
+    return array_map( 'intval', $commented_post_ids );
 }
 
 // comment feeds load their comments with their own query, which skips the_comments
@@ -650,6 +1399,23 @@ function wppb_exclude_restricted_comments_from_feeds(){
 
     $wp_query->comments      = array_values( wppb_exclude_restricted_comments( $wp_query->comments, $wp_query ) );
     $wp_query->comment_count = count( $wp_query->comments );
+}
+
+// the single-comment REST route loads its comment with get_comment(), which skips the_comments.
+// Only reads are checked: core already limits edits and deletes to users who can moderate the comment.
+if( apply_filters( 'wppb_enable_comment_restriction', true ) )
+    add_filter( 'rest_request_before_callbacks', 'wppb_restrict_rest_single_comment', 10, 3 );
+
+function wppb_restrict_rest_single_comment( $response, $handler, $request ){
+    if( is_wp_error( $response ) || !in_array( $request->get_method(), array( 'GET', 'HEAD' ), true ) || !is_array( $handler['callback'] ) || !( $handler['callback'][0] instanceof WP_REST_Comments_Controller ) || empty( $request['id'] ) )
+        return $response;
+
+    $comment = get_comment( (int)$request['id'] );
+
+    if( !empty( $comment ) && !current_user_can( 'edit_comment', $comment->comment_ID ) && empty( wppb_exclude_restricted_comments( array( $comment ), null ) ) )
+        return new WP_Error( 'rest_cannot_read', __( 'Sorry, you are not allowed to read this comment.', 'profile-builder' ), array( 'status' => rest_authorization_required_code() ) );
+
+    return $response;
 }
 
 
@@ -943,44 +1709,91 @@ if( function_exists( 'wc_get_page_id' ) ) {
     add_filter( 'woocommerce_hydration_request_after_callbacks', 'wppb_woo_hide_restricted_store_api_products', 10, 2 );
 
     /**
-     * Function that returns the IDs of the published products the current user can't view, together with their variations
+     * Function that returns the IDs of the published products the current user can't view, together with their variations.
+     * The restriction check only reads a product's restriction meta and restricted terms, so it runs once per group of products that share them.
      *
      * @return array
      */
     function wppb_woo_get_view_restricted_product_ids(){
-        $restriction_meta_query = array(
-            'relation' => 'OR',
-            array( 'key' => 'wppb-content-restrict-user-status', 'compare' => 'EXISTS' ),
-            array( 'key' => 'wppb-content-restrict-user-role', 'compare' => 'EXISTS' ),
-        );
+        global $wpdb, $pms_is_post_restricted_arr;
 
-        $restricted_terms_query = array( 'relation' => 'OR' );
+        $restriction_meta_keys = array( 'wppb-content-restrict-user-status', 'wppb-content-restrict-user-role' );
+        $facts                 = array();
 
-        foreach( get_object_taxonomies( 'product' ) as $taxonomy ) {
-            $term_ids = get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'fields' => 'ids', 'meta_query' => $restriction_meta_query ) );
+        $meta_rows = $wpdb->get_results( $wpdb->prepare(
+            "SELECT pm.post_id, pm.meta_key, pm.meta_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+            WHERE pm.meta_key IN ( %s, %s ) AND p.post_type = 'product' AND p.post_status = 'publish'",
+            $restriction_meta_keys
+        ) );
 
-            if ( ! empty( $term_ids ) && ! is_wp_error( $term_ids ) )
-                $restricted_terms_query[] = array( 'taxonomy' => $taxonomy, 'terms' => $term_ids );
+        foreach ( $meta_rows as $row )
+            $facts[ $row->post_id ][] = $row->meta_key . '=' . $row->meta_value;
+
+        // The Profile Builder Taxonomy add-on picks a post's restricting term by wppb-content-restrict-type, which terms saved without
+        // restriction rules also get, so such a term changes the check's answer for a product that is in it and in a restricted term
+        $term_rows = $wpdb->get_results( $wpdb->prepare(
+            "SELECT tr.object_id, tr.term_taxonomy_id, tt.term_id IN ( SELECT term_id FROM {$wpdb->termmeta} WHERE meta_key IN ( %s, %s ) ) AS restricts
+            FROM {$wpdb->term_relationships} tr
+            INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+            INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id
+            WHERE p.post_type = 'product' AND p.post_status = 'publish'
+            AND tt.term_id IN ( SELECT term_id FROM {$wpdb->termmeta} WHERE meta_key IN ( %s, %s, %s ) )",
+            array_merge( $restriction_meta_keys, $restriction_meta_keys, array( 'wppb-content-restrict-type' ) )
+        ) );
+
+        $term_facts = array();
+
+        foreach ( $term_rows as $row ) {
+            $term_facts[ $row->object_id ][] = 'term=' . $row->term_taxonomy_id;
+
+            if ( $row->restricts )
+                $facts += array( $row->object_id => array() );
         }
 
-        // Full posts, not IDs, so WP_Query loads the post meta and term meta the restriction check reads in bulk
-        $query_args = array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => -1 );
-        $products   = get_posts( $query_args + array( 'meta_query' => $restriction_meta_query ) );
+        // Only products with restriction meta or a restricted term can be restricted, so products whose terms merely have a type are skipped
+        foreach ( $facts as $product_id => $product_facts ) {
+            if ( isset( $term_facts[ $product_id ] ) )
+                $facts[ $product_id ] = array_merge( $product_facts, $term_facts[ $product_id ] );
+        }
 
-        if ( count( $restricted_terms_query ) > 1 )
-            $products = array_merge( $products, get_posts( $query_args + array( 'tax_query' => $restricted_terms_query ) ) );
+        // The check lets through a product PMS already restricts without reading its rules, so it can't answer for products PMS doesn't restrict
+        foreach ( (array) $pms_is_post_restricted_arr as $post_id => $is_restricted ) {
+            if ( $is_restricted && isset( $facts[ $post_id ] ) )
+                $facts[ $post_id ][] = 'pms';
+        }
 
-        $restricted_ids = array_values( array_filter( array_unique( wp_list_pluck( $products, 'ID' ) ), 'wppb_content_restriction_is_post_restricted' ) );
+        $groups = array();
+
+        foreach ( $facts as $product_id => $product_facts ) {
+            sort( $product_facts );
+            $groups[ wp_json_encode( $product_facts ) ][] = (int) $product_id;
+        }
+
+        $representatives = array();
+
+        foreach ( $groups as $product_ids )
+            $representatives[] = $product_ids[0];
+
+        _prime_post_caches( $representatives, true, true );
+
+        $restricted_ids = array();
+
+        foreach ( $groups as $product_ids ) {
+            if ( wppb_content_restriction_is_post_restricted( $product_ids[0] ) )
+                $restricted_ids = array_merge( $restricted_ids, $product_ids );
+        }
 
         if ( empty( $restricted_ids ) )
             return array();
 
-        return array_merge( $restricted_ids, get_posts( array( 'post_type' => 'product_variation', 'post_parent__in' => $restricted_ids, 'fields' => 'ids' ) + $query_args ) );
+        return array_merge( $restricted_ids, get_posts( array( 'post_type' => 'product_variation', 'post_status' => 'publish', 'posts_per_page' => -1, 'post_parent__in' => $restricted_ids, 'fields' => 'ids' ) ) );
     }
 
     /**
-     * Function that answers a Store API product request that filters, sorts or aggregates by price without the products the current user
-     * can't view, since whether a product matches such a request reveals its hidden price. It runs for REST requests and for hydrated ones.
+     * Function that answers a Store API products or collection data request without the products the current user can't view. Collection
+     * data always leaves them out, since its counts and price range over a single included product reveal that product's data. The products
+     * route leaves them out when Exclude Restricted Posts is on, and otherwise only when it filters or sorts by price, since whether a product
+     * matches such a request reveals its hidden price. It runs for REST requests and for hydrated ones.
      *
      * @param mixed $result The dispatch result, null unless another filter answered the request
      * @param WP_REST_Request $request The request
@@ -988,17 +1801,22 @@ if( function_exists( 'wc_get_page_id' ) ) {
      * @param array $handler The REST route handler
      * @return mixed
      */
-    function wppb_woo_dispatch_store_api_price_request( $result, $request, $route, $handler ){
-        global $wppb_woo_store_api_price_query_exclusions;
+    function wppb_woo_dispatch_store_api_product_request( $result, $request, $route, $handler ){
+        global $wppb_woo_store_api_query_exclusions;
+
+        if ( $result !== null )
+            return $result;
 
         $route_name = wppb_woo_get_store_api_route_name( $handler );
 
-        if ( $result !== null || ! in_array( $route_name, array( 'Products', 'ProductCollectionData' ), true ) )
-            return $result;
+        if ( $route_name === 'Products' ) {
+            $settings = get_option( 'wppb_content_restriction_settings' );
+            $applies  = ( isset( $settings['excludePosts'] ) && $settings['excludePosts'] == 'yes' ) || ! empty( $request['min_price'] ) || ! empty( $request['max_price'] ) || $request['orderby'] === 'price';
+        } else {
+            $applies = $route_name === 'ProductCollectionData';
+        }
 
-        $matching_reveals_prices = ! empty( $request['min_price'] ) || ! empty( $request['max_price'] ) || ! empty( $request['calculate_price_range'] ) || $request['orderby'] === 'price';
-
-        if ( ! $matching_reveals_prices )
+        if ( ! $applies )
             return $result;
 
         $restricted_ids = wppb_woo_get_view_restricted_product_ids();
@@ -1006,39 +1824,49 @@ if( function_exists( 'wc_get_page_id' ) ) {
         if ( empty( $restricted_ids ) )
             return $result;
 
-        // WooCommerce caches collection data by query vars for all viewers, so the excluded IDs must be part of them
-        if ( $route_name === 'ProductCollectionData' )
-            $request->set_param( 'exclude', array_merge( (array) $request['exclude'], $restricted_ids ) );
+        // WooCommerce caches collection data by query vars for all viewers, so the excluded IDs must be part of them, in a stable order.
+        // Hydrated requests can carry the raw query string value. Keyed entries, such as the visibility tag Paid Member Subscriptions adds
+        // for the same reason, stay as they are.
+        if ( $route_name === 'ProductCollectionData' ) {
+            sort( $restricted_ids );
 
-        $wppb_woo_store_api_price_query_exclusions[] = $restricted_ids;
+            $exclude = empty( $request['exclude'] ) ? array() : $request['exclude'];
+            $tags    = is_array( $exclude ) ? array_filter( $exclude, 'is_string', ARRAY_FILTER_USE_KEY ) : array();
+            $ids     = is_array( $exclude ) ? array_diff_key( $exclude, $tags ) : $exclude;
+
+            $request->set_param( 'exclude', array_merge( empty( $ids ) ? array() : wp_parse_id_list( $ids ), $restricted_ids ) + $tags );
+        }
+
+        $wppb_woo_store_api_query_exclusions[] = $restricted_ids;
 
         try {
             return call_user_func( $handler['callback'], $request );
         } finally {
-            array_pop( $wppb_woo_store_api_price_query_exclusions );
+            array_pop( $wppb_woo_store_api_query_exclusions );
         }
     }
-    add_filter( 'rest_dispatch_request', 'wppb_woo_dispatch_store_api_price_request', 10, 4 );
-    add_filter( 'woocommerce_hydration_dispatch_request', 'wppb_woo_dispatch_store_api_price_request', 10, 4 );
+    add_filter( 'rest_dispatch_request', 'wppb_woo_dispatch_store_api_product_request', 10, 4 );
+    // After callbacks that only adjust the hydrated request, such as Paid Member Subscriptions' own exclusion, since this one answers it
+    add_filter( 'woocommerce_hydration_dispatch_request', 'wppb_woo_dispatch_store_api_product_request', 20, 4 );
 
     /**
-     * Function that leaves view-restricted products out of the queries run while a Store API price request is being answered.
+     * Function that leaves view-restricted products out of the queries run while a Store API products or collection data request is being answered.
      * The route's include and on_sale=true params become post__in, which makes WP_Query ignore post__not_in, so the products are excluded in SQL.
      *
      * @param string $where The WHERE clause of the query
      * @return string
      */
-    function wppb_woo_exclude_restricted_products_from_store_api_price_queries( $where ){
-        global $wpdb, $wppb_woo_store_api_price_query_exclusions;
+    function wppb_woo_exclude_restricted_products_from_store_api_queries( $where ){
+        global $wpdb, $wppb_woo_store_api_query_exclusions;
 
-        if ( empty( $wppb_woo_store_api_price_query_exclusions ) )
+        if ( empty( $wppb_woo_store_api_query_exclusions ) )
             return $where;
 
-        $restricted_ids = array_unique( call_user_func_array( 'array_merge', $wppb_woo_store_api_price_query_exclusions ) );
+        $restricted_ids = array_unique( call_user_func_array( 'array_merge', $wppb_woo_store_api_query_exclusions ) );
 
         return $where . " AND {$wpdb->posts}.ID NOT IN (" . implode( ',', array_map( 'absint', $restricted_ids ) ) . ")";
     }
-    add_filter( 'posts_where', 'wppb_woo_exclude_restricted_products_from_store_api_price_queries' );
+    add_filter( 'posts_where', 'wppb_woo_exclude_restricted_products_from_store_api_queries' );
 
     /**
      * Function that hides a view-restricted product's variation data that WooCommerce sends to the product page
@@ -1188,73 +2016,29 @@ if( function_exists( 'wc_get_page_id' ) ) {
 	 add_action( 'pre_get_posts', 'wppb_exclude_post_from_query', 40 );
 	 function wppb_exclude_post_from_query( $query ) {
 
-		if( !function_exists( 'wppb_content_restriction_is_post_restricted' ) || is_admin() || is_singular() )
+		 // WordPress searches for any term with a length, "0" included
+		 $search          = $query->get( 's' );
+		 $has_search_term = is_scalar( $search ) && strlen( (string) $search ) > 0;
+
+		 // a search term turns the 404 of a singular request into an answer about the post's content
+		 if( is_admin() || ( is_singular() && !$has_search_term ) )
 			 return;
 
-        if( isset( $query->query_vars['wc_query'] ) && $query->query_vars['wc_query'] == 'product_query' )
-            return;
+		 if( isset( $query->query_vars['wc_query'] ) && $query->query_vars['wc_query'] == 'product_query' )
+			 return;
 
-         // Skip Ultimate Member queries
-         if( isset( $query->query_vars['um_action'] ) || isset( $query->query_vars['um_user'] ) ) 
-            return;
+		 // Skip Ultimate Member queries, but not searches: any visitor can add these public query vars to one
+		 if( !$has_search_term && ( isset( $query->query_vars['um_action'] ) || isset( $query->query_vars['um_user'] ) ) )
+			 return;
 
-		 if( $query->is_main_query() || ( $query->is_search() && isset( $query->query_vars['s'] ) ) ) {
-
-			 remove_action( 'pre_get_posts', 'wppb_exclude_post_from_query', 40 );
-
-			 $args = $query->query_vars;
-			 $args['suppress_filters'] = true;
-			 $args['fields']           = 'ids';
-
-			 // Setup paged arguments so we exclude restricted posts from the current page, not only the first N posts.
-			 if( !empty( $query->query_vars['paged'] ) ){
-				 $args['paged'] = round( $args['paged'] / 2 );
-				 if( !empty( $args['posts_per_page'] ) )
-					 $args['posts_per_page'] = $args['posts_per_page'] * 2;
-				 else
-					 $args['posts_per_page'] = get_option( 'posts_per_page' ) * 2;
-			 }
-
-			 if( is_search() )
-				 $args['post_type'] = 'any';
-
-			 $restricted_posts = get_posts( $args );
-
-			 $previous_restricted_ids = $query->get( 'post__not_in' );
-			 if ( ! is_array( $previous_restricted_ids ) ) {
-				 $previous_restricted_ids = array();
-			 }
-
-			 $restricted_ids = array_filter( $restricted_posts, 'wppb_content_restriction_is_post_restricted' );
-			 $query->set( 'post__not_in', array_merge( $previous_restricted_ids, $restricted_ids ) );
-
-		 }
+		 if( $query->is_main_query() || $has_search_term )
+			 $query->query_vars = wppb_exclude_restricted_posts_from_query_vars( $query->query_vars );
 	 }
 
 	 //Remove restricted forums from the main bbPress query
 	 add_filter( 'bbp_after_has_forums_parse_args', 'wppb_exclude_restricted_forums_from_main_query' );
 	 function wppb_exclude_restricted_forums_from_main_query( $vars ) {
-		 if( !function_exists( 'wppb_content_restriction_is_post_restricted' ) ) return;
-
-		 $query = new WP_Query( $vars );
-
-		 $forum_ids = array();
-
-		 foreach ( $query->posts as $forum ) {
-			 $forum_ids[] = $forum->ID;
-		 }
-
-		 $previous_restricted_forums = $query->get( 'post__not_in' );
-		 if ( ! is_array( $previous_restricted_forums ) ) {
-			 $previous_restricted_forums = array();
-		 }
-
-		 $restricted_forums = array_filter( $forum_ids, 'wppb_content_restriction_is_post_restricted' );
-		 $updated_restricted_forums = array_merge( $previous_restricted_forums, $restricted_forums );
-
-		 $vars['post__not_in'] = $updated_restricted_forums;
-
-		 return $vars;
+		 return wppb_exclude_restricted_posts_from_query_vars( $vars );
 	 }
 
 	 //Alters the output of the query that displays the Category Archive (including Shop) pages, filtering the restricted products from the output
@@ -1342,37 +2126,79 @@ if( function_exists( 'wc_get_page_id' ) ) {
 			 $is_elementor_edit_mode = \Elementor\Plugin::$instance->editor->is_edit_mode();
 		 }
 
-		 if ( !$is_elementor_edit_mode && !is_admin() && function_exists( 'wppb_content_restriction_is_post_restricted' ) ) {
-			 $args = $query_args;
-			 $args['suppress_filters'] = true;
-			 $args['fields']           = 'ids';
+		 if ( !$is_elementor_edit_mode && !is_admin() )
+			 $query_args = wppb_exclude_restricted_posts_from_query_vars( $query_args );
 
-			 if( !empty( $query_args['paged'] ) ){
+		 return $query_args;
+	 }
 
-				 $args['paged'] = round( $args['paged'] / 2 );
+	 /*
+	  * Marks a query to leave out the posts restricted for the current visitor. The exclusion goes in its WHERE clause, so that
+	  * it holds for every page, for the number of matches, and for a query by p or post__in, where post__not_in is ignored.
+	  */
+	 function wppb_exclude_restricted_posts_from_query_vars( $query_vars ) {
+		 $query_vars['wppb_exclude_restricted_posts'] = true;
 
-				 if( !empty( $args['posts_per_page'] ) )
-					 $args['posts_per_page'] = $args['posts_per_page'] * 2;
-				 else
-					 $args['posts_per_page'] = get_option( 'posts_per_page' ) * 2;
+		 // posts_where and the_posts don't run on a query that suppresses filters
+		 if( !empty( $query_vars['suppress_filters'] ) ) {
+			 $restricted_ids = wppb_content_restriction_get_restricted_post_ids();
 
+			 if( false === $restricted_ids ) {
+				 $query_vars['p'] = $query_vars['page_id'] = $query_vars['attachment_id'] = 0;
+				 $query_vars['post__in'] = array( 0 );
+
+				 return $query_vars;
 			 }
 
-			 if( is_search() )
-				 $args['post_type'] = 'any';
+			 if( empty( $restricted_ids ) )
+				 return $query_vars;
 
-			 $restricted_posts = get_posts( $args );
+			 $query_vars['post__not_in'] = array_merge( isset( $query_vars['post__not_in'] ) ? wp_parse_id_list( $query_vars['post__not_in'] ) : array(), $restricted_ids );
 
-			 $restricted_ids = array_filter( $restricted_posts, 'wppb_content_restriction_is_post_restricted' );
+			 // post__not_in is ignored when post__in or a post ID is set, and page_id replaces the whole WHERE clause
+			 if( !empty( $query_vars['post__in'] ) )
+				 $query_vars['post__in'] = array_values( array_diff( wp_parse_id_list( $query_vars['post__in'] ), $restricted_ids ) ) ?: array( 0 );
 
-			 if ( ! empty( $restricted_ids ) ) {
-				 if ( isset( $query_args['post__not_in'] ) && is_array( $query_args['post__not_in'] ) ) {
-					 $query_args['post__not_in'] = array_merge( $query_args['post__not_in'], $restricted_ids );
-				 } else {
-					 $query_args['post__not_in'] = $restricted_ids;
+			 foreach( array( 'p', 'page_id', 'attachment_id' ) as $id_var ) {
+				 if( !empty( $query_vars[$id_var] ) && is_scalar( $query_vars[$id_var] ) && in_array( absint( $query_vars[$id_var] ), $restricted_ids, true ) ) {
+					 $query_vars['p'] = $query_vars['page_id'] = $query_vars['attachment_id'] = 0;
+					 $query_vars['post__in'] = array( 0 );
 				 }
 			 }
 		 }
-		 return $query_args;
+
+		 return $query_vars;
+	 }
+
+	 add_filter( 'posts_where', 'wppb_exclude_restricted_posts_where', 20, 2 );
+	 function wppb_exclude_restricted_posts_where( $where, $query ) {
+		 global $wpdb;
+
+		 if( !$query->get( 'wppb_exclude_restricted_posts' ) )
+			 return $where;
+
+		 $restricted_ids = wppb_content_restriction_get_restricted_post_ids();
+
+		 if( false === $restricted_ids )
+			 return $where . ' AND 1 = 0';
+
+		 if( empty( $restricted_ids ) )
+			 return $where;
+
+		 return $where . " AND {$wpdb->posts}.ID NOT IN ( " . implode( ',', array_map( 'intval', $restricted_ids ) ) . ' )';
+	 }
+
+	 // the list misses a post restricted by other code, and core adds sticky posts to the results with a query of its own
+	 add_filter( 'the_posts', 'wppb_remove_restricted_posts_from_results', 10, 2 );
+	 function wppb_remove_restricted_posts_from_results( $posts, $query = null ) {
+		 if( empty( $posts ) || !is_array( $posts ) || !$query instanceof WP_Query || !$query->get( 'wppb_exclude_restricted_posts' ) )
+			 return $posts;
+
+		 foreach( $posts as $key => $post ) {
+			 if( isset( $post->ID ) && wppb_content_restriction_is_post_restricted( $post->ID ) )
+				 unset( $posts[$key] );
+		 }
+
+		 return array_values( $posts );
 	 }
  }

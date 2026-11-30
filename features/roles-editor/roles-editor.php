@@ -1149,16 +1149,34 @@ class WPPB_Roles_Editor {
 
     }
 
+    // the roles the current user may grant or take away, the same list the role checkboxes show
+    function get_editable_role_slugs() {
+
+        if( ! function_exists( 'get_editable_roles' ) )
+            require_once ABSPATH . 'wp-admin/includes/user.php';
+
+        return array_keys( get_editable_roles() );
+
+    }
+
     function roles_update_user_new_and_edit( $user ) {
+
+        $editable_roles = $this->get_editable_role_slugs();
 
         if( ! empty( $_POST['wppb_re_user_roles'] ) || !empty( $_POST['role'] ) ) {
 
             $old_roles = (array) $user->roles;
 
             if( isset( $_POST['wppb_re_user_roles'] ) )
-                $new_roles = array_map( array( $this, 'sanitize_role' ), $_POST['wppb_re_user_roles'] );//phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                $new_roles = array_map( array( $this, 'sanitize_role' ), (array) $_POST['wppb_re_user_roles'] );//phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             else
                 $new_roles = array( $this->sanitize_role( $_POST['role'] ) ); //phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+            $new_roles = array_intersect( $new_roles, $editable_roles );
+
+            // only roles this user can't assign were posted, keep the roles the user has, a new user keeps the role WordPress gave it
+            if( empty( $new_roles ) )
+                return;
 
             foreach( $new_roles as $new_role ) {
                 if( ! in_array( $new_role, (array) $user->roles ) ) {
@@ -1167,13 +1185,15 @@ class WPPB_Roles_Editor {
             }
 
             foreach( $old_roles as $old_role ) {
-                if( ! in_array( $old_role, $new_roles ) ) {
+                if( in_array( $old_role, $editable_roles ) && ! in_array( $old_role, $new_roles ) ) {
                     $user->remove_role( $old_role );
                 }
             }
         } else {
             foreach( (array) $user->roles as $old_role ) {
-                $user->remove_role( $old_role );
+                if( in_array( $old_role, $editable_roles ) ) {
+                    $user->remove_role( $old_role );
+                }
             }
         }
 
@@ -1190,7 +1210,7 @@ class WPPB_Roles_Editor {
         }
 
         if ( ! empty( $_POST['wppb_re_user_roles'] ) ) {
-            $new_roles = array_map( array( $this, 'sanitize_role' ), $_POST['wppb_re_user_roles'] );// phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            $new_roles = array_intersect( array_map( array( $this, 'sanitize_role' ), (array) $_POST['wppb_re_user_roles'] ), $this->get_editable_role_slugs() );// phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
             $meta['wppb_re_user_roles'] = array();
 
@@ -1200,7 +1220,7 @@ class WPPB_Roles_Editor {
 
             // Having a single role is required to set up the user signup.
             // Any extra roles will be added when the account is activated.
-            if ( empty( $_REQUEST['role'] ) || ! $meta['new_role'] && isset( $meta['wppb_re_user_roles'][0] ) ) {
+            if ( ! empty( $meta['wppb_re_user_roles'] ) && ( empty( $_REQUEST['role'] ) || ! $meta['new_role'] ) ) {
                 $meta['new_role'] = $meta['wppb_re_user_roles'][0];
             }
         }
@@ -1219,7 +1239,7 @@ class WPPB_Roles_Editor {
         }
 
         if ( ! empty( $_POST['wppb_re_user_roles'] ) ) {
-            update_user_meta($user_id, 'wppb_subsite_' . get_current_blog_id() . '_user_roles', array_map( array( $this, 'sanitize_role' ), $_POST['wppb_re_user_roles'] ));// phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            update_user_meta($user_id, 'wppb_subsite_' . get_current_blog_id() . '_user_roles', array_values( array_intersect( array_map( array( $this, 'sanitize_role' ), (array) $_POST['wppb_re_user_roles'] ), $this->get_editable_role_slugs() ) ));// phpcs:ignore  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         }
     }
 

@@ -585,7 +585,7 @@ function wppb_front_end_password_recovery( $atts ){
     do_action( 'wppb_after_recover_password_fields' );
 
     $output .= '</div>';
-    return apply_filters( 'wppb_recover_password_before_content_output', $output );
+    return wppb_disarm_shortcodes( apply_filters( 'wppb_recover_password_before_content_output', $output ) );
 }
 
 /* function for displaying success messages on the recover password page */

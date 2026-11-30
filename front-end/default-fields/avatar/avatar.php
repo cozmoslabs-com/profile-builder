@@ -145,6 +145,12 @@ function wppb_avatar_add_upload_for_user_signup( $field_value, $field, $request_
             $field['meta-name'] = Wordpress_Creation_Kit_PB::wck_generate_slug( $field['meta-name'] );
             $field_name = 'simple_upload_' . wppb_handle_meta_name( $field['meta-name'] );
 
+            // the file was already stored by the AJAX upload, don't store the re-posted copy again
+            $uploaded_attachment_id = wppb_simple_upload_posted_attachment_id( $field, $request_data );
+            if ( $uploaded_attachment_id ) {
+                return $uploaded_attachment_id;
+            }
+
             if (isset($_FILES[$field_name]) &&
                 isset($_FILES[$field_name]['size']) && $_FILES[$field_name]['size'] !== 0 &&
                 !(wppb_belongs_to_repeater_with_conditional_logic($field) && !isset($request_data[wppb_handle_meta_name($field['meta-name'])])) &&
@@ -180,7 +186,7 @@ function wppb_ajax_simple_avatar(){
         || ! isset( $_FILES[ $post_name ] )
         || ! wppb_valid_simple_upload( $field, $_FILES[ $post_name ] ) /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized */
     ) {
-        echo wp_json_encode( new WP_Error( 'upload_error', __( 'Sorry, you cannot upload this file type for this field.', 'profile-builder' ) ) );
+        echo wp_json_encode( wppb_simple_upload_ajax_error( $field, isset( $_FILES[ $post_name ] ) ? $_FILES[ $post_name ] : null ) ); /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized */
         wp_die();
     }
 

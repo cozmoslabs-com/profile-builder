@@ -156,6 +156,51 @@ function wppb_accept_archive_real_mime_types( $data, $file, $filename, $mimes, $
 }
 
 /**
+ * Attachment ID the Simple Upload AJAX request already stored for the field, when the form posted it back with a valid claim.
+ *
+ * After the AJAX upload the file input still holds the file, so the form posts it again on submit. Reusing the
+ * posted ID keeps that second copy from being stored as an orphan attachment.
+ *
+ * @param array $field        Field definition (meta-name already slugged when the caller needs it).
+ * @param array $request_data Submitted form data.
+ *
+ * @return int Attachment ID, or 0 when none was posted or it can't be claimed.
+ */
+function wppb_simple_upload_posted_attachment_id( $field, $request_data ) {
+    $meta = wppb_handle_meta_name( $field['meta-name'] );
+
+    if ( empty( $request_data[ $meta ] ) || ! function_exists( 'wppb_verify_attachment_id' ) || ! wppb_verify_attachment_id( $request_data[ $meta ] ) ) {
+        return 0;
+    }
+
+    return absint( trim( $request_data[ $meta ] ) );
+}
+
+/**
+ * Error returned by the Simple Upload AJAX handlers when a file is rejected.
+ * A file over the size limit gets the size message instead of the generic file type one.
+ *
+ * @param array|false $field  Resolved field, or false.
+ * @param array|null  $upload The $_FILES entry, if any.
+ *
+ * @return WP_Error
+ */
+function wppb_simple_upload_ajax_error( $field, $upload ) {
+    if ( is_array( $field ) && is_array( $upload ) && isset( $upload['size'] ) ) {
+        $limit = apply_filters( 'wppb_server_max_upload_size_byte_constant', wppb_return_bytes( ini_get( 'upload_max_filesize' ) ) );
+        if ( ! empty( $field['max-file-size'] ) && is_numeric( $field['max-file-size'] ) && floatval( $field['max-file-size'] ) > 0 ) {
+            $limit = min( floatval( $field['max-file-size'] ) * 1024 * 1024, $limit );
+        }
+
+        if ( $limit > 0 && $upload['size'] > $limit ) {
+            return new WP_Error( 'upload_error', __( 'Files must be smaller than ', 'profile-builder' ) . round( $limit / ( 1024 * 1024 ), 2 ) . 'MB.' );
+        }
+    }
+
+    return new WP_Error( 'upload_error', __( 'Sorry, you cannot upload this file type for this field.', 'profile-builder' ) );
+}
+
+/**
  * Function that performs validation for the simple upload field
  *
  * @param $field - simple upload field

@@ -13,13 +13,58 @@ function wppb_register_pms_cross_promo() {
 add_action( 'admin_menu', 'wppb_register_pms_cross_promo', 2 );
 
 
+/**
+ * Returns the plugin file of the installed Paid Member Subscriptions plugin, or an empty string when it isn't installed
+ *
+ * @return string
+ */
+function wppb_pms_cross_promo_get_pms_plugin_file() {
+
+    if( !function_exists( 'get_plugins' ) )
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+    $plugin_file = '';
+
+    foreach( get_plugins() as $wppb_plugin_key => $wppb_plugin ) {
+        if( strtolower( $wppb_plugin['Name'] ) == strtolower( 'Paid Member Subscriptions' ) && strpos( strtolower( $wppb_plugin['AuthorName'] ), strtolower( 'Cozmoslabs' ) ) !== false )
+            $plugin_file = $wppb_plugin_key;
+    }
+
+    return $plugin_file;
+
+}
+
+
+/**
+ * Returns the posted plugin file when it is the installed Paid Member Subscriptions plugin, or an empty string otherwise
+ *
+ * @param string $field POST field that holds the plugin file
+ *
+ * @return string
+ */
+function wppb_pms_cross_promo_get_posted_plugin_file( $field ) {
+
+    if( empty( $_POST[ $field ] ) )
+        return '';
+
+    // The buttons pass the plugin file through esc_url(), which adds a scheme
+    $posted_file = str_replace( array( 'http://', 'https://' ), '', sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) );
+    $pms_file    = wppb_pms_cross_promo_get_pms_plugin_file();
+
+    return ( $pms_file !== '' && $posted_file === $pms_file ) ? $pms_file : '';
+
+}
+
+
 function wppb_deactivate_pms_plugin() {
     check_ajax_referer( 'wppb-activate-addon', 'nonce' );
 
-    if ( current_user_can( 'activate_plugins' )  && !empty( $_POST['wppb_add_on_to_deactivate'] ) && !empty( $_POST['wppb_add_on_index'] ) ) {
-        $plugin_path = str_replace(array("http://", "https://"), "", sanitize_text_field( $_POST['wppb_add_on_to_deactivate']) );
-        deactivate_plugins( $plugin_path );
-        echo esc_html( sanitize_text_field( $_POST['wppb_add_on_index'] ) );
+    $plugin_file = wppb_pms_cross_promo_get_posted_plugin_file( 'wppb_add_on_to_deactivate' );
+
+    // Like the page, refuse a network active plugin or one that other active plugins require
+    if ( $plugin_file !== '' && isset( $_POST['wppb_add_on_index'] ) && current_user_can( 'deactivate_plugin', $plugin_file ) && !is_plugin_active_for_network( $plugin_file ) && !wppb_basic_info_plugin_has_active_dependents( $plugin_file ) ) {
+        deactivate_plugins( $plugin_file );
+        echo is_plugin_active( $plugin_file ) ? 'error' : absint( $_POST['wppb_add_on_index'] );
     } else {
         echo 'error';
     }
@@ -32,10 +77,11 @@ add_action('wp_ajax_wppb_add_on_deactivate', 'wppb_deactivate_pms_plugin');
 function wppb_activate_pms_plugin() {
     check_ajax_referer( 'wppb-activate-addon', 'nonce' );
 
-    if ( current_user_can( 'activate_plugins' ) && !empty( $_POST['wppb_add_on_to_activate'] ) && !empty( $_POST['wppb_add_on_index'] )  ) {
-        $plugin_path = str_replace(array("http://", "https://"), "", sanitize_text_field( $_POST['wppb_add_on_to_activate']) );
-        activate_plugin( $plugin_path );
-        echo esc_html( sanitize_text_field( $_POST['wppb_add_on_index'] ) );
+    $plugin_file = wppb_pms_cross_promo_get_posted_plugin_file( 'wppb_add_on_to_activate' );
+
+    if ( $plugin_file !== '' && isset( $_POST['wppb_add_on_index'] ) && current_user_can( 'activate_plugin', $plugin_file ) ) {
+        $activated = activate_plugin( $plugin_file );
+        echo is_wp_error( $activated ) ? 'error' : absint( $_POST['wppb_add_on_index'] );
     } else {
         echo 'error';
     }
@@ -92,29 +138,13 @@ function wppb_pms_cross_promo() {
 
                 <div>
                     <?php
-                    $wppb_get_all_plugins = get_plugins();
-                    $wppb_get_active_plugins = get_option('active_plugins');
-
                     $ajax_nonce = wp_create_nonce("wppb-activate-addon");
 
-                    $pms_add_on_exists = 0;
-                    $pms_add_on_is_active = 0;
-                    $pms_add_on_is_network_active = 0;
-                    // Check to see if add-on is in the plugins folder
-                    foreach ($wppb_get_all_plugins as $wppb_plugin_key => $wppb_plugin) {
-                        if( strtolower($wppb_plugin['Name']) == strtolower( 'Paid Member Subscriptions' ) && strpos(strtolower($wppb_plugin['AuthorName']), strtolower('Cozmoslabs')) !== false) {
-                            $pms_add_on_exists = 1;
-                            if (in_array($wppb_plugin_key, $wppb_get_active_plugins)) {
-                                $pms_add_on_is_active = 1;
-                            }
-                            // Consider the add-on active if it's network active
-                            if (is_plugin_active_for_network($wppb_plugin_key)) {
-                                $pms_add_on_is_network_active = 1;
-                                $pms_add_on_is_active = 1;
-                            }
-                            $plugin_file = $wppb_plugin_key;
-                        }
-                    }
+                    $plugin_file                  = wppb_pms_cross_promo_get_pms_plugin_file();
+                    $pms_add_on_exists            = $plugin_file !== '';
+                    $pms_add_on_is_network_active = $pms_add_on_exists && is_plugin_active_for_network( $plugin_file );
+                    $pms_add_on_is_active         = $pms_add_on_exists && ( is_plugin_active( $plugin_file ) || $pms_add_on_is_network_active );
+                    $pms_add_on_can_deactivate    = $pms_add_on_is_active && !$pms_add_on_is_network_active && !wppb_basic_info_plugin_has_active_dependents( $plugin_file );
                     ?>
 
                     <span id="wppb-add-on-activate-button-text" class="wppb-add-on-user-messages"><?php echo esc_html__( 'Activate', 'profile-builder' ); ?></span>
@@ -131,6 +161,7 @@ function wppb_pms_cross_promo() {
 
                     <span id="wppb-add-on-deactivate-button-text" class="wppb-add-on-user-messages"><?php echo esc_html__( 'Deactivate', 'profile-builder' ) ?></span>
                     <span id="wppb-add-on-deactivated-message-text" class="wppb-add-on-user-messages"><?php echo esc_html__( 'Plugin has been deactivated.', 'profile-builder' ) ?></span>
+                    <span id="wppb-add-on-action-error-message-text" class="wppb-add-on-user-messages"><?php echo esc_html__( 'Something went wrong. Reload the page and try again, or use the Plugins page.', 'profile-builder' ) ?></span>
 
 
                     <div class="plugin-card wppb-recommended-plugin wppb-add-on">
@@ -157,8 +188,8 @@ function wppb_pms_cross_promo() {
                                 if (!$pms_add_on_is_active) {
                                     echo '<a class="wppb-add-on-activate right button button-primary" href="' . esc_url( $plugin_file ) . '" data-nonce="' . esc_attr( $ajax_nonce ) . '">' . esc_html__('Activate', 'profile-builder') . '</a>';
 
-                                    // If add-on is network activated don't allow deactivation
-                                } elseif (!$pms_add_on_is_network_active) {
+                                    // Like the Plugins screen, don't offer Deactivate for a network active plugin or one that other active plugins require
+                                } elseif ($pms_add_on_can_deactivate) {
                                     echo '<a class="wppb-add-on-deactivate right button button-secondary" href="' . esc_url( $plugin_file ) . '" data-nonce="' . esc_attr( $ajax_nonce ) . '">' . esc_html__('Deactivate', 'profile-builder') . '</a>';
                                 }
 
@@ -210,11 +241,11 @@ function wppb_pms_cross_promo() {
             </div>
 
             <div class="cozmoslabs-form-subsection-wrapper">
-                <h3 class="cozmoslabs-subsection-title"><?php esc_html_e( 'Add Subscriptions field to Profile Builder -> Manage Fields', 'profile-builder' ); ?></h3>
+                <h3 class="cozmoslabs-subsection-title"><?php esc_html_e( 'Add the Subscription Plans field to your Profile Builder forms', 'profile-builder' ); ?></h3>
                 <p class="cozmoslabs-description"><?php esc_html_e( 'The new Subscription Plans field will add a list of radio buttons with membership details to Profile Builder registration forms.', 'profile-builder' ); ?></p>
                 <div class="cozmoslabs-subsection-image">
                     <a href="<?php echo esc_url( WPPB_PLUGIN_URL ); ?>assets/images/pms_pb_add_subscription.jpg" target="_blank">
-                        <img src="<?php echo esc_url( WPPB_PLUGIN_URL ); ?>assets/images/pms_pb_add_subscription.jpg" alt="manage fields subscription plans"/>
+                        <img src="<?php echo esc_url( WPPB_PLUGIN_URL ); ?>assets/images/pms_pb_add_subscription.jpg" alt="subscription plans field"/>
                     </a>
                 </div>
             </div>
@@ -242,8 +273,8 @@ function wppb_pms_cross_promo() {
                     if (!$pms_add_on_is_active) {
                         echo '<a class="wppb-add-on-activate right button button-primary" href="' . esc_url( $plugin_file ) . '" data-nonce="' . esc_attr( $ajax_nonce ) . '">' . esc_html__('Activate', 'profile-builder') . '</a>';
 
-                        // If add-on is network activated don't allow deactivation
-                    } elseif (!$pms_add_on_is_network_active) {
+                        // Like the Plugins screen, don't offer Deactivate for a network active plugin or one that other active plugins require
+                    } elseif ($pms_add_on_can_deactivate) {
                         echo '<a class="wppb-add-on-deactivate right button button-secondary" href="' . esc_url( $plugin_file ) . '" data-nonce="' . esc_attr( $ajax_nonce ) . '">' . esc_html__('Deactivate', 'profile-builder') . '</a>';
                     }
 

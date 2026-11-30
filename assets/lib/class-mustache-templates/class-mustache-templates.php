@@ -77,14 +77,11 @@ class PB_Mustache_Generate_Template{
         /* values may come from the database already entity-encoded (e.g. WordPress stores names with _wp_specialchars), so {{ }} must not encode them twice */
         $m = new Mustache_Engine( array( 'escape' => 'esc_html' ) );
         try {
-            if( !empty( $this->mustache_vars_array ) ){
-                foreach( $this->mustache_vars_array  as $key => $value ){
-                    if( is_string( $value ) ) {
-                        $this->mustache_vars_array[$key] = str_replace('[', '&#91;', $value);
-                        $this->mustache_vars_array[$key] = str_replace(']', '&#93;', $value);
-                    }
-                }
-            }
+            /* the values hold text users saved (names, meta, loop rows), so only the template's own shortcodes may run */
+            array_walk_recursive( $this->mustache_vars_array, function( &$value ){
+                if( is_string( $value ) )
+                    $value = wppb_disarm_shortcodes( $value );
+            } );
             $content = do_shortcode( $m->render( $this->template, $this->mustache_vars_array ) );
         } catch (Exception $e) {
             $content = $e->getMessage();

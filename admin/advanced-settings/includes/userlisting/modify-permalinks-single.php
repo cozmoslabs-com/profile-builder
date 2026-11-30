@@ -33,9 +33,7 @@ function wppb_toolbox_insert_userlisting_rule( $rules ) {
 
     if ( $base == false ) return $rules;
 
-    $wppb_addonOptions = get_option('wppb_module_settings');
-
-    if( $wppb_addonOptions['wppb_userListing'] == 'show' ) {
+    if ( wppb_check_if_add_on_is_active( 'wppb_userListing' ) ) {
         $new_rules    = array();
         $frontpage_id = get_option('page_on_front');
         $lang_pattern = function_exists( 'wppb_userlisting_get_language_pattern' ) ? wppb_userlisting_get_language_pattern() : '';

@@ -77,6 +77,11 @@ function wppb_add_on_activate( $button ) {
 
     jQuery.post( ajaxurl, { action: 'wppb_add_on_activate', wppb_add_on_to_activate: plugin, wppb_add_on_index: add_on_index, nonce: nonce }, function( response ) {
 
+        if( ! wppb_add_on_is_index_response( response ) ) {
+            wppb_add_on_show_action_error( $activate_button, fade_in_out_speed );
+            return;
+        }
+
         add_on_index = response;
 
         $activate_button = jQuery('.wppb-add-on').eq( add_on_index ).find('.button');
@@ -100,6 +105,8 @@ function wppb_add_on_activate( $button ) {
 
             // Set is active message
             wppb_add_on_set_status_message( $activate_button, 'dashicons-yes', jQuery('#wppb-add-on-is-active-message-text').html(), fade_in_out_speed, 2000 + fade_in_out_speed );
+    }).fail( function() {
+        wppb_add_on_show_action_error( $activate_button, fade_in_out_speed );
     });
 }
 
@@ -130,6 +137,11 @@ function wppb_add_on_deactivate( $button ) {
 
     jQuery.post( ajaxurl, { action: 'wppb_add_on_deactivate', wppb_add_on_to_deactivate: plugin, wppb_add_on_index: add_on_index, nonce: nonce }, function( response ) {
 
+        if( ! wppb_add_on_is_index_response( response ) ) {
+            wppb_add_on_show_action_error( $button.addClass('wppb-add-on-deactivate'), fade_in_out_speed );
+            return;
+        }
+
         add_on_index = response;
 
         $button = jQuery('.wppb-add-on').eq( add_on_index ).find('.button');
@@ -154,7 +166,39 @@ function wppb_add_on_deactivate( $button ) {
         // Set is active message
         wppb_add_on_set_status_message( $button, 'dashicons-no-alt', jQuery('#wppb-add-on-is-not-active-message-text').html(), fade_in_out_speed, 2000 + fade_in_out_speed );
 
+    }).fail( function() {
+        wppb_add_on_show_action_error( $button.addClass('wppb-add-on-deactivate'), fade_in_out_speed );
     });
+}
+
+
+/*
+ * The activate/deactivate handlers answer with the card index on success and 'error' otherwise
+ */
+function wppb_add_on_is_index_response( response ) {
+    return /^\d+$/.test( jQuery.trim( String( response ) ) );
+}
+
+
+/*
+ * Re-enables the button that was pressed and shows an error message next to it
+ *
+ * @param object $button            - The jQuery object of the add-on box button that was pressed
+ * @param int fade_in_out_speed     - The speed of the fade in and out animations
+ *
+ */
+function wppb_add_on_show_action_error( $button, fade_in_out_speed ) {
+
+    $button
+        .blur()
+        .attr( 'disabled', false );
+
+    $button.siblings('.spinner').animate({
+        opacity: 0
+    }, 0);
+
+    wppb_add_on_set_status_message( $button, 'dashicons-no-alt', jQuery('#wppb-add-on-action-error-message-text').text(), fade_in_out_speed, fade_in_out_speed, false );
+
 }
 
 

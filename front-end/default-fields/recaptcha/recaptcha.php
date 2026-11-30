@@ -131,9 +131,11 @@ function wppb_recaptcha_script_footer(){
         $field['recaptcha-type'] = 'v2' ;
 
     /*for invisible recaptcha we have extra parameters and the selector is different. v2 is initialized on the id of the div
-    that must be unique and invisible is on the submit button of the forms that have the div */
+    that must be unique and invisible is on the submit button of the forms that have the div.
+    The Paid Member Subscriptions discount "Apply" button is a submit input too, and a widget on it would submit the whole
+    form (and send the payment) instead of applying the code */
     if ( $field['recaptcha-type'] === 'invisible' ) {
-        $callback_conditions  = 'jQuery("input[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest("form") )';
+        $callback_conditions  = 'jQuery("input[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest("form") ).not("#pms-apply-discount")';
         $invisible_parameters = '"callback" : wppbInvisibleRecaptchaOnSubmit,"size": "invisible"';
     } elseif ( $field['recaptcha-type'] === 'v3' ) {
         $callback_conditions  = 'jQuery( jQuery( ".wppb-recaptcha-element" ).closest("form") )';
@@ -147,7 +149,7 @@ function wppb_recaptcha_script_footer(){
     submit button. Until then the submit button behaves like a plain button, so an early click would submit the form
     with an empty g-recaptcha-response. Since validation now fails closed on a missing token, disable the submit
     button(s) until the widget is ready and re-enable them afterwards (same approach used for reCAPTCHA v3 login). */
-    $invisible_submit_selector   = 'jQuery( "input[type=\'submit\'], button[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest( "form" ) )';
+    $invisible_submit_selector   = 'jQuery( "input[type=\'submit\'], button[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest( "form" ) ).not( "#pms-apply-discount" )';
     $invisible_disable_submit_js = '';
     $invisible_enable_submit_js  = '';
     if ( $field['recaptcha-type'] === 'invisible' ) {
@@ -219,15 +221,15 @@ function wppb_recaptcha_script_footer(){
                             
                             var submitForm = true
                     
-                            /* dont submit form if PMS gateway is Stripe */
+                            /* dont submit form if the PMS gateway script sends the checkout itself */
                             if( jQuery(".pms_pay_gate[type=radio]", currentForm).length > 0 ){
                                 jQuery(".pms_pay_gate", currentForm).each( function(){
-                                    if( jQuery(this).is(":checked") && !jQuery(this).is(":disabled") && ( jQuery(this).val() == "stripe_connect" || jQuery(this).val() == "stripe_intents" || jQuery(this).val() == "stripe" || jQuery(this).val() == "paypal_connect" ) )
+                                    if( jQuery(this).is(":checked") && !jQuery(this).is(":disabled") && ( jQuery(this).val() == "stripe_connect" || jQuery(this).val() == "stripe_intents" || jQuery(this).val() == "stripe" || jQuery(this).val() == "paypal_connect" || jQuery(this).val() == "authorize_net" ) )
                                         submitForm = false
                                 })
                             } else if( jQuery(".pms_pay_gate[type=hidden]", currentForm).length > 0 ) {
                     
-                                if( !jQuery(".pms_pay_gate[type=hidden]", currentForm).is(":disabled") && ( jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe_connect" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe_intents" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "paypal_connect" ) )
+                                if( !jQuery(".pms_pay_gate[type=hidden]", currentForm).is(":disabled") && ( jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe_connect" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe_intents" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "stripe" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "paypal_connect" || jQuery(".pms_pay_gate[type=hidden]", currentForm).val() == "authorize_net" ) )
                                     submitForm = false
                             } else if( currentForm.classList.contains("wppb-ajax-form") ) {
                                 submitForm = false;
@@ -273,14 +275,21 @@ function wppb_recaptcha_script_footer(){
             /* keep the form from being submitted with an empty token before the invisible reCAPTCHA is ready */
             ' . $invisible_disable_submit_js . '
 
-            var wppbRecaptchaCallback = function() {
+            /* scope is optional: the Form that was just submitted through AJAX. When it is given, only the widgets inside it are
+            reset, so the widgets of the other Forms on the page keep their state, like a ticked checkbox. Widgets that are not
+            rendered yet, like the ones in a Form that the AJAX response replaced, are rendered wherever they are */
+            var wppbRecaptchaCallback = function( scope ) {
                 if( !window.wppbRecaptchaCallbackExecuted ){//see if we executed this before
+                    var resetScope = scope ? jQuery( scope ) : null;
+
                     ' . $callback_conditions . '.each(function(){
                         var $recaptchaElement = jQuery(this);
                         var existingRecaptchaId = $recaptchaElement.data("wppb-recaptcha-id");
 
                         if ( typeof existingRecaptchaId !== "undefined" ) {
-                            grecaptcha.reset( existingRecaptchaId );
+                            if ( resetScope === null || resetScope.is( this ) || resetScope.has( this ).length > 0 )
+                                grecaptcha.reset( existingRecaptchaId );
+
                             return;
                         }
 
@@ -323,7 +332,7 @@ function wppb_recaptcha_script_footer(){
     if ( $field['recaptcha-type'] === 'invisible' ) {
         echo '
             /* make sure that if the invisible recaptcha did not load properly ( network error or wrong keys ) we can still submit the form */
-            jQuery("input[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest("form") ).not("#commentform input[type=\'submit\']").on("click", function(e){
+            jQuery("input[type=\'submit\']", jQuery( ".wppb-recaptcha-element" ).closest("form") ).not("#commentform input[type=\'submit\'], #pms-apply-discount").on("click", function(e){
                         jQuery(this).closest("form").submit();
                 });
             ';
@@ -377,6 +386,9 @@ function wppb_recaptcha_script_footer(){
                 if( submitForm ){
                     if( form.attr("id") === "commentform" && form[0] ){
                         HTMLFormElement.prototype.submit.call(form[0]);
+                    } else if( jQuery(".pms_pay_gate", form).length > 0 && typeof form[0].requestSubmit === "function" ){
+                        /* PMS gateway scripts, like Authorize.Net, read the clicked button from the submit event to send their checkout */
+                        form[0].requestSubmit( jQuery(".form-submit input[type=\'submit\']", form)[0] );
                     } else {
                         form.submit();
                     }

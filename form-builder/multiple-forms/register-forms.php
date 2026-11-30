@@ -290,7 +290,7 @@ function wppb_manage_rf_cpt(){
 		'post_type' => 'wppb-rf-cpt',
 		'meta_name' => 'wppb_rf_fields',
 		'meta_array' => $rf_fields = apply_filters	( 'wppb_rf_fields', array(
-																				array( 'type' => 'select', 'slug' => 'field', 'title' => __( 'Field', 'profile-builder' ), 'options' => $rf_fields, 'default-option' => true, 'description' => sprintf( __( 'Choose one of the supported fields you manage <a href="%s">here</a>', 'profile-builder' ), admin_url( 'admin.php?page=manage-fields' ) ) ),
+																				array( 'type' => 'select', 'slug' => 'field', 'title' => __( 'Field', 'profile-builder' ), 'options' => $rf_fields, 'default-option' => true, 'description' => sprintf( __( 'Choose one of the supported fields from the global field list. Add or edit fields on the <a href="%s">legacy Form Fields page</a>.', 'profile-builder' ), admin_url( 'admin.php?page=manage-fields' ) ) ),
 																				array( 'type' => 'text', 'slug' => 'id', 'title' => __( 'ID', 'profile-builder' ), 'default' =>  '', 'description' => __( "A unique, auto-generated ID for this particular field<br/>You can use this in conjuction with filters to target this element if needed<br/>Can't be edited", 'profile-builder' ), 'readonly' => true )
 																		)
 													)

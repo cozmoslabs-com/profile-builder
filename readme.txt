@@ -3,9 +3,9 @@ Contributors: cozmoslabs, sareiodata, adispiac, madalin.ungureanu, iova.mihai, b
 Donate link: https://www.cozmoslabs.com/wordpress-profile-builder/
 Tags: user registration, user profile, registration, profile, user registration form
 Requires at least: 3.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.7
+Stable tag: 4.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,14 +216,15 @@ Privacy Policy: https://www.cozmoslabs.com/privacy-policy/
 17. Edit or Add New User Role
 
 == Changelog ==
-= 4.0.7 =
-* Fix: Security issue where comment feeds showed comments on restricted posts, and manual excerpts showed restricted posts in feeds, search and the REST API. Thanks to Malvin Valerian Gultom and the Patchstack team
-* Fix: Security issue where the WooCommerce Store API showed the description and price of restricted products. Thanks to Malvin Valerian Gultom and the Patchstack team
-* Fix: Restricted WooCommerce products now follow the Restricted Posts Preview setting
-* Fix: Simple Upload accepts .zip and .rar files when the browser reports a different file type, for example on Windows
-* Fix: Register and Edit Profile forms can be opened for editing when the Classic Editor plugin is active
-* Fix: Turning off the Change Email Address Request email in the Email Customizer now stops that email
-* Fix: Plugin image URLs, such as the Show password icon, no longer contain a double slash
-* Misc: PHP 8.5 deprecation notice in the Email Customizer when an email is sent without a context
+= 4.0.8 =
+* Fix: Security issue where visitors could get past Private Website by adding query vars to the URL of the page it redirects to. Thanks to ytaero and the Patchstack team
+* Fix: Security issue where the REST API returned comments on restricted posts and counted them in comment totals. Thanks to ytaero and the Patchstack team
+* Fix: Security issue where the Register block ran shortcodes sent in the page URL. Thanks to Santh and the Patchstack team
+* Fix: Security issue where a page on another site could clear site options through a logged-in admin's browser. Thanks to the Wordfence team
+* Fix: Restricted posts no longer show up in listings and search results after the first page
+* Fix: The more-tag preview of a restricted post no longer shows restricted blocks or content restricted by Paid Member Subscriptions
+* Fix: Invisible reCAPTCHA no longer submits the register form when you click Apply on a Paid Member Subscriptions discount code
+* Fix: The Content Restriction settings page no longer shows PHP warnings after the setup wizard
+* Misc: Text and links that pointed to Manage Fields now point to Forms
 
 [Click Here](https://www.cozmoslabs.com/docs/profile-builder/free-changelog/?utm_source=wp.org&utm_medium=pb-description-page&utm_campaign=PBFree) to view the full changelog.

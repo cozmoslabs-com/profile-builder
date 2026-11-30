@@ -18,7 +18,7 @@ function wppb_get_settings_pages(){
     $settings_pages['sub-tabs']['profile-builder-toolbox-settings']['forms'] = __( 'Forms', 'profile-builder' );
     $settings_pages['sub-tabs']['profile-builder-toolbox-settings']['fields'] = __( 'Fields', 'profile-builder' );
 
-    if ( defined( 'WPPB_PAID_PLUGIN_DIR' ) && file_exists( WPPB_PAID_PLUGIN_DIR . '/add-ons/add-ons.php' ) && isset( $wppb_module_settings['wppb_userListing'] ) &&  $wppb_module_settings['wppb_userListing'] === 'show' )
+    if ( defined( 'WPPB_PAID_PLUGIN_DIR' ) && file_exists( WPPB_PAID_PLUGIN_DIR . '/add-ons/add-ons.php' ) && wppb_check_if_add_on_is_active( 'wppb_userListing' ) )
         $settings_pages['sub-tabs']['profile-builder-toolbox-settings']['userlisting'] = __( 'Userlisting', 'profile-builder' );
 
     $settings_pages['sub-tabs']['profile-builder-toolbox-settings']['shortcodes'] = __( 'Shortcodes', 'profile-builder' );
@@ -1023,7 +1023,7 @@ function wppb_display_form_designs_preview() {
 function wppb_add_register_version_form() {
     $status          = wppb_get_serial_number_status();
     $license         = wppb_get_serial_number();
-    $license_details = get_option( 'wppb_license_details', false );
+    $license_details = wppb_get_license_details();
 
     if( !empty( $license ) ){
         // process license so it doesn't get displayed in back-end

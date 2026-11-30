@@ -179,27 +179,44 @@
 <?php __("Select CPT", "profile-builder"); ?>
 <?php __("HTML", "profile-builder"); ?>
 <?php __("Powerful Add-ons", "profile-builder"); ?>
-<?php __('Only available in %1$s PRO %2$s version', 'profile-builder' ); ?>
 <?php __("Everything you will need to manage your users is probably already available using the Pro Add-ons.", "profile-builder"); ?>
 <?php __("Enable your add-ons", "profile-builder"); ?>
 <?php __("Find out more about PRO Modules", "profile-builder"); ?>
-<?php __("Display your users in the frontend of your website, and customize how they are presented according to your preferences.", "profile-builder"); ?>
-<?php __("Easy to edit templates for listing your website users as well as creating single user pages. Shortcode based, offering many options to customize your listings.", "profile-builder"); ?>
-<?php __("Keep your users out of the WordPress dashboard, redirect them to the front-page after login or registration, everything is just a few clicks away.", "profile-builder"); ?>
+<?php __("Included in: %s", "profile-builder"); ?>
+<?php __("Pro", "profile-builder"); ?>
+<?php __("Get Pro Add-ons", "profile-builder"); ?>
+<?php __("Activate Pro Add-ons", "profile-builder"); ?>
+<?php __("Basic", "profile-builder"); ?>
+<?php __("Get Basic Add-ons", "profile-builder"); ?>
+<?php __("Activate Basic Add-ons", "profile-builder"); ?>
 <?php __("Multiple Registration Forms", "profile-builder"); ?>
 <?php __("Set up multiple registration forms with different fields for certain user roles. Capture different information from different types of users.", "profile-builder"); ?>
 <?php __("Multiple Edit-profile Forms", "profile-builder"); ?>
 <?php __("Allow different user roles to edit their specific information. Set up multiple edit-profile forms with different fields for certain user roles.", "profile-builder"); ?>
-<?php __("Set up a repeating group of fields on register and edit profile forms. Limit the number of repeated groups for each user role.", "profile-builder"); ?>
-<?php __("Paid user profiles with Profile Builder and Paid Member Subscriptions", "profile-builder"); ?>
-<?php __("One of the most requested features in Profile Builder was for users to be able to pay for an account.", "profile-builder"); ?>
-<?php __("Now that is possible using the free WordPress plugin - ", "profile-builder"); ?>
-<?php __("Easily translate your entire WordPress website", "profile-builder"); ?>
 <?php __("Translate your Profile Builder forms with a WordPress translation plugin that anyone can use.", "profile-builder"); ?>
 <?php __("It offers a simpler way to translate WordPress sites, with full support for WooCommerce and site builders.", "profile-builder"); ?>
-<?php __("Save time and money using automations", "profile-builder"); ?>
-<?php __("Create no-code automations and workflows on your WordPress site.", "profile-builder"); ?>
-<?php __("Integrates with both Profile Builder and Paid Member Subscriptions.", "profile-builder"); ?>
+<?php __("Easily create powerful no-code automations that connect your WordPress website, plugins and apps together.", "profile-builder"); ?>
+<?php __("Install & Activate", "profile-builder"); ?>
+<?php __("Activate", "profile-builder"); ?>
+<?php __("Deactivate", "profile-builder"); ?>
+<?php __("Network Active", "profile-builder"); ?>
+<?php __("Learn More", "profile-builder"); ?>
+<?php __("Plugin is <strong>active</strong>", "profile-builder"); ?>
+<?php __("Plugin is <strong>inactive</strong>", "profile-builder"); ?>
+<?php __("Compatible with Profile Builder.", "profile-builder"); ?>
+<?php __("Free", "profile-builder"); ?>
+<?php __("Installing...", "profile-builder"); ?>
+<?php __("Activating...", "profile-builder"); ?>
+<?php __("Deactivating...", "profile-builder"); ?>
+<?php __("Something went wrong. Please try again from the Plugins page.", "profile-builder"); ?>
+<?php __("Install it from the Plugins page.", "profile-builder"); ?>
+<?php __("Invalid request.", "profile-builder"); ?>
+<?php __("You are not allowed to manage this plugin.", "profile-builder"); ?>
+<?php __("You are not allowed to install plugins.", "profile-builder"); ?>
+<?php __("You are not allowed to deactivate this plugin.", "profile-builder"); ?>
+<?php __("You cannot deactivate this plugin as other plugins require it.", "profile-builder"); ?>
+<?php __("You are not allowed to activate this plugin.", "profile-builder"); ?>
+<?php __("Unable to connect to the filesystem. Please install the plugin from the Plugins page.", "profile-builder"); ?>
 <?php __("Dashboard", "profile-builder"); ?>
 <?php __("Setup Wizard", "profile-builder"); ?>
 <?php __("Totals", "profile-builder"); ?>
@@ -897,12 +914,14 @@
 <?php __("Edit", "profile-builder"); ?>
 <?php __("Delete", "profile-builder"); ?>
 <?php __("Use these shortcodes on the pages you want the forms to be displayed:", "profile-builder"); ?>
-<?php __("With Profile Builder Pro you can display different fields in the registration and edit profile forms, using the Multiple Registration & Edit Profile Forms add-on.", "profile-builder"); ?>
-<?php __("If you're interested in displaying different fields in the registration and edit profile forms, please use the Multiple Registration & Edit Profile Forms Add-ons.", "profile-builder"); ?>
+<?php __("Additional registration and edit profile forms with different fields are included in Profile Builder Pro. Manage your forms from Profile Builder &rarr; <a href=\"%s\">Forms</a>.", "profile-builder"); ?>
+<?php __("To display different fields in the registration and edit profile forms, go to Profile Builder &rarr; <a href=\"%s\">Forms</a> and click Add New.", "profile-builder"); ?>
 <?php __("Search Location", "profile-builder"); ?>
 <?php __("Paid Accounts", "profile-builder"); ?>
 <?php __("Users can pay for an account with", "profile-builder"); ?>
 <?php __("Profile Builder and Paid Member Subscriptions", "profile-builder"); ?>
+<?php __("One of the most requested features in Profile Builder was for users to be able to pay for an account.", "profile-builder"); ?>
+<?php __("Now that is possible using the free WordPress plugin - ", "profile-builder"); ?>
 <?php __("Paid Member Subscriptions - a free WordPress plugin", "profile-builder"); ?>
 <?php __("With the new Subscriptions Field in Profile Builder, your registration forms will allow your users to sign up for paid accounts.", "profile-builder"); ?>
 <?php __("Other features of Paid Member Subscriptions are:", "profile-builder"); ?>
@@ -912,7 +931,6 @@
 <?php __("Account Management", "profile-builder"); ?>
 <?php __("Subscription Management", "profile-builder"); ?>
 <?php __("Payment Management", "profile-builder"); ?>
-<?php __("Activate", "profile-builder"); ?>
 <?php __("Downloading and installing...", "profile-builder"); ?>
 <?php __("Installation complete", "profile-builder"); ?>
 <?php __("Plugin is Active", "profile-builder"); ?>
@@ -920,9 +938,8 @@
 <?php __("Retry Install", "profile-builder"); ?>
 <?php __('Plugin is %1$s active %2$s', 'profile-builder' ); ?>
 <?php __('Plugin is %1$s inactive %2$s', 'profile-builder' ); ?>
-<?php __("Deactivate", "profile-builder"); ?>
 <?php __("Plugin has been deactivated.", "profile-builder"); ?>
-<?php __("Free", "profile-builder"); ?>
+<?php __("Something went wrong. Reload the page and try again, or use the Plugins page.", "profile-builder"); ?>
 <?php __("Accept user payments, create subscription plans and restrict content on your website.", "profile-builder"); ?>
 <?php __("More Details", "profile-builder"); ?>
 <?php __("Install Now", "profile-builder"); ?>
@@ -934,7 +951,7 @@
 <?php __("Create Subscription Plans", "profile-builder"); ?>
 <?php __("With Paid Member Subscriptions it’s fairly easy to create tiered subscription plans for your users.", "profile-builder"); ?>
 <?php __("Adding a new subscription gives you access to the following options to set up: subscription name, description, duration, the price, status and user role.", "profile-builder"); ?>
-<?php __("Add Subscriptions field to Profile Builder -> Manage Fields", "profile-builder"); ?>
+<?php __("Add the Subscription Plans field to your Profile Builder forms", "profile-builder"); ?>
 <?php __("The new Subscription Plans field will add a list of radio buttons with membership details to Profile Builder registration forms.", "profile-builder"); ?>
 <?php __("Start getting user payments", "profile-builder"); ?>
 <?php __("To finalize registration for a paid account, users will need to complete the payment.", "profile-builder"); ?>
@@ -1580,7 +1597,6 @@
 <?php __("Your account is linked with:", "profile-builder"); ?>
 <?php __("The current integration with %s is deprecated and will be removed in the future. Please migrate to the new %s integration.", "profile-builder"); ?>
 <?php __("To switch, go to %sProfile Builder -> Social Connect%s -> Application Settings -> enable the Google App and add your new credentials.", "profile-builder"); ?>
-<?php __("Learn More", "profile-builder"); ?>
 <?php __("Country", "profile-builder"); ?>
 <?php __("Company Name", "profile-builder"); ?>
 <?php __("Address", "profile-builder"); ?>
@@ -1817,6 +1833,7 @@
 <?php __("&hellip;", "profile-builder"); ?>
 <?php __("You must be logged in to view the comments.", "profile-builder"); ?>
 <?php __("Comments are restricted for your user role.", "profile-builder"); ?>
+<?php __("Sorry, you are not allowed to read this comment.", "profile-builder"); ?>
 <?php __("This product cannot be purchased by your user role.", "profile-builder"); ?>
 <?php __("This content is restricted for your user role.", "profile-builder"); ?>
 <?php __("You must be logged in to view this content.", "profile-builder"); ?>
@@ -2032,6 +2049,7 @@
 <?php __("Scan this with the Authenticator app:", "profile-builder"); ?>
 <?php __("Verify TOTP", "profile-builder"); ?>
 <?php __("Check", "profile-builder"); ?>
+<?php __("Reset Secret", "profile-builder"); ?>
 <?php __("%d remaining codes", "profile-builder"); ?>
 <?php __("No remaining codes!", "profile-builder"); ?>
 <?php __("%d remaining codes!", "profile-builder"); ?>
@@ -2044,9 +2062,15 @@
 <?php __("Two-Factor Authentication has been successfully set up!", "profile-builder"); ?>
 <?php __("Continue to your destination", "profile-builder"); ?>
 <?php __("The Two-Factor Authentication secret could not be verified. Please reload the page and try again.", "profile-builder"); ?>
+<?php __("The secret can't be changed while Two-Factor Authentication is active. Turn Two-Factor Authentication off and save, then turn it on again with the new secret.", "profile-builder"); ?>
+<?php __("This secret has expired or was not issued by Reset Secret. Please click Reset Secret again.", "profile-builder"); ?>
 <?php __("Please verify TOTP to edit your profile.", "profile-builder"); ?>
+<?php __("Please verify TOTP to turn off Two-Factor Authentication", "profile-builder"); ?>
 <?php __("Please verify TOTP to change Two-Factor Authentication settings", "profile-builder"); ?>
 <?php __("Please verify TOTP to set up Two-Factor Authentication", "profile-builder"); ?>
+<?php __("Too many incorrect Two-Factor Authentication codes. Please wait 15 minutes and try again.", "profile-builder"); ?>
+<?php __("Click Reset Secret to issue a new secret for this user, then save the profile. The user has to add the new secret to their Authenticator app.", "profile-builder"); ?>
+<?php __("To set up a new Authenticator app, enter a current code in the Verify TOTP field and click Reset Secret.", "profile-builder"); ?>
 <?php __("Please enter the code from your Authenticator app.", "profile-builder"); ?>
 <?php __("Your Authenticator code was incorrect. Please try again.", "profile-builder"); ?>
 <?php __("Application passwords are disabled because Two-Factor Authentication is required for your account.", "profile-builder"); ?>
@@ -2055,8 +2079,9 @@
 <?php __("Your role requires Two-Factor Authentication. Please set it up immediately.", "profile-builder"); ?>
 <?php __("Your role requires Two-Factor Authentication. You have %d days remaining to set it up.", "profile-builder"); ?>
 <?php __("Set up 2FA Now", "profile-builder"); ?>
-<?php __("User not logged in.", "profile-builder"); ?>
+<?php __("Turn on Two-Factor Authentication and save the profile before regenerating backup codes.", "profile-builder"); ?>
 <?php __("Please wait before regenerating backup codes again.", "profile-builder"); ?>
+<?php __("Enter a current code from your Authenticator app in the Verify TOTP field, then click Regenerate Backup Codes.", "profile-builder"); ?>
 <?php __("Backup codes generated", "profile-builder"); ?>
 <?php __("The usernames cannot be changed.", "profile-builder"); ?>
 <?php __("This Profile Builder add-on has been migrated to the main plugin and is no longer used. You can delete it.", "profile-builder"); ?>
@@ -2301,7 +2326,6 @@
 <?php __("Install the free Paid Member Subscriptions plugin to get access this field.", "profile-builder"); ?>
 <?php __("Profile Builder Forms", "profile-builder"); ?>
 <?php __("Remove", "profile-builder"); ?>
-<?php __("Sorry, you cannot upload this file type for this field.", "profile-builder"); ?>
 <?php __("Yes, I'd like to create a new site", "profile-builder"); ?>
 <?php __("Your site url will look like this: ", "profile-builder"); ?>
 <?php __("Site URL slug", "profile-builder"); ?>
@@ -2332,6 +2356,7 @@
 <?php __("To use Cloudflare Turnstile you must get a Site Key and Secret Key from:", "profile-builder"); ?>
 <?php __("Cloudflare Turnstile could not be verified. Please try again.", "profile-builder"); ?>
 <?php __("Files must be smaller than ", "profile-builder"); ?>
+<?php __("Sorry, you cannot upload this file type for this field.", "profile-builder"); ?>
 <?php __("An error occurred, please try again later.", "profile-builder"); ?>
 <?php __("Select File", "profile-builder"); ?>
 <?php __("Upload ", "profile-builder"); ?>
@@ -2452,8 +2477,9 @@
 <?php __("Update Database Entries", "profile-builder"); ?>
 <?php __("Update database entries when changing meta key.", "profile-builder"); ?>
 <?php __("Enabling this option, when changing the meta key of a field, existing entries from the database will be updated as well.", "profile-builder"); ?>
-<?php __("Field management is now built into the form editor via the Existing Fields panel. The legacy Form Fields page remains available for reviewing the global field list and for debugging.", "profile-builder"); ?>
-<?php __("Open Form Fields", "profile-builder"); ?>
+<?php __("Fields are now managed inside the form editor, from the Existing Fields panel. Open a form from Profile Builder → Forms to add, edit or reuse fields.", "profile-builder"); ?>
+<?php __("Open Forms", "profile-builder"); ?>
+<?php __("The <a href=\"%s\">legacy Form Fields page</a> lists every field on the site and is kept for debugging.", "profile-builder"); ?>
 <?php __("Color Switcher", "profile-builder"); ?>
 <?php __("Enable this option to change the colors of the forms.", "profile-builder"); ?>
 <?php __("Primary Color", "profile-builder"); ?>
@@ -2522,11 +2548,11 @@
 <?php __("Last Login Usermeta", "profile-builder"); ?>
 <?php __("Save \"Last Login\" date in usermeta.", "profile-builder"); ?>
 <?php __("By enabling this option, each time a user logins, the date and time will be saved in the database under the \"last_login_date\" meta name.", "profile-builder"); ?>
-<?php __("You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-login#Manage_existing_custom_fields_with_Profile_Builder\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms.", "profile-builder"); ?>
+<?php __("You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-login#Field_Settings\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms.", "profile-builder"); ?>
 <?php __("Last Profile Update Usermeta", "profile-builder"); ?>
 <?php __("Save \"Last Profile Update\" date in usermeta.", "profile-builder"); ?>
 <?php __("By enabling this option, each time a user modifies his profile the date and time will be saved in the database under the \"last_profile_update_date\" meta name.", "profile-builder"); ?>
-<?php __("You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-profile-update#Manage_existing_custom_fields_with_Profile_Builder\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms.", "profile-builder"); ?>
+<?php __("You can <a href=\"https://www.cozmoslabs.com/docs/profile-builder/manage-user-fields/?utm_source=pb-advanced-settings&utm_medium=client-site&utm_campaign=pb-last-profile-update#Field_Settings\" target=\"_blank\">create a field with this meta name</a> to display it in the Userlisting or Edit Profile forms.", "profile-builder"); ?>
 <?php __("Disable Automatic Scrolling", "profile-builder"); ?>
 <?php __("Disable automatic scrolling after submit.", "profile-builder"); ?>
 <?php __("By default, after each form submission the page will automatically scroll to the form message. By enabling this option, automatic scrolling will be disabled.", "profile-builder"); ?>

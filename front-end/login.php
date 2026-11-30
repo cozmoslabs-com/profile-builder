@@ -198,7 +198,6 @@ function wppb_login_form( $args = array() ) {
 			<input type="hidden" name="wppb_login" value="true"/>
 			<input type="hidden" name="wppb_form_location" value="'. esc_attr( $form_location ) .'"/>
 			<input type="hidden" name="wppb_request_url" value="'. esc_url( wppb_curpageurl() ).'"/>
-			<input type="hidden" name="wppb_lostpassword_url" value="'.esc_url( $args['lostpassword_url'] ).'"/>
 			<input type="hidden" name="wppb_redirect_priority" value="'. esc_attr( isset( $args['redirect_priority'] ) ? $args['redirect_priority'] : '' ) .'"/>
 			<input type="hidden" name="wppb_referer_url" value="'. esc_url( $wppb_referer_url ) .'"/>
 			'. wp_nonce_field( 'wppb_login', 'CSRFToken-wppb', true, false ) .'
@@ -297,10 +296,10 @@ function wppb_resend_confirmation_email() {
     if ( $sql_result && ! wppb_confirmation_email_recently_sent( $sql_result ) ) {
         wppb_mark_confirmation_email_sent( $sql_result );
         wppb_signup_user_notification( sanitize_text_field( $sql_result['user_login'] ), sanitize_email( $sql_result['user_email'] ), $sql_result['activation_key'], $sql_result['meta'] );
-        $error_string = '<strong>' . __( 'SUCCESS: ', 'profile-builder') . '</strong>' . sprintf( __( 'Activation email sent to %s', 'profile-builder' ), $user_email );
-        $wppb_success_message_nonce = wp_create_nonce( 'wppb_login_error_'.$error_string);
-        $current_url = wppb_curpageurl();
-        $arr_params = array('loginerror' => urlencode(base64_encode($error_string)), '_wpnonce' => $wppb_success_message_nonce, 'request_form_location' => 'page', 'wppb_message_type' => 'success');
+        $error_string = '<strong>' . __( 'SUCCESS: ', 'profile-builder') . '</strong>' . sprintf( __( 'Activation email sent to %s', 'profile-builder' ), sanitize_email( $sql_result['user_email'] ) );
+        // drop the resend arguments so reloading the message page does not send the email again
+        $current_url = remove_query_arg( array( 'wppb-action', 'email', '_wpnonce' ), wppb_curpageurl() );
+        $arr_params = array('loginerror' => wppb_store_login_message( $error_string, 'success' ), 'request_form_location' => 'page');
         $redirect_to = add_query_arg($arr_params, $current_url);
         wp_safe_redirect($redirect_to);
         exit();
@@ -330,9 +329,9 @@ function wppb_change_error_message($error_message) {
 		// if the email address exists in wp_signups table, display message and link to resend Confirmation Email
 		if ( isset($sql_result) ) {
 			$confirmation_url_nonce = wp_create_nonce( 'wppb_confirmation_url_nonce' );
-            $current_url = strtok( wppb_curpageurl(), '?' );
 			$arr_params = array('email' => base64_encode( $check_user ), 'wppb-action' => 'resend_email_confirmation', '_wpnonce' => $confirmation_url_nonce);
-			$confirmation_url = add_query_arg($arr_params, $current_url);
+			// a query-only link resolves against the page that shows the message and keeps the request path out of the stored text
+			$confirmation_url = '?' . http_build_query( $arr_params );
 			$error_message = '<strong>' . __('ERROR: ', 'profile-builder') . '</strong>' . sprintf( __( 'You need to confirm your Email Address before logging in! </br>To resend the Confirmation Email  %1$sclick here%2$s.', 'profile-builder' ), '<a href="' . esc_url( $confirmation_url ) . '" title="Resend Confirmation Email">', '</a>' );
 		}
 	}
@@ -412,16 +411,8 @@ function wppb_login_redirect( $redirect_to, $requested_redirect_to, $user ){
 
             if (isset($wppb_generalSettings['loginWith'])) {
 
+				// the stored message always links here; wppb_front_end_login() swaps in the form's own lost password URL
 				$lost_pass_url = site_url('/wp-login.php?action=lostpassword');
-                // if the Login shortcode has a lostpassword argument set, give the lost password error link that value
-                $lost_pass_url_input = wppb_sanitize_request_url( $_POST['wppb_lostpassword_url'] ?? '' );
-                if ( $lost_pass_url_input !== '' ) {
-                    $lost_pass_url = $lost_pass_url_input;
-                    if ( wppb_check_missing_http( $lost_pass_url ) )
-                        $lost_pass_url = "http://" . $lost_pass_url;
-                }
-                //apply filter to allow changing Lost your Password link
-                $lost_pass_url = apply_filters('wppb_pre_login_url_filter', $lost_pass_url);
 
 				/* start building the error string */
 				if( in_array( $user->get_error_code(), array( 'empty_username', 'empty_password', 'invalid_username', 'incorrect_password' ) ) )
@@ -473,14 +464,13 @@ function wppb_login_redirect( $redirect_to, $requested_redirect_to, $user ){
             }
 
             $error_string = apply_filters('wppb_login_wp_error_message', $error_string, $user);
-            $wppb_error_string_nonce = wp_create_nonce( 'wppb_login_error_'.$error_string );
 
-            // encode the error string and send it as a GET parameter
+            // the URL carries only a token for the stored error string
             $referer_url = wppb_sanitize_request_url( $_POST['wppb_referer_url'] ?? '' );
             if ( $referer_url !== '' ) {
-                $arr_params = array('loginerror' => urlencode(base64_encode($error_string)), '_wpnonce' => $wppb_error_string_nonce, 'request_form_location' => $request_form_location, 'wppb_referer_url' => urlencode( $referer_url ));
+                $arr_params = array('loginerror' => wppb_store_login_message( $error_string ), 'request_form_location' => $request_form_location, 'wppb_referer_url' => urlencode( $referer_url ));
             } else {
-                $arr_params = array('loginerror' => urlencode(base64_encode($error_string)), '_wpnonce' => $wppb_error_string_nonce, 'request_form_location' => $request_form_location);
+                $arr_params = array('loginerror' => wppb_store_login_message( $error_string ), 'request_form_location' => $request_form_location);
             }
 
             // keep the code field the form already had, since a captcha error ends the login before the 2FA check runs
@@ -505,10 +495,6 @@ function wppb_login_redirect( $redirect_to, $requested_redirect_to, $user ){
 				$redirect_to = wppb_curpageurl();
 		}
 	}
-
-    // if "wppb_message_type = success" is present the message will show up in a green box instead of red
-    if ( isset( $_GET['wppb_message_type'] ) && $_GET['wppb_message_type'] == 'success' )
-        $redirect_to = remove_query_arg( 'wppb_message_type', $redirect_to );
 
     return $redirect_to;
 }
@@ -616,14 +602,28 @@ function wppb_front_end_login( $atts ){
         // initialize our form variable
         $login_form = '';
 
+        if ( empty( $lostpassword_url ) )
+            $lostpassword_url = ( !empty( $wppb_generalSettings['lost_password_page'] ) ) ? $wppb_generalSettings['lost_password_page'] : '';
+
 		// display our login errors
-		if( ( isset( $_GET['loginerror'] ) || isset( $_POST['loginerror'] ) ) && isset( $_GET['_wpnonce'] ) ){
-		    $error_string = urldecode( base64_decode( isset( $_GET['loginerror'] ) ? sanitize_text_field( $_GET['loginerror'] ) : sanitize_text_field( $_POST['loginerror'] ) ) );
-            if( wp_verify_nonce( sanitize_text_field( $_GET['_wpnonce'] ), 'wppb_login_error_'. $error_string ) ) {
-                if ( isset( $_GET['wppb_message_type'] ) && $_GET['wppb_message_type'] == 'success' )
-                    $message_type = 'wppb-success';
-                else $message_type = 'wppb-error';
-                $loginerror = '<p class="'. $message_type .'" role="alert">' . wp_kses_post(str_replace( '-wppb-plus-', '+', $error_string)) . '</p><!-- .error -->';
+		if( isset( $_GET['loginerror'] ) && is_string( $_GET['loginerror'] ) ){
+		    $login_message = wppb_get_login_message( sanitize_text_field( wp_unslash( $_GET['loginerror'] ) ) );
+            if( $login_message !== null ) {
+                $message_type = $login_message['type'] === 'success' ? 'wppb-success' : 'wppb-error';
+                $message_text = $login_message['text'];
+
+                // the stored error links to the default lost password page, point it to this form's lost password URL instead
+                $default_lost_pass_url = site_url( '/wp-login.php?action=lostpassword' );
+                $lost_pass_url = $lostpassword_url;
+                if ( !empty( $lost_pass_url ) && wppb_check_missing_http( $lost_pass_url ) )
+                    $lost_pass_url = "http://" . $lost_pass_url;
+                if ( empty( $lost_pass_url ) )
+                    $lost_pass_url = $default_lost_pass_url;
+                //apply filter to allow changing Lost your Password link
+                $lost_pass_url = apply_filters( 'wppb_pre_login_url_filter', $lost_pass_url );
+                $message_text = str_replace( esc_url( $default_lost_pass_url ), esc_url( $lost_pass_url ), $message_text );
+
+                $loginerror = '<p class="'. $message_type .'" role="alert">' . wp_kses_post( $message_text ) . '</p><!-- .error -->';
                 if (isset($_GET['request_form_location'])) {
                     if ($_GET['request_form_location'] === 'widget' && !in_the_loop()) {
                         $login_form .= $loginerror;
@@ -635,9 +635,6 @@ function wppb_front_end_login( $atts ){
 		}
         // build our form
         $login_form .= '<div id="wppb-login-wrap" class="wppb-user-forms">';
-
-        if ( empty( $lostpassword_url ) )
-            $lostpassword_url = ( !empty( $wppb_generalSettings['lost_password_page'] ) ) ? $wppb_generalSettings['lost_password_page'] : '';
 
         $form_args['lostpassword_url'] = $lostpassword_url;
 		$login_form .= wppb_login_form( apply_filters( 'wppb_login_form_args', $form_args ) );
@@ -661,7 +658,7 @@ function wppb_front_end_login( $atts ){
         $login_form .= apply_filters( 'wppb_login_form_bottom', '', $form_args );
 
         $login_form .= '</div>';
-		return apply_filters('wppb_login_form_before_content_output', $login_form, $form_args);
+		return wppb_disarm_shortcodes( apply_filters( 'wppb_login_form_before_content_output', $login_form, $form_args ) );
 
 	}else{
 		$user_ID = get_current_user_id();
@@ -692,7 +689,7 @@ function wppb_front_end_login( $atts ){
 
         $logged_in_message .= '</p><!-- .wppb-alert-->';
 
-		return apply_filters( 'wppb_login_message', $logged_in_message, $wppb_user->ID, $display_name );
+		return wppb_disarm_shortcodes( apply_filters( 'wppb_login_message', $logged_in_message, $wppb_user->ID, $display_name ) );
 	}
 }
 

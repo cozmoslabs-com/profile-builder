@@ -477,7 +477,7 @@ class Wordpress_Creation_Kit_PB{
 		if( $this->args['single'] ) $list .= ' single';
 		if( !$this->args['sortable'] ) $list .= ' not-sortable';
 
-		$list .= '" post="'.esc_attr($id).'">';
+		$list .= '" post="'.esc_attr($id).'" data-reorder-nonce="'.esc_attr( wp_create_nonce( 'wck-reorder-meta' ) ).'">';
 
 
 		if( !empty( $results ) ){
@@ -803,22 +803,20 @@ class Wordpress_Creation_Kit_PB{
 			$return = false;
 
 		// Meta is post related
-		if( $context == 'post_meta' && is_user_logged_in() ) {
+		if( $context == 'post_meta' ) {
 
-			// Current user must be able to edit posts
-			if( !current_user_can( 'edit_posts' ) )
+			$current_post = empty( $id ) ? null : get_post( $id );
+
+			if( !is_user_logged_in() || empty( $current_post ) )
 				$return = false;
 
-			// If the user can't edit others posts the current post must be his/hers
-			elseif( !current_user_can( 'edit_others_posts' ) ) {
+			// edit_post falls back to edit_others_posts for unregistered post types
+			elseif( !get_post_type_object( $current_post->post_type ) )
+				$return = false;
 
-				$current_post = get_post( $id );
-				$current_user = wp_get_current_user();
-
-				if( $current_user->ID != $current_post->post_author )
-					$return = false;
-
-			}
+			// Goes through map_meta_cap, so the post type's capabilities, the author and the post status all count
+			elseif( !current_user_can( 'edit_post', $current_post->ID ) )
+				$return = false;
 
 		}
 
@@ -828,6 +826,35 @@ class Wordpress_Creation_Kit_PB{
 		else
 			return array( 'error' => __( 'You are not allowed to do this.', 'profile-builder' ), 'errorfields' => '' );
 
+	}
+
+	/* Checks that the current user can modify data and that the request is for this box */
+	function wck_verify_request( $meta, $id ) {
+
+		$can_modify = self::wck_verify_user_capabilities( $this->args['context'], $meta, $id );
+		if( true !== $can_modify )
+			return $can_modify;
+
+		if( $meta === $this->args['meta_name'] && ( $this->args['context'] != 'post_meta' || $this->wck_box_is_on_post( $id ) ) )
+			return true;
+
+		return array( 'error' => __( 'You are not allowed to do this.', 'profile-builder' ), 'errorfields' => '' );
+	}
+
+	/* Checks that this box is added to the post, the same way wck_add_metabox() decides it */
+	function wck_box_is_on_post( $id ) {
+
+		$post_types = (array) $this->args['post_type'];
+
+		// Boxes limited to a page template are added to pages
+		if( $this->args['page_template'] != '' )
+			$post_types[] = 'page';
+
+		if( in_array( get_post_type( $id ), $post_types, true ) )
+			return true;
+
+		// Boxes limited to a post ID are added to that post whatever its type
+		return $this->args['post_id'] != '' && (int) $this->args['post_id'] === (int) $id;
 	}
 
 
@@ -851,7 +878,7 @@ class Wordpress_Creation_Kit_PB{
 			$values = array();
 
 		// Security checks
-		if( true !== ( $error = self::wck_verify_user_capabilities( $this->args['context'], $meta, $id ) ) ) {
+		if( true !== ( $error = $this->wck_verify_request( $meta, $id ) ) ) {
 			header( 'Content-type: application/json' );
 			die( json_encode( $error ) );
 		}
@@ -943,7 +970,7 @@ class Wordpress_Creation_Kit_PB{
 			$values = array();
 
 		// Security checks
-		if( true !== ( $error = self::wck_verify_user_capabilities( $this->args['context'], $meta, $id ) ) ) {
+		if( true !== ( $error = $this->wck_verify_request( $meta, $id ) ) ) {
 			header( 'Content-type: application/json' );
 			die( json_encode( $error ) );
 		}
@@ -1089,7 +1116,7 @@ class Wordpress_Creation_Kit_PB{
 			$element_id = '';
 
 		// Security checks
-		if( true !== ( $error = self::wck_verify_user_capabilities( $this->args['context'], $meta, $id ) ) ) {
+		if( true !== ( $error = $this->wck_verify_request( $meta, $id ) ) ) {
 			header( 'Content-type: application/json' );
 			die( json_encode( $error ) );
 		}
@@ -1156,6 +1183,8 @@ class Wordpress_Creation_Kit_PB{
 
 	/* ajax to reorder records */
 	function wck_reorder_meta(){
+		check_ajax_referer( 'wck-reorder-meta' );
+
 		if( !empty( $_POST['meta'] ) )
 			$meta = sanitize_text_field( $_POST['meta'] );
 		else
@@ -1170,7 +1199,7 @@ class Wordpress_Creation_Kit_PB{
 			$elements_id = array();
 
 		// Security checks
-		if( true !== ( $error = self::wck_verify_user_capabilities( $this->args['context'], $meta, $id ) ) ) {
+		if( true !== ( $error = $this->wck_verify_request( $meta, $id ) ) ) {
 			header( 'Content-type: application/json' );
 			die( json_encode( $error ) );
 		}
@@ -1188,6 +1217,7 @@ class Wordpress_Creation_Kit_PB{
 			$results = get_option( apply_filters( 'wck_option_meta' , $meta ) );
 
 		$new_results = array();
+		$element_id  = '';
 		if( !empty( $elements_id ) ){
 			foreach($elements_id as $element_id){
 				$new_results[] = $results[$element_id];

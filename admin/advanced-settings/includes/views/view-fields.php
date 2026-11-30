@@ -276,12 +276,18 @@
         <h3 class="cozmoslabs-subsection-title"><?php esc_html_e( 'Manage Form Fields', 'profile-builder' ); ?></h3>
         <div class="cozmoslabs-form-field-wrapper">
             <p class="cozmoslabs-description">
-                <?php esc_html_e( 'Field management is now built into the form editor via the Existing Fields panel. The legacy Form Fields page remains available for reviewing the global field list and for debugging.', 'profile-builder' ); ?>
+                <?php esc_html_e( 'Fields are now managed inside the form editor, from the Existing Fields panel. Open a form from Profile Builder → Forms to add, edit or reuse fields.', 'profile-builder' ); ?>
             </p>
             <p>
-                <a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=manage-fields' ) ); ?>">
-                    <?php esc_html_e( 'Open Form Fields', 'profile-builder' ); ?>
+                <a class="button button-primary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=wppb-rf-cpt' ) ); ?>">
+                    <?php esc_html_e( 'Open Forms', 'profile-builder' ); ?>
                 </a>
+            </p>
+            <p class="cozmoslabs-description">
+                <?php
+                /* translators: %s: URL of the legacy Form Fields page */
+                echo wp_kses_post( sprintf( __( 'The <a href="%s">legacy Form Fields page</a> lists every field on the site and is kept for debugging.', 'profile-builder' ), esc_url( admin_url( 'admin.php?page=manage-fields' ) ) ) );
+                ?>
             </p>
         </div>
     </div>

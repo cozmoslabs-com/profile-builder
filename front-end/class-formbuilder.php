@@ -610,7 +610,7 @@ class Profile_Builder_Form_Creator{
                 }
 
 				if( $render_field ){
-                    $output_fields .= apply_filters('wppb_output_form_field_' . Wordpress_Creation_Kit_PB::wck_generate_slug($field['field']), '', $this->args['form_type'], $field, $this->wppb_get_desired_user_id(), $field_check_errors, $global_request, $this->args['role'], $this);
+                    $output_fields .= apply_filters('wppb_output_form_field_' . Wordpress_Creation_Kit_PB::wck_generate_slug($field['field']), '', $this->args['form_type'], wppb_expand_field_shortcodes( $field ), $this->wppb_get_desired_user_id(), $field_check_errors, $global_request, $this->args['role'], $this);
                     $output_fields .= apply_filters('wppb_output_specific_error_message', $specific_message);
                 }
 
@@ -992,7 +992,7 @@ class Profile_Builder_Form_Creator{
             ob_start();
             $this->wppb_form_logic();
             $html = ob_get_clean();
-            return "{$html}";
+            return wppb_disarm_shortcodes( $html );
         } catch (Exception $exception) {
             return __( 'Something went wrong. Please try again!', 'profile-builder');
         }

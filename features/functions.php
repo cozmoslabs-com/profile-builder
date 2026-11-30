@@ -293,6 +293,41 @@ if ( is_admin() ){
 	add_filter( 'widget_text', 'do_shortcode', 11 );
 }
 
+/* form HTML carries values the visitor sent, and blocks and page builders place it in the content before core's
+   do_shortcode(), which would run a shortcode typed into a field. &#091; rather than &#91;, since the blocks render the
+   form inside a do_shortcode() that turns &#91; back into [ */
+function wppb_disarm_shortcodes( $html ){
+	global $shortcode_tags;
+
+	if( empty( $shortcode_tags ) || false === strpos( $html, '[' ) )
+		return $html;
+
+	$tags = implode( '|', array_map( function( $tag ){ return preg_quote( $tag, '/' ); }, array_keys( $shortcode_tags ) ) );
+
+	$disarmed = preg_replace( '/\[(?=(?:' . $tags . ')(?![\w-]))/', '&#091;', $html );
+
+	// the pattern can fail to compile with a very large number of tags; disarm every [ rather than render an empty form or an armed one
+	return null === $disarmed ? str_replace( '[', '&#091;', $html ) : $disarmed;
+}
+
+/* the admin writes field titles, descriptions and option labels, so their shortcodes run here, before the form output is
+   disarmed. Not in wppb_icl_t(), which also resolves the values visitors send. A comma in a label's output is encoded so
+   the field still splits the labels where the admin did */
+function wppb_expand_field_shortcodes( $field ){
+	foreach( array( 'field-title', 'description' ) as $key ){
+		if( ! empty( $field[ $key ] ) && is_string( $field[ $key ] ) && false !== strpos( $field[ $key ], '[' ) )
+			$field[ $key ] = do_shortcode( $field[ $key ] );
+	}
+
+	if( ! empty( $field['labels'] ) && is_string( $field['labels'] ) && false !== strpos( $field['labels'], '[' ) ){
+		$field['labels'] = implode( ',', array_map( function( $label ){
+			return str_replace( ',', '&#44;', do_shortcode( $label ) );
+		}, explode( ',', $field['labels'] ) ) );
+	}
+
+	return $field;
+}
+
 
 /**
  * Function that overwrites the default wp_mail function and sends out emails
@@ -853,6 +888,46 @@ function wppb_sanitize_request_url( $url ) {
 	}
 
 	return esc_url_raw( wp_unslash( $url ) );
+}
+
+/**
+ * Save a Login form message for the redirect that shows it, and return the token for the query string.
+ * The text and type stay on the server.
+ *
+ * @param string $message HTML message.
+ * @param string $type    'error' or 'success'.
+ * @return string
+ */
+function wppb_store_login_message( $message, $type = 'error' ) {
+	$login_message = array(
+		'text' => (string) $message,
+		'type' => $type === 'success' ? 'success' : 'error',
+	);
+
+	// The same message always maps to one transient, so a login flood does not add a row per attempt.
+	$token = substr( wp_hash( $login_message['type'] . '|' . $login_message['text'] ), 0, 20 );
+
+	set_transient( 'wppb_login_message_' . $token, $login_message, 15 * MINUTE_IN_SECONDS );
+
+	return $token;
+}
+
+/**
+ * Login form message saved for a token, or null.
+ *
+ * @param mixed $token
+ * @return array|null Array with 'text' and 'type'.
+ */
+function wppb_get_login_message( $token ) {
+	if ( ! is_string( $token ) || ! preg_match( '/\A[a-f0-9]{20}\z/', $token ) )
+		return null;
+
+	$login_message = get_transient( 'wppb_login_message_' . $token );
+
+	if ( ! is_array( $login_message ) || ! isset( $login_message['text'], $login_message['type'] ) )
+		return null;
+
+	return $login_message;
 }
 
 // function to check if there is a need to add the http:// prefix
@@ -1811,8 +1886,10 @@ function wppb_private_website_functionality(){
 				if( $pagenow === 'wp-login.php' && isset( $_GET['action'] ) && $_GET['action'] == 'postpass' && isset( $_POST['post_password'] ) )
 					return;
 
+				$request_overrides_url = wppb_private_website_request_overrides_url();
+
 				// go through paths first if they are set
-                if( isset( $wppb_private_website_settings['allowed_paths'] ) && !empty( $wppb_private_website_settings['allowed_paths'] ) ){
+                if( !$request_overrides_url && isset( $wppb_private_website_settings['allowed_paths'] ) && !empty( $wppb_private_website_settings['allowed_paths'] ) ){
                     $allowed_paths = explode( "\r\n", $wppb_private_website_settings['allowed_paths'] );
                     $parsed_url = wp_parse_url( wppb_curpageurl() );
                     if( !empty( $parsed_url['path'] ) ) {
@@ -1881,7 +1958,7 @@ function wppb_private_website_functionality(){
 				else
                     $post_id = $post->ID;
 
-                if( ( !in_array( $post_id, $allowed_pages ) && $redirect_url !== strtok( wppb_curpageurl(), '?' ) ) || is_search() ){
+                if( ( !in_array( $post_id, $allowed_pages ) && ( $request_overrides_url || $redirect_url !== strtok( wppb_curpageurl(), '?' ) ) ) || is_search() ){
                     nocache_headers();
                     if( apply_filters( 'wppb_private_website_redirect_add_query_args', true ) && current_filter() == 'template_redirect' ) {
                         $redirect_url = add_query_arg( 'wppb_referer_url', urlencode( esc_url( wppb_curpageurl() ) ), $redirect_url );
@@ -1894,6 +1971,29 @@ function wppb_private_website_functionality(){
 		}
 	}
 
+}
+
+/**
+ * WordPress lets public query vars sent in the query string or the POST body replace the ones
+ * the permalink resolves to, so /login/?pagename=private-page loads the private page.
+ * Exemptions decided from the URL path must not trust such requests.
+ */
+function wppb_private_website_request_overrides_url(){
+	global $wp;
+
+	// wp-login.php resolves no query from the request
+	if( !did_action( 'wp' ) )
+		return false;
+
+	// these only page or sort the content the path already selects
+	$paging_query_vars = array( 'paged', 'page', 'cpage', 'order', 'orderby' );
+
+	foreach( $wp->public_query_vars as $query_var ){
+		if( !in_array( $query_var, $paging_query_vars, true ) && ( isset( $_GET[ $query_var ] ) || isset( $_POST[ $query_var ] ) ) )
+			return true;
+	}
+
+	return false;
 }
 
 //add classes on the body to know if we have enabled private website options
