@@ -115,6 +115,17 @@ function wppb_fb_next_field_id( $manage, $extra_ids = array() ) {
     return ( (int) max( $ids ) ) + 1;
 }
 
+function wppb_fb_find_library_row_for_unique_type( $manage, $field_type ) {
+    if ( ! in_array( $field_type, wppb_fb_unique_field_types(), true ) ) return null;
+    // First id of the type; last copy of that id, the one every other reader treats as live.
+    $found = null;
+    foreach ( $manage as $row ) {
+        if ( ! isset( $row['id'], $row['field'] ) || $row['field'] !== $field_type ) continue;
+        if ( $found === null || (int) $row['id'] === (int) $found['id'] ) $found = $row;
+    }
+    return $found;
+}
+
 /**
  * One-pass Repeater sub-field snapshot: ids plus metanames_by_repeater.
  * Snapshot-once — in-save option rewrites are not seen; use $current_repeater_meta to exclude.

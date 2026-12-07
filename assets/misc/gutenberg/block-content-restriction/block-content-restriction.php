@@ -23,7 +23,7 @@ function wppb_render_blocks( $block_content, $block ) {
             'users_id'      => $block_attrs['users_ids'],
         );
 
-    return '<div>'.wppb_content_restriction_shortcode( $atts, $block_content ).'</div>';
+    return '<div>'.wppb_content_restriction_restrict_rendered_content( $atts, $block_content ).'</div>';
 }
 add_filter( 'render_block', 'wppb_render_blocks', 10, 2 );
 

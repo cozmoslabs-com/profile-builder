@@ -695,6 +695,9 @@ const ExistingFieldsList = ( { inMiniInserter = false } ) => {
                         aria-expanded={ hasSubFields ? isExpanded : undefined }
                         onClick={ () => onCardClick( field ) }
                         onKeyDown={ ( e ) => {
+                            // Keys pressed on the nested action buttons bubble here;
+                            // preventDefault would cancel their own activation.
+                            if ( e.target !== e.currentTarget ) return;
                             if ( e.key === 'Enter' || e.key === ' ' ) {
                                 e.preventDefault();
                                 onCardClick( field );
@@ -717,9 +720,10 @@ const ExistingFieldsList = ( { inMiniInserter = false } ) => {
                                         </span>
                                     ) }
                                 </FieldTitle>
-                                { /* Actions live in the title row, revealed on
-                                     hover / selection (CSS). Delete (red text)
-                                     sits left of the Insert/Remove outlined button. */ }
+                                { /* Actions live in the title row. Insert always
+                                     shows; Delete and Remove are revealed on
+                                     hover / selection / focus (CSS). Delete (red
+                                     text) sits left of the Insert/Remove button. */ }
                                 <div className="wppb-fb-existing-fields__actions">
                                     { /* Hover tooltips convey what the button
                                          labels don't: Remove is form-scoped and
@@ -738,22 +742,24 @@ const ExistingFieldsList = ( { inMiniInserter = false } ) => {
                                          destructive button. Deleting a field is
                                          the docked panel's job. */ }
                                     { ! inMiniInserter && ! MANDATORY_DEFAULT_TYPES.has( field.fieldType ) && (
-                                        <Tooltip text={ __( 'Permanently delete this field from every form. This cannot be undone.', 'profile-builder' ) }>
-                                            <Button
-                                                variant="tertiary"
-                                                size="small"
-                                                isDestructive
-                                                isBusy={ deletingId === field.id }
-                                                disabled={ deletingId !== null }
-                                                onClick={ ( e ) => onDeleteClick( e, field ) }
-                                                aria-label={
-                                                    /* translators: %s: field title */
-                                                    __( 'Delete %s', 'profile-builder' ).replace( '%s', field.title || field.fieldType )
-                                                }
-                                            >
-                                                { __( 'Delete', 'profile-builder' ) }
-                                            </Button>
-                                        </Tooltip>
+                                        <span className="wppb-fb-existing-fields__delete">
+                                            <Tooltip text={ __( 'Permanently delete this field from every form. This cannot be undone.', 'profile-builder' ) }>
+                                                <Button
+                                                    variant="tertiary"
+                                                    size="small"
+                                                    isDestructive
+                                                    isBusy={ deletingId === field.id }
+                                                    disabled={ deletingId !== null }
+                                                    onClick={ ( e ) => onDeleteClick( e, field ) }
+                                                    aria-label={
+                                                        /* translators: %s: field title */
+                                                        __( 'Delete %s', 'profile-builder' ).replace( '%s', field.title || field.fieldType )
+                                                    }
+                                                >
+                                                    { __( 'Delete', 'profile-builder' ) }
+                                                </Button>
+                                            </Tooltip>
+                                        </span>
                                     ) }
                                     { /* In form → Remove (scrubs the block from
                                          this form), except mandatory default types

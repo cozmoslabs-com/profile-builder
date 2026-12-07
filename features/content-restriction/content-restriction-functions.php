@@ -596,12 +596,25 @@ add_filter( 'wppb_term_content_restriction_merge_tag_current_user_role', 'wppb_c
 /* Content restriction shortcode */
 function wppb_content_restriction_shortcode( $atts, $content = null ) {
 
+    return wppb_content_restriction_get_restricted_content( $atts, $content, true );
+
+}
+
+/* Rendered output can hold visitor-supplied text, so it must not be parsed for shortcodes */
+function wppb_content_restriction_restrict_rendered_content( $atts, $content ) {
+
+    return wppb_content_restriction_get_restricted_content( $atts, $content, false );
+
+}
+
+function wppb_content_restriction_get_restricted_content( $atts, $content, $process_shortcodes ) {
+
     $args = shortcode_atts(
         array(
             'user_roles'    => array(),
             'display_to'    => '',
             'message'       => '',
-	        'users_id'       => array()
+            'users_id'      => array()
         ),
         $atts
     );
@@ -624,74 +637,47 @@ function wppb_content_restriction_shortcode( $atts, $content = null ) {
      */
     $message = apply_filters( 'wppb_content_restriction_shortcode_message', $message, $args );
 
-    if( is_user_logged_in() ) {
-        // Show for administrators
-        if( current_user_can( 'manage_options' ) ) {
-            return do_shortcode( $content );
-        }
+    if( ! wppb_content_restriction_viewer_passes( $args ) )
+        return $message;
 
-        if( $args['display_to'] == 'not_logged_in' ) {
-            return $message;
-        }
+    return $process_shortcodes ? do_shortcode( $content ) : $content;
 
-		if( ! empty($args['users_id'] ) ){
-			$users_id=array_map('trim', explode(',', $args['users_id']));
-			$current_user_id = get_current_user_id(); // the current id user
-			if( ! empty($current_user_id)){
-				if(in_array($current_user_id, $users_id))
-				{
-					return do_shortcode( $content );
-				}
-				else{
-					return $message;
-				}
-			}
-		}
-        elseif ( $args['display_to'] == 'not_role' ){
-            if( ! empty( $args['user_roles'] ) ){
-                $user_roles = array_map( 'trim', explode( ',', $args['user_roles'] ) );
-                $user_data = get_userdata( get_current_user_id() );
+}
 
-                if( ! empty( $user_data->roles ) ){
-                    $common_user_roles = array_intersect( $user_roles, $user_data->roles );
+function wppb_content_restriction_viewer_passes( $args ) {
 
-                    if( ! empty( $common_user_roles ) ) {
-                        return $message;
-                    } else {
-                        return do_shortcode( $content );
-                    }
-                }
-            }
-            else{
-                return $message;
-            }
+    if( ! is_user_logged_in() )
+        return $args['display_to'] == 'not_logged_in';
 
-        }
-		elseif( ! empty( $args['user_roles'] ) && ( $args['display_to'] != 'not_role' || !isset( $args['display_to'] ) ) ) {
-				$user_roles = array_map( 'trim', explode( ',', $args['user_roles'] ) );
-				$user_data = get_userdata( get_current_user_id() );
+    // Show for administrators
+    if( current_user_can( 'manage_options' ) )
+        return true;
 
-				if( ! empty( $user_data->roles ) ) {
-					$common_user_roles = array_intersect( $user_roles, $user_data->roles );
+    if( $args['display_to'] == 'not_logged_in' )
+        return false;
 
-					if( ! empty( $common_user_roles ) ) {
-						return do_shortcode( $content );
-					} else {
-						return $message;
-					}
-				}
-			} else {
+    if( ! empty( $args['users_id'] ) ) {
+        $users_id = array_map( 'trim', explode( ',', $args['users_id'] ) );
 
-				return do_shortcode( $content );
-			}
-
-    } else {
-        if( $args['display_to'] == 'not_logged_in' ) {
-            return do_shortcode( $content );
-        } else {
-            return $message;
-        }
+        return in_array( get_current_user_id(), $users_id );
     }
+
+    if( $args['display_to'] == 'not_role' && empty( $args['user_roles'] ) )
+        return false;
+
+    if( empty( $args['user_roles'] ) )
+        return true;
+
+    $user_roles = array_map( 'trim', explode( ',', $args['user_roles'] ) );
+    $user_data  = get_userdata( get_current_user_id() );
+
+    // A user without roles matches neither rule, so keep the content hidden
+    if( empty( $user_data->roles ) )
+        return false;
+
+    $has_listed_role = ! empty( array_intersect( $user_roles, $user_data->roles ) );
+
+    return $args['display_to'] == 'not_role' ? ! $has_listed_role : $has_listed_role;
 
 }
 add_shortcode( 'wppb-restrict', 'wppb_content_restriction_shortcode' );

@@ -213,7 +213,7 @@ export default function BaseFieldEdit( { attributes, setAttributes, name, client
         customFieldNameRe.test( metaName || '' )
     ) ? userTypedMetaRef.current : null;
 
-    useAllocateFieldId( id, setAttributes );
+    useAllocateFieldId( id, setAttributes, insideRepeater ? '' : fieldType );
 
     // Baseline for mid-session rename Notice.
     const initialMetaNameRef = useRef( metaName );
@@ -222,6 +222,11 @@ export default function BaseFieldEdit( { attributes, setAttributes, name, client
             initialMetaNameRef.current = metaName;
         }
     }, [ metaName ] );
+    useEffect( () => {
+        if ( id > 0 && ! initialMetaNameRef.current && metaName ) {
+            initialMetaNameRef.current = metaName;
+        }
+    }, [ id ] );
 
     const validationError = metaNameEditable ? validateMetaName( metaName, fieldType, cfg ) : null;
     const isRename = metaNameEditable && id > 0 && initialMetaNameRef.current !== undefined && metaName !== initialMetaNameRef.current && initialMetaNameRef.current !== '';

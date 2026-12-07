@@ -79,7 +79,7 @@ function wppb_fb_register_cf_rest_routes() {
         ),
     ) );
 
-    // Next free id from global pool plus client `claimed`; save-time dedup handles races.
+    // Save-time dedup handles races between concurrent allocations.
     register_rest_route( 'wppb/v1', '/allocate-field-id', array(
         'methods'             => 'POST',
         'callback'            => 'wppb_fb_rest_allocate_field_id',
@@ -90,6 +90,10 @@ function wppb_fb_register_cf_rest_routes() {
                 'items'   => array( 'type' => 'integer' ),
                 'default' => array(),
             ),
+            'field' => array(
+                'type'    => 'string',
+                'default' => '',
+            ),
         ),
     ) );
 }
@@ -97,6 +101,14 @@ function wppb_fb_register_cf_rest_routes() {
 function wppb_fb_rest_allocate_field_id( WP_REST_Request $request ) {
     $manage = wppb_fb_manage_fields();
     if ( ! is_array( $manage ) ) $manage = array();
+
+    $library_row = wppb_fb_find_library_row_for_unique_type( $manage, (string) $request->get_param( 'field' ) );
+    if ( $library_row !== null ) {
+        return rest_ensure_response( array(
+            'id'    => (int) $library_row['id'],
+            'field' => wppb_fb_existing_fields_row_to_entry( $library_row, WPPB_FB_Field_Registry::all() ),
+        ) );
+    }
 
     $extra_ids = wppb_fb_collect_global_subfield_ids( $manage );
     $claimed   = (array) $request->get_param( 'claimed' );
@@ -179,11 +191,17 @@ function wppb_fb_rest_update_existing_field( WP_REST_Request $request ) {
     $manage = wppb_fb_manage_fields();
     if ( ! is_array( $manage ) ) $manage = array();
 
+    $field_hint = (string) $request->get_param( 'field' );
+    if ( ! in_array( $id, array_map( 'intval', array_column( $manage, 'id' ) ), true ) ) {
+        $library_row = wppb_fb_find_library_row_for_unique_type( $manage, $field_hint );
+        if ( $library_row !== null ) $id = (int) $library_row['id'];
+    }
+
     $result = wppb_fb_rest_upsert_row_core(
         $manage,
         $id,
         $attrs,
-        (string) $request->get_param( 'field' ),
+        $field_hint,
         'wppb_field_not_found',
         function ( $field_type, $collection, $claimed, $row ) use ( $attrs ) {
             $skip_repeater_edit = ( $field_type === 'Repeater' )

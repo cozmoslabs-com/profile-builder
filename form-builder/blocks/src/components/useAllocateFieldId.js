@@ -1,5 +1,5 @@
 import { useEffect, useRef } from '@wordpress/element';
-import { select } from '@wordpress/data';
+import { select, dispatch } from '@wordpress/data';
 
 /**
  * IDs claimed this session before save round-trip. Save-time projection is the real dedup.
@@ -22,7 +22,7 @@ function collectAllIdsFromBlocks( blocks, out = [] ) {
  */
 const MAX_ALLOCATE_ATTEMPTS = 3;
 
-export function useAllocateFieldId( currentId, setAttributes ) {
+export function useAllocateFieldId( currentId, setAttributes, libraryFieldType = '' ) {
     const attempted = useRef( false );
     const failures  = useRef( 0 );
 
@@ -50,17 +50,19 @@ export function useAllocateFieldId( currentId, setAttributes ) {
                 'X-WP-Nonce':   cfg.restNonce,
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify( { claimed } ),
+            body: JSON.stringify( { claimed, field: libraryFieldType } ),
         } )
             .then( ( r ) => ( r.ok ? r.json() : null ) )
             .then( ( data ) => {
-                const allocated = data && typeof data.id === 'number' ? data.id : 0;
-                if ( allocated > 0 ) {
-                    sessionClaimedIds.add( allocated );
-                    setAttributes( { id: allocated } );
+                const allocated  = data && typeof data.id === 'number' ? data.id : 0;
+                const libraryRow = data && data.field;
+                if ( allocated <= 0 ) {
+                    releaseForRetry();
                     return;
                 }
-                releaseForRetry();
+                if ( ! libraryRow ) sessionClaimedIds.add( allocated );
+                dispatch( 'core/block-editor' ).__unstableMarkNextChangeAsNotPersistent?.();
+                setAttributes( libraryRow ? { ...libraryRow.attributes, id: allocated } : { id: allocated } );
             } )
             .catch( releaseForRetry );
 

@@ -76,7 +76,7 @@
         }
 
         // A faint tint is the "already added" cue, not an opacity dim — dimming
-        // would also dim the hover-revealed actions, which live inside the card.
+        // would also dim the actions, which live inside the card.
         &.is-in-form {
             background: var(--wppb-fb-surface-canvas);
 
@@ -111,15 +111,13 @@
         }
     }
 
-    // Title row — the actions are absolutely positioned (see &__actions), so
-    // revealing them on hover can't reflow this row or change the card height.
+    // Title row: the title, then the actions pinned right. Top-aligned so the
+    // buttons stay on the first line of a title that wraps.
     &__header {
-        align-items: center;
+        align-items: flex-start;
         display: flex;
+        gap: var(--wppb-fb-space-sm);
         margin-bottom: var(--wppb-fb-space-sm);
-        // Reserve the right edge so a long title isn't abruptly covered when the
-        // actions appear.
-        padding-right: var(--wppb-fb-space-2xs);
     }
 
     // The nested <ul> shown when a Repeater card is expanded. Lighter background
@@ -239,20 +237,19 @@
         font-size: var(--wppb-fb-font-xs);
     }
 
-    // Card actions (Delete + Insert/Remove), revealed on hover / selection /
-    // keyboard focus. ABSOLUTELY POSITIONED against `&__card` so toggling their
-    // visibility never changes the card height — the title row can't grow when
-    // the taller buttons appear — and the card-matching background lets them
-    // occlude the end of a long title cleanly.
+    // Card actions. Insert always shows, since reusing a library field is what
+    // this list is for; Remove and Delete are revealed on hover / selection /
+    // keyboard focus. In flow, so a long title wraps beside Insert instead of
+    // running under it.
     &__actions {
-        position: absolute;
-        top: var(--wppb-fb-space-lg);
-        right: var(--wppb-fb-space-lg);
         align-items: center;
-        background: var(--wppb-fb-surface-default);
-        display: none;
-        gap: var(--wppb-fb-space-sm);
-        padding-left: var(--wppb-fb-space-sm);
+        display: flex;
+        flex: 0 0 auto;
+        margin-left: auto;
+        // The small button is 24px against a ~17px title line. Let it overhang
+        // the row, as it did when absolutely positioned, so cards don't grow.
+        margin-block: calc(-1 * var(--wppb-fb-space-2xs));
+        position: relative;
 
         // Insert / Remove — WP `variant="secondary"` would use
         // --wp-admin-theme-color; pin to our token so it's the Figma blue.
@@ -267,14 +264,38 @@
         }
     }
 
-    // Match the in-form tint so the actions occlude a long title there too.
-    &__card.is-in-form &__actions {
+    // Delete overlays the end of the title, left of Insert / Remove, so
+    // revealing it never rewraps the title or changes the card height. The
+    // card-coloured background hides the title text underneath.
+    &__delete {
+        align-items: center;
+        background: var(--wppb-fb-surface-default);
+        display: none;
+        padding: 0 var(--wppb-fb-space-sm);
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    &__card.is-in-form &__delete {
         background: var(--wppb-fb-surface-canvas);
+    }
+
+    // Hidden Remove keeps its slot, so the title doesn't rewrap on hover.
+    &__card.is-in-form &__actions {
+        visibility: hidden;
     }
 
     &__card:hover &__actions,
     &__card.is-selected &__actions,
     &__card:focus-within &__actions {
+        visibility: visible;
+    }
+
+    &__card:hover &__delete,
+    &__card.is-selected &__delete,
+    &__card:focus-within &__delete {
         display: flex;
     }
 }

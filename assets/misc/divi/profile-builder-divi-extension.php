@@ -376,11 +376,14 @@ function wppb_divi_content_restriction_render_section( $output, $render_slug, $m
 }
 
 function wppb_divi_content_restriction_process_shortcode ( $attrs, $output, $show_message = true ) {
+    // Module output is already rendered and can hold visitor-supplied text, so it must not be parsed for shortcodes
+    $restrict = function_exists( 'wppb_content_restriction_restrict_rendered_content' ) ? 'wppb_content_restriction_restrict_rendered_content' : 'wppb_content_restriction_shortcode';
+
     if ( $show_message ){
-        $output = wppb_content_restriction_shortcode( $attrs, $output );
+        $output = $restrict( $attrs, $output );
     } else {
         add_filter( 'wppb_content_restriction_shortcode_message', 'wppb_divi_content_restriction_filter_no_message');
-        $output = wppb_content_restriction_shortcode( $attrs, $output );
+        $output = $restrict( $attrs, $output );
         remove_filter( 'wppb_content_restriction_shortcode_message', 'wppb_divi_content_restriction_filter_no_message');
     }
     return $output;

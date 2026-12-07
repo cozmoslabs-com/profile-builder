@@ -5,7 +5,7 @@ Tags: user registration, user profile, registration, profile, user registration 
 Requires at least: 3.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.8
+Stable tag: 4.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,15 +216,10 @@ Privacy Policy: https://www.cozmoslabs.com/privacy-policy/
 17. Edit or Add New User Role
 
 == Changelog ==
-= 4.0.8 =
-* Fix: Security issue where visitors could get past Private Website by adding query vars to the URL of the page it redirects to. Thanks to ytaero and the Patchstack team
-* Fix: Security issue where the REST API returned comments on restricted posts and counted them in comment totals. Thanks to ytaero and the Patchstack team
-* Fix: Security issue where the Register block ran shortcodes sent in the page URL. Thanks to Santh and the Patchstack team
-* Fix: Security issue where a page on another site could clear site options through a logged-in admin's browser. Thanks to the Wordfence team
-* Fix: Restricted posts no longer show up in listings and search results after the first page
-* Fix: The more-tag preview of a restricted post no longer shows restricted blocks or content restricted by Paid Member Subscriptions
-* Fix: Invisible reCAPTCHA no longer submits the register form when you click Apply on a Paid Member Subscriptions discount code
-* Fix: The Content Restriction settings page no longer shows PHP warnings after the setup wizard
-* Misc: Text and links that pointed to Manage Fields now point to Forms
+= 4.0.9 =
+* Enhancement: Existing Fields cards in the form editor now show the Insert button without hovering, and their buttons work from the keyboard
+* Fix: Security issue where blocks and Divi modules restricted with Content Restriction ran shortcodes found in visitor-supplied text, such as a comment author name. Thanks to Santh and the Patchstack team
+* Fix: Adding a field that can exist only once, such as E-mail or reCAPTCHA, from New Fields in the form editor now reuses the existing field instead of creating a duplicate
+* Fix: Content restricted by user role now shows the restriction message to logged-in users who have no role, instead of showing nothing
 
 [Click Here](https://www.cozmoslabs.com/docs/profile-builder/free-changelog/?utm_source=wp.org&utm_medium=pb-description-page&utm_campaign=PBFree) to view the full changelog.

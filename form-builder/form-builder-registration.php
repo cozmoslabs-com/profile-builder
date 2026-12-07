@@ -284,7 +284,7 @@ function wppb_fb_cf_disabled_field_types() {
 }
 
 /**
- * PB field types that may appear at most once per form. Prefers the legacy
+ * PB field types limited to one library row site-wide, so at most one per form. Prefers the legacy
  * `wppb_return_unique_field_list()` when it's loaded, so the contract and its
  * `wppb_unique_field_list` filter have one source.
  */

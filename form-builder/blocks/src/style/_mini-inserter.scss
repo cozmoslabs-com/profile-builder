@@ -142,12 +142,11 @@
         display: none;
     }
 
-    // With the rows gone the card is a single title line, so the sidebar's
-    // out-of-flow actions (see _existing-fields.scss) have nothing to clear. Put
-    // them back in the title row — but going back into flow reintroduces the
-    // height-jump the absolute positioning prevented (the ~24px button is taller
-    // than the ~18px title line), so `min-height` below reserves it up front.
+    // With the rows gone the card is a single title line. Centre the title and the
+    // button in it, and reserve the button's height (`min-height` below) so cards
+    // with no button (mandatory in-form fields) match the rest.
     .wppb-fb-existing-fields__header {
+        align-items: center;
         margin-bottom: 0;
     }
 
@@ -156,17 +155,6 @@
     // row 6px taller for nothing.
     .wppb-fb-existing-fields__card-main .wppb-fb-existing-fields__header {
         min-height: 24px;   // Button size="small"
-    }
-
-    .wppb-fb-existing-fields__actions {
-        align-items: center;
-        margin-left: auto;  // pin right; the title row is a flex container
-        position: static;   // back in flow — `top`/`right` from the base rule go inert
-
-        // Both existed to let the out-of-flow actions occlude a long title cleanly.
-        // In flow they'd just shorten the title's box.
-        background: none;
-        padding-left: 0;
     }
 
     // Filter + search stay, minus the sidebar's wide inset.

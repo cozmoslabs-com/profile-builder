@@ -504,6 +504,20 @@ function wppb_fb_flatten_blocks( $blocks, &$ordered_list, &$manage, &$manage_by_
 
         // Sub-field ids share the global id pool — fold them in for every block.
         $extra_ids = wppb_fb_collect_global_subfield_ids( $manage, isset( $context['global_subfield_state'] ) ? $context['global_subfield_state'] : null );
+        if ( $id === 0 || ! isset( $manage_by_id[ $id ] ) ) {
+            $library_row = wppb_fb_find_library_row_for_unique_type( $manage, $field_type );
+            if ( $library_row !== null ) {
+                $id = (int) $library_row['id'];
+                // Serialized blocks omit attributes left at their default, so the
+                // row's settings fill those instead of the schema defaults.
+                $library_entry = wppb_fb_existing_fields_row_to_entry( $library_row, WPPB_FB_Field_Registry::all() );
+                $attrs = array_merge( $library_entry['attributes'], $attrs );
+                if ( ! empty( $library_row['meta-name'] ) ) {
+                    $attrs['meta-name'] = (string) $library_row['meta-name'];
+                    unset( $claimed_meta_names[ $attrs['meta-name'] ] );
+                }
+            }
+        }
         if ( $id === 0 ) {
             $id = wppb_fb_next_field_id( $manage, $extra_ids );
             $manage_by_id[ $id ] = count( $manage );
